@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xác minh email</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+@keyframes q-next-a{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes q-next-b{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes q-prev-a{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+@keyframes q-prev-b{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+.q-next-a{animation:q-next-a var(--dur-base) var(--ease-out) both}.q-next-b{animation:q-next-b var(--dur-base) var(--ease-out) both}
+.q-prev-a{animation:q-prev-a var(--dur-base) var(--ease-out) both}.q-prev-b{animation:q-prev-b var(--dur-base) var(--ease-out) both}
+@media (prefers-reduced-motion: reduce){.q-next-a,.q-next-b,.q-prev-a,.q-prev-b{animation-duration:1ms}}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<sc-if value="{{notChange}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="PassJlpt.TopBar" title="{{headTitle}}" title-as="p" leading="back" back-href="SignUp.dc.html" back-label="Quay lại đăng ký"></x-import>
+</sc-if>
+<sc-if value="{{isChange}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="PassJlpt.TopBar" title="{{headTitle}}" title-as="p" leading="back" on-back="{{toEnter}}" back-label="Quay lại nhập mã"></x-import>
+</sc-if>
+
+<main style="flex-grow: 1; overflow-y: auto; overflow-x: hidden;">
+<sc-if value="{{isEnter}}" hint-placeholder-val="{{ true }}">
+<div class="{{anim}}" style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 12px 16px 24px; text-align: center;">
+<span aria-hidden="true" style="display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: {{iconBg}}; color: {{iconFg}}; box-shadow: 0 4px 0 {{iconLedge}};"><x-import component-from-global-scope="PassJlpt.Icon" name="{{iconName}}" size="{{ 34 }}"></x-import></span>
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<h1 style="margin: 0; font-size: 26px; line-height: 34px; font-weight: 800; letter-spacing: -0.01em;">Nhập mã xác minh</h1>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: var(--ink-muted);">Chúng mình vừa gửi mã 6 số tới<br><strong style="color: var(--ink);">{{email}}</strong></p>
+<x-import component-from-global-scope="PassJlpt.Button" variant="ghost" on-click="{{toChange}}" style="align-self: center;">Đổi email</x-import>
+</div>
+<x-import component-from-global-scope="PassJlpt.OtpInput" label="Mã xác minh" value="{{code}}" on-change="{{setCode}}" on-complete="{{onComplete}}" error="{{otpError}}" hint="{{otpHint}}" disabled="{{locked}}" aria-busy="{{busyAttr}}" style="align-self: stretch;"></x-import>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+<span style="font-size: 14px; line-height: 20px; color: var(--ink-muted);">Chưa nhận được mã? Kiểm tra cả thư mục Spam.</span>
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ true }}">
+<span role="timer" aria-live="off" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums;">Gửi lại mã sau {{leftText}}</span>
+</sc-if>
+<sc-if value="{{resendBtn}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="PassJlpt.Button" variant="ghost" loading="{{resending}}" loading-text="Đang gửi lại mã" on-click="{{resend}}">Gửi lại mã</x-import>
+</sc-if>
+</div>
+<p style="margin: 0; padding: 8px 12px; border-radius: 8px; border: 2px dashed var(--line-strong); font-size: 12px; line-height: 16px; color: var(--ink-muted);">Bản mẫu: mã đúng là 246810</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isChange}}" hint-placeholder-val="{{ false }}">
+<div class="{{anim}}" style="display: flex; flex-direction: column; gap: 20px; padding: 4px 16px 24px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<h1 style="margin: 0; font-size: 26px; line-height: 34px; font-weight: 800; letter-spacing: -0.01em;">Đổi email</h1>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: var(--ink-muted);">Nhập email bạn dùng thường xuyên. Chúng mình sẽ gửi mã mới tới địa chỉ này.</p>
+</div>
+<x-import component-from-global-scope="PassJlpt.TextField" label="Email mới" type="email" input-mode="email" auto-complete="email" placeholder="ten@example.com" value="{{newEmail}}" on-change="{{setNewEmail}}" on-blur="{{blurEmail}}" error="{{emailErr}}" success="{{emailOk}}"></x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{isSuccess}}" hint-placeholder-val="{{ false }}">
+<div class="{{anim}}" style="min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px 24px 40px; text-align: center;">
+<span aria-hidden="true" class="jp-anim-scale-in" style="display: grid; place-items: center; width: 96px; height: 96px; border-radius: 9999px; background: var(--correct-soft); color: var(--correct); box-shadow: 0 6px 0 var(--correct);"><x-import component-from-global-scope="PassJlpt.Icon" name="check-circle" size="{{ 48 }}"></x-import></span>
+<p role="status" style="margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 800; color: var(--correct);"><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 16 }}" weight="bold"></x-import>Đúng mã</p>
+<h1 style="margin: 0; font-size: 26px; line-height: 34px; font-weight: 800;">Tài khoản đã sẵn sàng</h1>
+<p style="margin: 0; max-width: 320px; font-size: 15px; line-height: 22px; color: var(--ink-muted);">Điểm thi thử, câu sai và từ vựng của bạn sẽ được lưu vào <strong style="color: var(--ink);">{{email}}</strong>.</p>
+</div>
+</sc-if>
+</main>
+
+<sc-if value="{{isEnter}}" hint-placeholder-val="{{ true }}">
+<footer style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 20px; background: var(--surface-raised); border-top: 2px solid var(--line);">
+<span style="min-height: 18px; text-align: center; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted);">{{verifyHint}}</span>
+<x-import component-from-global-scope="PassJlpt.Button" variant="primary" size="lg" block="{{ true }}" disabled="{{verifyDisabled}}" loading="{{checking}}" loading-text="Đang xác minh" on-click="{{verify}}">Xác minh</x-import>
+</footer>
+</sc-if>
+<sc-if value="{{isChange}}" hint-placeholder-val="{{ false }}">
+<footer style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 20px; background: var(--surface-raised); border-top: 2px solid var(--line);">
+<span style="min-height: 18px; text-align: center; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted);">{{sendHint}}</span>
+<x-import component-from-global-scope="PassJlpt.Button" variant="primary" size="lg" block="{{ true }}" disabled="{{sendDisabled}}" loading="{{sending}}" loading-text="Đang gửi" on-click="{{sendCode}}">Gửi mã</x-import>
+</footer>
+</sc-if>
+<sc-if value="{{isSuccess}}" hint-placeholder-val="{{ false }}">
+<footer style="display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--surface-raised); border-top: 2px solid var(--line);">
+<a href="Main.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Bắt đầu học</a>
+<a href="ExamIntro.dc.html" class="jp-btn jp-btn-ghost jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Làm bài kiểm tra đầu vào</a>
+</footer>
+</sc-if>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 116px; height: 0; transform: translateZ(0);"><x-import component-from-global-scope="PassJlpt.Toast" tone="success" message="{{toastMsg}}" open="{{toastShow}}" on-close="{{hideToast}}"></x-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"step":{"editor":"enum","options":["enter","verifying","error","success","change-email"],"default":"enter"},"$preview":{"width":390,"height":844}}'>
+const CODE = '246810';
+const WRONG = '135790';
+const EMAIL = 'minhanh@example.com';
+const MAX_TRIES = 5;
+const val = (e) => (typeof e === 'string' ? e : (e && e.target ? e.target.value : ''));
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const clock = (n) => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+const TIP = 'Mẹo: dán cả mã vào ô đầu tiên, các ô còn lại tự điền.';
+class Component extends DCLogic {
+componentDidMount() {
+  this.iv = setInterval(() => {
+    const st = this.state || {};
+    const left = st.left != null ? st.left : (this.props.step === 'error' ? 42 : 60);
+    if (left > 0) this.setState({ left: left - 1 });
+  }, 1000);
+}
+componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.ct); clearTimeout(this.rt); }
+componentDidUpdate(prev) { if (prev && prev.step !== this.props.step) this.setState({ step: undefined, code: undefined, error: undefined, attempts: undefined, left: undefined, checking: undefined }); }
+renderVals() {
+const s = this.state || {};
+const pstep = this.props.step || 'enter';
+const step = s.step != null ? s.step : (pstep === 'error' || pstep === 'verifying' ? 'enter' : pstep);
+const code = s.code != null ? s.code : (pstep === 'error' ? WRONG : pstep === 'success' || pstep === 'verifying' ? CODE : '');
+const error = s.error !== undefined ? s.error : pstep === 'error';
+const attempts = s.attempts != null ? s.attempts : (pstep === 'error' ? MAX_TRIES - 1 : MAX_TRIES);
+const left = s.left != null ? s.left : (pstep === 'error' ? 42 : 60);
+const email = s.email || EMAIL;
+const checking = s.checking != null ? !!s.checking : pstep === 'verifying';
+const resending = !!s.resending;
+const locked = attempts <= 0;
+const complete = code.length === 6;
+const bad = error || locked;
+const go = (to, dir, extra) => this.setState(Object.assign({ step: to, dir: dir || 'next', alt: !s.alt }, extra || {}));
+const submit = (c) => {
+  if (checking || locked) return;
+  this.setState({ checking: true, error: false });
+  clearTimeout(this.ct);
+  this.ct = setTimeout(() => {
+    const st = this.state || {};
+    if (c === CODE) this.setState({ checking: false, step: 'success', dir: 'next', alt: !st.alt });
+    else this.setState({ checking: false, error: true, attempts: Math.max(0, attempts - 1) });
+  }, 1200);
+};
+const newEmail = s.newEmail != null ? s.newEmail : (pstep === 'change-email' && s.step == null ? 'minhanh.toeic@' : '');
+const trimmed = newEmail.trim();
+const emailMsg = !trimmed ? 'Nhập email mới để nhận mã' : !emailRe.test(trimmed) ? 'Email chưa đúng định dạng, ví dụ: ten@example.com' : trimmed.toLowerCase() === email.toLowerCase() ? 'Đây là email hiện tại của bạn' : '';
+const touched = s.touched != null ? s.touched : (pstep === 'change-email' && s.step == null);
+return {
+  theme: this.props.dark ? 'dark' : 'light',
+  anim: s.alt == null ? '' : (s.dir === 'prev' ? 'q-prev-' : 'q-next-') + (s.alt ? 'a' : 'b'),
+  isEnter: step === 'enter', isChange: step === 'change-email', isSuccess: step === 'success', notChange: step !== 'change-email',
+  headTitle: step === 'change-email' ? 'Đổi email' : 'Xác minh email',
+  email,
+  iconName: bad ? 'alert' : 'mail',
+  iconBg: bad ? 'var(--wrong-soft)' : 'var(--brand-soft)',
+  iconFg: bad ? 'var(--wrong)' : 'var(--brand-ink)',
+  iconLedge: bad ? 'var(--wrong)' : 'var(--brand)',
+  toChange: () => go('change-email', 'next', { newEmail: '', touched: false }),
+  toEnter: () => go('enter', 'prev'),
+  code,
+  setCode: (c) => this.setState({ code: typeof c === 'string' ? c.replace(/\D/g, '').slice(0, 6) : '', error: false }),
+  onComplete: (c) => { if (typeof c === 'string' && c.length === 6) submit(c); },
+  busyAttr: checking ? 'true' : 'false',
+  locked, checking,
+  otpError: bad ? (locked ? 'Sai mã quá 5 lần. Gửi lại mã mới để thử tiếp nhé.' : 'Mã chưa đúng. Kiểm tra email mới nhất và thử lại — bạn còn ' + attempts + ' lần.') : '',
+  otpHint: checking ? 'Đang kiểm tra mã…' : !bad ? TIP : '',
+  waiting: left > 0 && !resending, resendBtn: left <= 0 || resending, resending, sending: !!s.sending, leftText: clock(left),
+  resend: () => {
+    if (left > 0 || resending) return;
+    this.setState({ resending: true });
+    clearTimeout(this.rt);
+    this.rt = setTimeout(() => this.setState({ resending: false, left: 60, code: '', error: false, attempts: MAX_TRIES, toast: 'Đã gửi mã mới tới ' + email }), 1200);
+  },
+  verifyDisabled: !complete || locked,
+  verifyHint: locked ? 'Gửi lại mã để tiếp tục' : !complete ? 'Nhập đủ 6 số để xác minh' : error ? 'Sửa mã rồi nhấn Xác minh' : 'Mã có hiệu lực trong [X] phút',
+  verify: () => { if (complete) submit(code); },
+  newEmail,
+  setNewEmail: (e) => this.setState({ newEmail: val(e) }),
+  blurEmail: () => this.setState({ touched: true }),
+  emailErr: touched && emailMsg ? emailMsg : '',
+  emailOk: !emailMsg && !!trimmed ? 'Đúng định dạng email' : '',
+  sendDisabled: !!emailMsg,
+  sendHint: emailMsg ? 'Nhập một email hợp lệ, khác email hiện tại' : 'Mã mới sẽ được gửi ngay',
+  sendCode: () => {
+    if (emailMsg) { this.setState({ touched: true }); return; }
+    if (s.sending) return;
+    this.setState({ sending: true });
+    clearTimeout(this.rt);
+    this.rt = setTimeout(() => go('enter', 'next', { sending: false, email: trimmed, code: '', error: false, attempts: MAX_TRIES, left: 60, newEmail: '', touched: false, toast: 'Đã gửi mã tới ' + trimmed }), 1200);
+  },
+  toastShow: !!s.toast, toastMsg: s.toast || '',
+  hideToast: () => this.setState({ toast: null })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trang chủ Pass TOEIC</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+.mn-task{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:2px solid var(--line);text-decoration:none;color:var(--ink)}
+.mn-task:first-child{border-top:0}
+.mn-tile{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px}
+.mn-bar{position:relative;flex-grow:1;height:10px;border-radius:9999px;background:var(--surface-sunken);overflow:hidden}
+.mn-bar i{position:absolute;inset:0 auto 0 0;border-radius:9999px;background:var(--ai)}
+.mn-bar-weak i{background:var(--yuzu-ledge)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header style="display: flex; align-items: center; gap: 8px; padding: 16px 16px 8px;">
+<div style="flex-grow: 1; display: flex; flex-direction: column;">
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Chào bạn</span>
+<span style="font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.01em;">Pass TOEIC</span>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 9999px; background: var(--yuzu-soft); color: var(--yuzu-ink); font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums;"><x-import component-from-global-scope="PassJlpt.Icon" name="fire" variant="duo" size="{{ 18 }}"></x-import>12 ngày</span>
+<a href="ExamList.dc.html" aria-label="Thông báo" style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="bell" size="{{ 22 }}"></x-import></a>
+</header>
+
+<main style="flex-grow: 1; overflow-y: auto; padding: 8px 16px 96px; display: flex; flex-direction: column; gap: 24px;">
+<x-import component-from-global-scope="PassJlpt.Spotlight" eyebrow="Mục tiêu 750" eyebrow-icon="target" title="Còn 42 ngày đến ngày thi" subtitle="Điểm dự đoán 665. Part 6 và Part 7 là chỗ tăng điểm nhanh nhất." stats="{{stats}}" actions="{{actions}}">
+<x-import component-from-global-scope="PassJlpt.ProgressRing" value="{{ 665 }}" max="{{ 990 }}" size="{{ 104 }}" stroke="{{ 10 }}" tone="current" track="light" value-text="665" label="Điểm dự đoán 665 trên 990"></x-import>
+</x-import>
+
+<section aria-labelledby="mn-today" style="display: flex; flex-direction: column; gap: 4px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;">
+<h2 id="mn-today" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700;">Hôm nay</h2>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">1/3 xong · khoảng 24 phút</span>
+</div>
+<div style="display: flex; flex-direction: column;">
+<a class="mn-task" href="PracticePart5.dc.html">
+<span class="mn-tile" style="background: var(--correct-soft); color: var(--correct);"><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 22 }}"></x-import></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0;"><strong style="font-size: 16px; line-height: 22px; text-decoration: line-through; color: var(--ink-muted);">Part 5 · 20 câu từ loại</strong><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Đúng 16/20 · xong lúc 07:42</span></span>
+</a>
+<a class="mn-task" href="VocabReview.dc.html">
+<span class="mn-tile" style="background: var(--ai-soft); color: var(--ai);"><x-import component-from-global-scope="PassJlpt.Icon" name="layers" variant="duo" size="{{ 22 }}"></x-import></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0;"><strong style="font-size: 16px; line-height: 22px;">Ôn 24 từ đến hạn</strong><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Chủ đề Văn phòng, Tài chính · 6 phút</span></span>
+<x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 20 }}"></x-import>
+</a>
+<a class="mn-task" href="Dictation.dc.html">
+<span class="mn-tile" style="background: var(--brand-soft); color: var(--brand-ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="headphones" variant="duo" size="{{ 22 }}"></x-import></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0;"><strong style="font-size: 16px; line-height: 22px;">Chép chính tả Part 2 · 10 câu</strong><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Luyện bắt từ nối âm · 8 phút</span></span>
+<x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 20 }}"></x-import>
+</a>
+</div>
+</section>
+
+<section aria-labelledby="mn-parts" style="display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;">
+<h2 id="mn-parts" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700;">Tỉ lệ đúng theo Part</h2>
+<a href="PracticeHub.dc.html" style="font-size: 14px; line-height: 20px; font-weight: 700; text-decoration: none;">Luyện ngay</a>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{parts}}" as="p" hint-placeholder-count="7">
+<li style="display: flex; align-items: center; gap: 12px;">
+<span style="flex: none; width: 56px; font-size: 14px; line-height: 20px; font-weight: 700;">{{p.name}}</span>
+<span class="mn-bar {{p.cls}}" aria-hidden="true"><i style="width: {{p.pct}};"></i></span>
+<span style="flex: none; width: 92px; text-align: right; font-size: 14px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums;">{{p.label}}</span>
+</li>
+</sc-for>
+</ul>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">Tính trên 3 đề gần nhất. Vạch vàng là Part cần ưu tiên.</p>
+</section>
+
+<section aria-labelledby="mn-exam" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 22px; background: var(--surface-raised); box-shadow: var(--ledge);">
+<div style="display: flex; align-items: center; gap: 12px;">
+<span class="mn-tile" style="background: var(--ai-soft); color: var(--ai);"><x-import component-from-global-scope="PassJlpt.Icon" name="exam" variant="duo" size="{{ 22 }}"></x-import></span>
+<div style="flex-grow: 1; display: flex; flex-direction: column;">
+<h2 id="mn-exam" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 700;">Đề 04 · Full test đang làm dở</h2>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Đã làm 82/200 · Reading còn 51:20</span>
+</div>
+</div>
+<x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ đề 04" value="{{ 82 }}" max="{{ 200 }}" value-text="82/200 câu"></x-import>
+<a href="ExamPart5.dc.html" class="jp-btn jp-btn-secondary jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Làm tiếp</a>
+</section>
+</main>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0;">
+<x-import component-from-global-scope="PassJlpt.TabBar" active="home"></x-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const PARTS = [
+  { name: 'Part 1', v: 92 }, { name: 'Part 2', v: 74 }, { name: 'Part 3', v: 68 },
+  { name: 'Part 4', v: 63 }, { name: 'Part 5', v: 71 }, { name: 'Part 6', v: 58 }, { name: 'Part 7', v: 52 }
+];
+class Component extends DCLogic {
+renderVals() {
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    stats: [{ label: 'Nghe', value: '360' }, { label: 'Đọc', value: '305' }, { label: 'Mục tiêu', value: '750' }],
+    actions: [{ label: 'Làm mini test', href: 'ExamIntro.dc.html', icon: 'arrow-right' }],
+    parts: PARTS.map((p) => ({ name: p.name, pct: p.v + '%', label: p.v + '%' + (p.v < 60 ? ' · yếu' : ''), cls: p.v < 60 ? 'mn-bar-weak' : '' }))
+  };
+}
+}
+</script>
+</body>
+</html>

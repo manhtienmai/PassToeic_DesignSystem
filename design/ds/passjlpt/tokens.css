@@ -1,0 +1,152 @@
+/* Pass JLPT — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #fffaf0;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f6eedd;
+  --line: #ebe1cc;
+  --line-strong: #958a73;
+  --ink: #1d1b26;
+  --ink-muted: #5e5a68;
+  --brand: #4db3ff;
+  --brand-ledge: #1f8ad9;
+  --brand-soft: #ddf0ff;
+  --brand-ink: #0b5fa0;
+  --on-brand: #1d1b26;
+  --yuzu: #ffc933;
+  --yuzu-ledge: #d9a200;
+  --yuzu-soft: #fff0c2;
+  --yuzu-ink: #7a5200;
+  --on-yuzu: #1d1b26;
+  --ai: #2253d6;
+  --ai-soft: #e4ebff;
+  --on-ai: #ffffff;
+  --correct: #06705f;
+  --correct-soft: #d9f4ee;
+  --on-correct: #ffffff;
+  --wrong: #bb3116;
+  --wrong-soft: #ffe4dc;
+  --on-wrong: #ffffff;
+  --level-n5: #1a6fb0;
+  --level-n5-soft: #e1effa;
+  --level-n4: #06705f;
+  --level-n4-soft: #d9f4ee;
+  --level-n3: #8a5d00;
+  --level-n3-soft: #fff0c2;
+  --level-n2: #a8440b;
+  --level-n2-soft: #ffe6d4;
+  --level-n1: #b3203f;
+  --level-n1-soft: #ffe1e7;
+  --chart-1: #1f8ad9;
+  --chart-2: #b98500;
+  --chart-3: #0f9d83;
+  --chart-4: #d9573a;
+  --chart-5: #7c5ce0;
+  --chart-6: #c93b6f;
+  --chart-grid: #ebe1cc;
+  --link: var(--ai);
+  --season-accent: var(--brand);
+  --season-accent-ledge: var(--brand-ledge);
+  --season-on-accent: var(--on-brand);
+  --season-soft: var(--brand-soft);
+  --season-ink: var(--brand-ink);
+  --season-decor: var(--yuzu);
+  --ledge: 0 4px 0 #ebe1cc;
+  --ledge-brand: 0 4px 0 #1f8ad9;
+  --shadow-float: 0 2px 4px #1d1b2614, 0 12px 32px -4px #1d1b262e;
+  --focus-ring: 0 0 0 3px #fffaf0, 0 0 0 6px #2253d6;
+}
+[data-theme="dark"] {
+  --surface: #15161c;
+  --surface-raised: #1f2029;
+  --surface-sunken: #0e0f13;
+  --line: #30323d;
+  --line-strong: #767a8a;
+  --ink: #f5f2ea;
+  --ink-muted: #aeacb8;
+  --brand: #5cbcff;
+  --brand-ledge: #2a7fc0;
+  --brand-soft: #13304a;
+  --brand-ink: #8fd0ff;
+  --on-brand: #11131a;
+  --yuzu: #ffcf4a;
+  --yuzu-ledge: #b38600;
+  --yuzu-soft: #3a3014;
+  --yuzu-ink: #ffd666;
+  --on-yuzu: #1d1b26;
+  --ai: #86a8ff;
+  --ai-soft: #1d2648;
+  --on-ai: #11131a;
+  --correct: #45d0b6;
+  --correct-soft: #0f312b;
+  --on-correct: #0e0f13;
+  --wrong: #ff8a6c;
+  --wrong-soft: #3e1b13;
+  --on-wrong: #0e0f13;
+  --level-n5: #7cc0f2;
+  --level-n5-soft: #15293b;
+  --level-n4: #45d0b6;
+  --level-n4-soft: #0f312b;
+  --level-n3: #ffd666;
+  --level-n3-soft: #3a3014;
+  --level-n2: #ffa36b;
+  --level-n2-soft: #3d2214;
+  --level-n1: #ff8fa6;
+  --level-n1-soft: #3d1621;
+  --chart-1: #5cbcff;
+  --chart-2: #ffcf4a;
+  --chart-3: #45d0b6;
+  --chart-4: #ff8a6c;
+  --chart-5: #b9a7ff;
+  --chart-6: #ff8fb3;
+  --chart-grid: #30323d;
+  --link: var(--ai);
+  --season-accent: var(--brand);
+  --season-accent-ledge: var(--brand-ledge);
+  --season-on-accent: var(--on-brand);
+  --season-soft: var(--brand-soft);
+  --season-ink: var(--brand-ink);
+  --season-decor: var(--yuzu);
+  --ledge: 0 4px 0 #30323d;
+  --ledge-brand: 0 4px 0 #2a7fc0;
+  --shadow-float: 0 12px 32px -4px #000000cc;
+  --focus-ring: 0 0 0 3px #15161c, 0 0 0 6px #86a8ff;
+}
+:root {
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-dropdown: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+  --control-sm: 36px;
+  --control-md: 48px;
+  --control-lg: 56px;
+  --tap-min: 44px;
+  --font-sans: "Be Vietnam Pro", "Zen Maru Gothic", system-ui, sans-serif;
+  --font-jp: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", "Be Vietnam Pro", sans-serif;
+}
+.display { font-family: var(--font-sans); font-size: 40px; line-height: 48px; font-weight: 800; letter-spacing: -0.02em; }
+.title { font-family: var(--font-sans); font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.01em; }
+.heading { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 700; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-strong { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 600; }
+.caption { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
+.overline { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; }
+.score { font-family: var(--font-sans); font-size: 56px; line-height: 60px; font-weight: 800; letter-spacing: -0.03em; }
+.jp-hero { font-family: var(--font-jp); font-size: 56px; line-height: 64px; font-weight: 700; }
+.jp-question { font-family: var(--font-jp); font-size: 22px; line-height: 40px; font-weight: 500; }
+.jp-option { font-family: var(--font-jp); font-size: 18px; line-height: 28px; font-weight: 500; }
+.jp-reading { font-family: var(--font-jp); font-size: 18px; line-height: 32px; font-weight: 400; }
+.furigana { font-family: var(--font-jp); font-size: 11px; line-height: 14px; font-weight: 500; }

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xem lại câu sai</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+.ar-chips{display:flex;gap:8px;overflow-x:auto}
+.ar-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:9999px;border:2px solid var(--line);background:var(--surface-raised);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ar-chip[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-soft);color:var(--ai)}
+.ar-opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:20px;color:var(--ink-muted)}
+.ar-l{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9999px;border:2px solid var(--line-strong);font-size:13px;font-weight:800}
+.ar-tag{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;white-space:nowrap}
+.ar-ok{border-color:var(--correct);background:var(--correct-soft);color:var(--ink)}
+.ar-ok .ar-l{border-color:var(--correct);background:var(--correct);color:var(--on-correct)}
+.ar-ok .ar-tag{color:var(--correct)}
+.ar-bad{border-color:var(--wrong);background:var(--wrong-soft);color:var(--ink)}
+.ar-bad .ar-l{border-color:var(--wrong);background:var(--wrong);color:var(--on-wrong)}
+.ar-bad .ar-tag{color:var(--wrong)}
+.ar-line{display:flex;gap:10px;padding:8px 0;border-top:2px solid var(--line)}
+.ar-line:first-child{border-top:0}
+.ar-sp{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9999px;background:var(--surface-sunken);font-size:12px;font-weight:800}
+.ar-key{background:var(--yuzu-soft);border-radius:4px;padding:0 2px}
+.ar-tr{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:9999px;border:0;background:transparent;color:var(--ai);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ar-word{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:9999px;border:2px solid var(--line);background:var(--surface-raised);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header style="display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; background: var(--surface-raised); border-bottom: 2px solid var(--line);">
+<div style="display: flex; align-items: center; gap: 4px;">
+<a href="ExamResult.dc.html" aria-label="Về kết quả" style="display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1; display: flex; flex-direction: column;">
+<span style="font-size: 15px; line-height: 20px; font-weight: 700;">Xem lại · Đề 05</span>
+<span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Câu sai 12/55</span>
+</div>
+</div>
+<div class="ar-chips" role="group" aria-label="Lọc câu">
+<button type="button" class="ar-chip" aria-pressed="true">Sai và bỏ trống · 55</button>
+<button type="button" class="ar-chip" aria-pressed="false">Listening · 22</button>
+<button type="button" class="ar-chip" aria-pressed="false">Reading · 33</button>
+<button type="button" class="ar-chip" aria-pressed="false">Đã đánh dấu · 4</button>
+</div>
+</header>
+
+<main style="flex-grow: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px;">
+<section aria-labelledby="ar-q" style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: center; gap: 8px;">
+<span style="display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--ai-soft); color: var(--ai); font-size: 13px; font-weight: 800;">Part 3 · Câu 63</span>
+<span style="font-size: 13px; color: var(--ink-muted);">Câu hỏi có hình</span>
+</div>
+<p id="ar-q" lang="en" style="margin: 0; font-size: 17px; line-height: 25px; font-weight: 700;">Look at the graphic. Which room will the speakers most likely use?</p>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">Maple 8 chỗ · Oak 12 chỗ · Pine 20 chỗ · Cedar 40 chỗ</p>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<div class="ar-opt"><span class="ar-l" aria-hidden="true">A</span><span lang="en">Maple</span></div>
+<div class="ar-opt ar-bad"><span class="ar-l" aria-hidden="true">B</span><span lang="en">Oak</span><span class="ar-tag"><x-import component-from-global-scope="PassJlpt.Icon" name="x-circle" size="{{ 18 }}"></x-import>Sai · bạn chọn</span></div>
+<div class="ar-opt ar-ok"><span class="ar-l" aria-hidden="true">C</span><span lang="en">Pine</span><span class="ar-tag"><x-import component-from-global-scope="PassJlpt.Icon" name="check-circle" size="{{ 18 }}"></x-import>Đúng</span></div>
+<div class="ar-opt"><span class="ar-l" aria-hidden="true">D</span><span lang="en">Cedar</span></div>
+</div>
+</section>
+
+<section aria-labelledby="ar-why" style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 22px; background: var(--surface-sunken);">
+<h2 id="ar-why" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 800;">Vì sao là (C)</h2>
+<p style="margin: 0; font-size: 15px; line-height: 22px;">Người nam nói có <span lang="en">fifteen people</span>, người nữ muốn <span lang="en">the smallest room that fits everyone</span>. Oak chỉ 12 chỗ nên không đủ; Pine 20 chỗ là phòng nhỏ nhất đủ chỗ.</p>
+<p style="margin: 0; font-size: 15px; line-height: 22px;">Bẫy: Oak là phòng “lần trước” được nhắc tới trong bài, nhưng đã bị loại.</p>
+</section>
+
+<x-import component-from-global-scope="PassJlpt.AudioPlayer" title="Hội thoại · Câu 62–64" title-lang="vi" badge="Nghe lại" duration="{{ 48 }}" default-position="{{ 12 }}"></x-import>
+
+<section aria-labelledby="ar-ts" style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 22px; background: var(--surface-raised); box-shadow: var(--ledge);">
+<div style="display: flex; align-items: center; justify-content: space-between;">
+<h2 id="ar-ts" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 800;">Transcript</h2>
+<button type="button" class="ar-tr" aria-pressed="{{trAria}}" onClick="{{toggleTr}}"><x-import component-from-global-scope="PassJlpt.Icon" name="translate" size="{{ 18 }}"></x-import>{{trLabel}}</button>
+</div>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="5">
+<div class="ar-line">
+<span class="ar-sp" aria-label="{{l.who}}">{{l.sp}}</span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+<span lang="en" class="{{l.cls}}" style="font-size: 15px; line-height: 22px;">{{l.en}}</span>
+<sc-if value="{{showTr}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 20px; color: var(--ink-muted);">{{l.vi}}</span></sc-if>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section aria-labelledby="ar-w" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="ar-w" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 800;">Lưu từ vào sổ</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<button type="button" class="ar-word"><x-import component-from-global-scope="PassJlpt.Icon" name="plus" size="{{ 16 }}"></x-import><span lang="en">launch</span></button>
+<button type="button" class="ar-word"><x-import component-from-global-scope="PassJlpt.Icon" name="plus" size="{{ 16 }}"></x-import><span lang="en">book a room</span></button>
+<button type="button" class="ar-word"><x-import component-from-global-scope="PassJlpt.Icon" name="plus" size="{{ 16 }}"></x-import><span lang="en">fit everyone</span></button>
+</div>
+</section>
+</main>
+
+<footer style="display: flex; gap: 8px; padding: 12px 16px 16px; background: var(--surface-raised); border-top: 2px solid var(--line);">
+<x-import component-from-global-scope="PassJlpt.Button" variant="secondary" block="{{ true }}" style="flex: 1 1 0;">Câu sai trước</x-import>
+<x-import component-from-global-scope="PassJlpt.Button" variant="primary" block="{{ true }}" style="flex: 1 1 0;">Câu sai tiếp</x-import>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"translation":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+const LINES = [
+  { sp: 'W', en: 'Hi Kenji, are we still meeting on Thursday to plan the launch of the new tablet?', vi: 'Chào Kenji, thứ Năm mình vẫn họp để lên kế hoạch ra mắt máy tính bảng mới chứ?' },
+  { sp: 'M', en: 'Yes. Fifteen people from sales and design will join us, so the room we used last time won’t be big enough.', vi: 'Ừ. Sẽ có 15 người bên kinh doanh và thiết kế tham gia, nên phòng lần trước sẽ không đủ rộng.', key: true },
+  { sp: 'W', en: 'Right, that one only had twelve seats. Let’s book the smallest room that fits everyone.', vi: 'Đúng rồi, phòng đó chỉ có 12 chỗ. Mình đặt phòng nhỏ nhất mà đủ chỗ cho mọi người nhé.', key: true },
+  { sp: 'M', en: 'Sounds good. Could you send the invitation to everyone this afternoon?', vi: 'Được đấy. Chiều nay chị gửi lời mời cho mọi người được không?' },
+  { sp: 'W', en: 'Sure, I’ll do that right after lunch.', vi: 'Được, ăn trưa xong tôi gửi ngay.' }
+];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if ((prev && prev.translation) !== this.props.translation) this.setState({ tr: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const tr = s.tr !== undefined ? s.tr : this.props.translation !== false;
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    showTr: tr,
+    trAria: tr ? 'true' : 'false',
+    trLabel: tr ? 'Ẩn bản dịch' : 'Hiện bản dịch',
+    toggleTr: () => this.setState({ tr: !tr }),
+    lines: LINES.map((l) => ({ sp: l.sp, who: l.sp === 'W' ? 'Người nữ' : 'Người nam', en: l.en, vi: l.vi, cls: l.key ? 'ar-key' : '' }))
+  };
+}
+}
+</script>
+</body>
+</html>

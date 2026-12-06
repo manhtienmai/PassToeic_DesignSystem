@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đăng nhập Pass TOEIC</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+.au-link{appearance:none;border:0;background:transparent;min-height:44px;padding:0 4px;border-radius:8px;font:inherit;font-size:14px;font-weight:700;color:var(--ai);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.au-link:hover{text-decoration:underline}
+.au-link:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+@keyframes au-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.au-rise{animation:au-rise var(--dur-base,240ms) var(--ease-out,ease-out) both}
+@media (prefers-reduced-motion: reduce){.au-rise{animation:none}}
+.au-social{box-sizing:border-box;gap:12px;text-decoration:none}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header style="display: flex; align-items: center; gap: 8px; min-height: 68px; padding: 12px 16px; box-sizing: border-box;">
+<a href="Welcome.dc.html" aria-label="Quay lại" style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 20px; line-height: 28px; font-weight: 800; letter-spacing: -0.01em;"><span aria-hidden="true" style="display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--brand); color: var(--on-brand); box-shadow: 0 3px 0 var(--brand-ledge);"><x-import component-from-global-scope="PassJlpt.Icon" name="target" size="{{ 16 }}"></x-import></span>Pass TOEIC</span>
+</header>
+
+<main style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; padding: 0 16px 24px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 26px; line-height: 34px; font-weight: 800; letter-spacing: -0.01em;">{{title}}</h1>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: var(--ink-muted);">{{sub}}</p>
+</div>
+
+<sc-if value="{{ae.social}}" hint-placeholder-val="{{ false }}"><div class="au-rise"><x-import component-from-global-scope="PassJlpt.Banner" tone="error" title="Chưa đăng nhập được bằng Google." text="Thử lại hoặc dùng email." on-dismiss="{{dismissErr}}"></x-import></div></sc-if>
+
+<x-import component-from-global-scope="PassJlpt.Tabs" label="Đăng ký hoặc đăng nhập" full-width="{{ true }}" items="{{tabItems}}" value="{{tab}}" on-change="{{pickTab}}"></x-import>
+
+<form onSubmit="{{submit}}" style="display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<x-import component-from-global-scope="PassJlpt.TextField" label="Email" type="email" auto-complete="email" input-mode="email" placeholder="ten@email.com" value="{{email}}" on-change="{{onEmail}}" on-blur="{{blurEmail}}" error="{{em.error}}" success="{{em.success}}"></x-import>
+<sc-if value="{{ae.taken}}" hint-placeholder-val="{{ false }}"><button type="button" class="au-link au-rise" onClick="{{takenLogin}}" style="align-self: flex-start;">Đăng nhập bằng email này<x-import component-from-global-scope="PassJlpt.Icon" name="arrow-right" size="{{ 18 }}"></x-import></button></sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<x-import component-from-global-scope="PassJlpt.TextField" label="Mật khẩu" type="password" auto-complete="{{pwAuto}}" placeholder="Ít nhất 8 ký tự" value="{{pw}}" on-change="{{onPw}}" on-blur="{{blurPw}}" hint="{{pwm.hint}}" error="{{pwm.error}}" success="{{pwm.success}}"></x-import>
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ false }}"><a href="ForgotPassword.dc.html" class="au-link" style="align-self: flex-end; font-size: 13px;">Quên mật khẩu?</a></sc-if>
+</div>
+
+<sc-if value="{{ae.lock}}" hint-placeholder-val="{{ false }}">
+<div role="status" class="au-rise" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--yuzu-soft); color: var(--ink);">
+<span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9999px; background: var(--yuzu); color: var(--on-yuzu);"><x-import component-from-global-scope="PassJlpt.Icon" name="lock" size="{{ 20 }}"></x-import></span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+<span style="font-size: 16px; line-height: 22px; font-weight: 800;">Thử lại sau <span role="timer" aria-live="off" style="font-variant-numeric: tabular-nums;">{{lockClock}}</span></span>
+<span style="font-size: 14px; line-height: 20px;">Bạn đã nhập sai mật khẩu 5 lần nên đăng nhập bằng email tạm khoá để bảo vệ tài khoản. Bạn vẫn có thể đặt mật khẩu mới ngay.</span>
+</span>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<sc-if value="{{goLink}}" hint-placeholder-val="{{ false }}">
+<a href="{{goHref}}" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">{{submitLabel}}</a>
+</sc-if>
+<sc-if value="{{goButton}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="PassJlpt.Button" type="submit" variant="primary" size="lg" block="{{ true }}" disabled="{{submitDisabled}}">{{submitLabel}}</x-import>
+</sc-if>
+<p role="status" style="margin: 0; min-height: 18px; text-align: center; font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{hint}}</p>
+</div>
+</form>
+
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; color: var(--ink-muted);"><span style="flex-grow: 1; height: 2px; background: var(--line);"></span>hoặc<span style="flex-grow: 1; height: 2px; background: var(--line);"></span></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<a href="Main.dc.html" class="jp-btn jp-btn-block au-social" style="background: #ffffff; color: #1f1f1f; border: 2px solid #c4c7cc; box-shadow: 0 3px 0 #c4c7cc;"><span aria-hidden="true" title="Chỗ đặt logo Google chính thức (20×20)" style="flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 6px; border: 1.5px dashed #8e9196;"></span>Tiếp tục với Google</a>
+<a href="Main.dc.html" class="jp-btn jp-btn-block au-social" style="background: #000000; color: #ffffff; border: 2px solid #000000; box-shadow: 0 3px 0 #48484a;"><span aria-hidden="true" title="Chỗ đặt logo Apple chính thức (20×20)" style="flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 6px; border: 1.5px dashed #aeaeb2;"></span>Tiếp tục với Apple</a>
+</div>
+
+<p style="margin: 0; text-align: center; font-size: 13px; line-height: 20px; color: var(--ink-muted);">Khi tiếp tục, bạn đồng ý với <a href="#terms" style="font-weight: 700;">Điều khoản sử dụng</a> và <a href="#privacy" style="font-weight: 700;">Chính sách quyền riêng tư</a> của Pass TOEIC.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"tab":{"editor":"enum","options":["signup","login"],"default":"login"},"authError":{"editor":"enum","options":["none","emailTaken","wrongPassword","tooMany","socialFailed"],"default":"none"},"$preview":{"width":390,"height":844}}'>
+const DEMO_EMAIL = 'minhanh@example.com';
+const DEMO_PW = 'hocmoingay';
+const MAX_TRY = 5;
+const LOCK_S = 299;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const ERR_TAB = { emailTaken: 'signup', wrongPassword: 'login', tooMany: 'login' };
+const valOf = (e) => (typeof e === 'string' ? e : (e && e.target ? String(e.target.value) : ''));
+const stop = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+const mmss = (n) => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+const fieldMsg = (value, ok, show, emptyText, badText, okText) => {
+  const err = !ok && show;
+  return { error: err ? (value.length === 0 ? emptyText : badText) : '', success: ok && show ? okText : '' };
+};
+class Component extends DCLogic {
+componentDidMount() {
+  this.iv = setInterval(() => {
+    const s = this.state || {};
+    if (this.err() !== 'tooMany') return;
+    const l = s.lock != null ? s.lock : LOCK_S;
+    if (l > 0) this.setState({ lock: l - 1 }); else this.setState({ err: 'none', wrongN: 0, lock: null });
+  }, 1000);
+}
+componentWillUnmount() { clearInterval(this.iv); }
+componentDidUpdate(prev) {
+  if (!prev) return;
+  if (prev.tab !== this.props.tab || prev.authError !== this.props.authError) this.setState({ err: undefined, tab: undefined, email: undefined, pw: undefined, touched: undefined, submitted: false, wrongN: undefined, lock: null });
+}
+err() { const s = this.state || {}; return s.err !== undefined ? s.err : (this.props.authError || 'none'); }
+renderVals() {
+  const s = this.state || {};
+  const err = this.err();
+  const propTab = ERR_TAB[this.props.authError] || this.props.tab || 'login';
+  const tab = s.tab || propTab;
+  const isLogin = tab === 'login';
+  const seeded = s.err === undefined && err !== 'none' && err !== 'socialFailed';
+  const email = s.email != null ? s.email : (seeded ? DEMO_EMAIL : '');
+  const pw = s.pw != null ? s.pw : (seeded ? 'hocmoingay1' : '');
+  const ae = { taken: !isLogin && err === 'emailTaken', wrong: isLogin && err === 'wrongPassword', lock: isLogin && err === 'tooMany', social: err === 'socialFailed' };
+  const touched = s.touched || {};
+  const emailOk = EMAIL_RE.test(email.trim());
+  const pwOk = pw.length >= 8;
+  const em = fieldMsg(email, emailOk, !!(touched.email || s.submitted), 'Nhập email để tiếp tục.', 'Email chưa đúng định dạng, ví dụ: ten@email.com', 'Email hợp lệ');
+  if (ae.taken) { em.error = 'Email này đã có tài khoản Pass TOEIC.'; em.success = ''; }
+  const pwm = fieldMsg(pw, pwOk, !!(touched.pw || s.submitted) || pwOk, 'Nhập mật khẩu để tiếp tục.', 'Mật khẩu cần ít nhất 8 ký tự.', 'Đủ 8 ký tự');
+  pwm.hint = !pwm.error && !pwm.success ? 'Ít nhất 8 ký tự' : '';
+  const wrongN = s.wrongN != null ? s.wrongN : (err === 'tooMany' ? MAX_TRY : err === 'wrongPassword' ? 1 : 0);
+  if (ae.wrong) { pwm.error = 'Email hoặc mật khẩu chưa đúng. Bạn còn ' + (MAX_TRY - wrongN) + ' lần thử.'; pwm.success = ''; }
+  const lockLeft = s.lock != null ? s.lock : LOCK_S;
+  const valid = emailOk && pwOk && !ae.lock;
+  const knownEmail = email.trim().toLowerCase() === DEMO_EMAIL;
+  const goLink = isLogin ? (valid && knownEmail && pw === DEMO_PW) : (valid && !knownEmail);
+  const keep = { tab, email, pw };
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    title: isLogin ? 'Chào mừng trở lại' : 'Tạo tài khoản',
+    sub: isLogin ? 'Đăng nhập để học tiếp và giữ chuỗi ngày học.' : 'Lưu điểm thi thử, câu sai và lộ trình trên mọi thiết bị.',
+    tab, isLogin, ae,
+    tabItems: [{ value: 'signup', label: 'Đăng ký' }, { value: 'login', label: 'Đăng nhập' }],
+    pickTab: (v) => { const t = valOf(v) || v; if (t === 'signup' || t === 'login') this.setState({ tab: t, err: 'none', submitted: false, touched: {} }); },
+    email, pw, em, pwm,
+    pwAuto: isLogin ? 'current-password' : 'new-password',
+    onEmail: (e) => this.setState(Object.assign({}, keep, { email: valOf(e), err: ae.taken ? 'none' : err })),
+    onPw: (e) => this.setState(Object.assign({}, keep, { pw: valOf(e), err: ae.wrong ? 'none' : err })),
+    blurEmail: () => this.setState({ touched: Object.assign({}, touched, { email: true }) }),
+    blurPw: () => this.setState({ touched: Object.assign({}, touched, { pw: true }) }),
+    lockClock: mmss(lockLeft),
+    goLink, goButton: !goLink,
+    goHref: isLogin ? 'Main.dc.html' : 'VerifyEmail.dc.html',
+    submitLabel: isLogin ? 'Đăng nhập' : 'Tạo tài khoản',
+    submitDisabled: ae.lock,
+    hint: ae.lock ? 'Đăng nhập bằng Google hoặc Apple vẫn dùng được.' : (goLink ? (isLogin ? 'Thông tin đã đúng' : 'Bước tiếp theo: xác minh email') : (isLogin ? 'Bản mẫu: ' + DEMO_EMAIL + ' · ' + DEMO_PW : 'Nhập email và mật khẩu để tạo tài khoản')),
+    submit: (e) => {
+      stop(e);
+      if (!emailOk || !pwOk) { this.setState(Object.assign({}, keep, { submitted: true })); return; }
+      if (!isLogin && knownEmail) { this.setState(Object.assign({}, keep, { err: 'emailTaken' })); return; }
+      if (isLogin && pw !== DEMO_PW) {
+        const n = wrongN + 1;
+        this.setState(Object.assign({}, keep, { err: n >= MAX_TRY ? 'tooMany' : 'wrongPassword', wrongN: n, lock: LOCK_S }));
+      }
+    },
+    takenLogin: () => this.setState(Object.assign({}, keep, { tab: 'login', err: 'none', submitted: false })),
+    dismissErr: () => this.setState({ err: 'none' })
+  };
+}
+}
+</script>
+</body>
+</html>

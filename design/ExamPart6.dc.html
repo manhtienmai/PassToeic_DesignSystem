@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Part 6 Text Completion</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+.xp-head .jp-timer{flex:none;white-space:nowrap}
+.p6-text{margin:0;font-size:16px;line-height:30px}
+.p6-blank{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;margin:0 2px;border-radius:9999px;border:2px dashed var(--line-strong);background:var(--surface-sunken);color:var(--ink);font:inherit;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;vertical-align:1px;cursor:pointer}
+.p6-filled{border-style:solid;border-color:var(--ai);background:var(--ai-soft);color:var(--ai)}
+.p6-active{border:3px solid var(--ai);background:var(--surface-raised);color:var(--ai);box-shadow:0 0 0 3px var(--ai-soft)}
+.p6-sent{display:block;width:100%;height:auto;min-height:40px;margin:6px 0;padding:6px 12px;border-radius:14px;text-align:left}
+.to-opt{box-sizing:border-box;width:100%;min-height:48px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface-raised);color:var(--ink);font:inherit;font-size:15px;line-height:21px;text-align:left;cursor:pointer}
+.to-letter{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9999px;border:2px solid var(--line-strong);font-size:13px;font-weight:800}
+.to-opt[aria-checked="true"]{border-color:var(--ai);background:var(--ai-soft);box-shadow:0 3px 0 var(--ai)}
+.to-opt[aria-checked="true"] .to-letter{border-color:var(--ai);background:var(--ai);color:var(--on-ai)}
+.p6-nav{display:grid;place-items:center;width:44px;height:44px;border-radius:9999px;border:2px solid var(--line);background:var(--surface-raised);color:var(--ink);cursor:pointer}
+.p6-nav:disabled{opacity:.4;cursor:default}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header class="xp-head" style="display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; background: var(--surface-raised); border-bottom: 2px solid var(--line);">
+<div style="display: flex; align-items: center; gap: 8px;">
+<a href="ExamList.dc.html" aria-label="Thoát bài thi" style="display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0;">
+<span style="font-size: 15px; line-height: 20px; font-weight: 700;">Đề 05 · Reading</span>
+<span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Part 6 · Câu 131–134 · đoạn 1/4</span>
+</div>
+<x-import component-from-global-scope="PassJlpt.ExamTimer" seconds="{{ 3365 }}"></x-import>
+</div>
+<x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ" value="{{answeredCount}}" max="{{ 200 }}" value-text="{{progressText}}"></x-import>
+</header>
+
+<main style="flex-grow: 1; overflow-y: auto; padding: 16px;">
+<article lang="en" aria-label="Đoạn văn Part 6" style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 22px; background: var(--surface-raised); box-shadow: var(--ledge);">
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; line-height: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--line);">
+<dt style="font-weight: 700;">To:</dt><dd style="margin: 0;">All staff</dd>
+<dt style="font-weight: 700;">From:</dt><dd style="margin: 0;">Facilities Management</dd>
+<dt style="font-weight: 700;">Subject:</dt><dd style="margin: 0;">North parking lot closure</dd>
+</dl>
+<p class="p6-text">Please be aware that the north parking lot will be closed from June 3 to June 7 while the surface is <button type="button" class="p6-blank {{b131.cls}}" aria-label="Chỗ trống 131{{b131.aria}}" onClick="{{b131.go}}">131{{b131.mark}}</button>. During this time, employees may park in the lot on Elm Street, a five-minute walk from the main entrance. <button type="button" class="p6-blank {{b132.cls}}" aria-label="Chỗ trống 132{{b132.aria}}" onClick="{{b132.go}}">132{{b132.mark}}</button>, a shuttle bus will run every fifteen minutes between the two locations. <button type="button" class="p6-blank p6-sent {{b133.cls}}" aria-label="Chỗ trống 133, điền một câu{{b133.aria}}" onClick="{{b133.go}}">133{{b133.mark}} · điền cả câu</button> We apologize for any inconvenience and appreciate your <button type="button" class="p6-blank {{b134.cls}}" aria-label="Chỗ trống 134{{b134.aria}}" onClick="{{b134.go}}">134{{b134.mark}}</button> while this work is completed.</p>
+</article>
+</main>
+
+<section aria-labelledby="p6-q" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 16px; background: var(--surface-raised); border-top: 2px solid var(--line); box-shadow: var(--shadow-float);">
+<div style="display: flex; align-items: center; gap: 8px;">
+<button type="button" class="p6-nav" aria-label="Chỗ trống trước" disabled="{{atFirst}}" onClick="{{prev}}"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 20 }}"></x-import></button>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center;">
+<h2 id="p6-q" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 800;">Câu {{cur.n}}</h2>
+<span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{cur.hint}}</span>
+</div>
+<button type="button" class="p6-nav" aria-label="Chỗ trống tiếp" disabled="{{atLast}}" onClick="{{next}}"><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 20 }}"></x-import></button>
+</div>
+<div role="radiogroup" aria-labelledby="p6-q" style="display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+<button type="button" role="radio" class="to-opt" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="to-letter" aria-hidden="true">{{o.l}}</span><span lang="en">{{o.text}}</span></button>
+</sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const BL = [
+  { n: 131, hint: 'Chọn từ phù hợp', opts: ['repaved', 'repaving', 'repave', 'repaves'] },
+  { n: 132, hint: 'Chọn từ nối phù hợp', opts: ['In addition', 'Instead', 'Otherwise', 'Nevertheless'] },
+  { n: 133, hint: 'Chọn câu phù hợp nhất để điền vào chỗ trống', opts: ['The shuttle will stop in front of Building B.', 'Parking fees will increase next month.', 'The cafeteria menu has also been updated.', 'Thank you for attending the safety training.'] },
+  { n: 134, hint: 'Chọn từ phù hợp', opts: ['patient', 'patience', 'patiently', 'patients'] }
+];
+const L = ['A', 'B', 'C', 'D'];
+const BEFORE = 127;
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const ci = s.ci !== undefined ? s.ci : 2;
+  const picks = s.picks || { 131: 0, 132: 0 };
+  const cur = BL[ci];
+  const blank = (i) => {
+    const b = BL[i];
+    const p = picks[b.n];
+    const filled = p !== undefined;
+    return {
+      cls: i === ci ? 'p6-active' : (filled ? 'p6-filled' : ''),
+      mark: filled ? ' (' + L[p] + ')' : '',
+      aria: filled ? ', đã chọn ' + L[p] : ', chưa chọn',
+      go: () => this.setState({ ci: i })
+    };
+  };
+  const done = BEFORE + Object.keys(picks).length;
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    b131: blank(0), b132: blank(1), b133: blank(2), b134: blank(3),
+    cur,
+    opts: cur.opts.map((t, i) => ({ l: L[i], text: t, checked: picks[cur.n] === i ? 'true' : 'false', pick: () => this.setState({ picks: Object.assign({}, picks, { [cur.n]: i }) }) })),
+    atFirst: ci === 0, atLast: ci === BL.length - 1,
+    prev: () => this.setState({ ci: Math.max(0, ci - 1) }),
+    next: () => this.setState({ ci: Math.min(BL.length - 1, ci + 1) }),
+    answeredCount: done, progressText: done + '/200 đã làm'
+  };
+}
+}
+</script>
+</body>
+</html>

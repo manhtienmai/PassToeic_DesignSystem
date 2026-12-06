@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ôn từ vựng TOEIC</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+.vr-card{box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:16px;padding:28px 24px;border-radius:22px;border:2px solid var(--line);background:var(--surface-raised);box-shadow:0 4px 0 var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.vr-pill{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:9999px;background:var(--surface-sunken);font-size:13px;font-weight:700;color:var(--ink-muted)}
+.vr-say{display:grid;place-items:center;width:48px;height:48px;border-radius:9999px;border:0;background:var(--ai-soft);color:var(--ai);cursor:pointer}
+.vr-dl{margin:0;display:flex;flex-direction:column;gap:12px}
+.vr-dl dt{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.vr-dl dd{margin:2px 0 0;font-size:15px;line-height:22px}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header style="display: flex; align-items: center; gap: 8px; padding: 12px 16px;">
+<a href="Main.dc.html" aria-label="Thoát phiên ôn" style="display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1;"><x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ ôn" value="{{ 9 }}" max="{{ 24 }}" value-text="9/24"></x-import></div>
+<span style="font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink-muted);">9/24</span>
+</header>
+
+<main style="flex-grow: 1; overflow-y: auto; padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; align-items: center; gap: 8px;">
+<span class="vr-pill">Chủ đề: Đi công tác</span>
+<span class="vr-pill">Thẻ ôn lại</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 24px 24px 0;">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px;">
+<span lang="en" style="font-size: 40px; line-height: 48px; font-weight: 800; letter-spacing: -0.02em;">itinerary</span>
+<span style="font-size: 17px; line-height: 24px; color: var(--ink-muted);">/aɪˈtɪn.ə.rer.i/ · danh từ</span>
+</div>
+<button type="button" class="vr-say" aria-label="Nghe phát âm"><x-import component-from-global-scope="PassJlpt.Icon" name="volume" size="{{ 24 }}"></x-import></button>
+</div>
+
+<sc-if value="{{front}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="vr-card" onClick="{{flip}}" style="align-items: center; justify-content: center; min-height: 320px; text-align: center;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="eye" size="{{ 32 }}"></x-import>
+<strong style="font-size: 18px; line-height: 24px;">Chạm để xem nghĩa</strong>
+<span style="font-size: 14px; line-height: 20px; color: var(--ink-muted);">Tự nhớ nghĩa trước khi lật thẻ</span>
+</button>
+</sc-if>
+
+<sc-if value="{{back}}" hint-placeholder-val="{{ true }}">
+<section class="vr-card" aria-label="Mặt sau thẻ" style="cursor: default;">
+<p style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700;">lịch trình (chuyến đi, công tác)</p>
+<dl class="vr-dl">
+<div><dt>Ví dụ</dt><dd><span lang="en">Please check the revised itinerary before Friday's trip to Singapore.</span><br><span style="color: var(--ink-muted);">Vui lòng xem lịch trình đã sửa trước chuyến đi Singapore hôm thứ Sáu.</span></dd></div>
+<div><dt>Cụm hay gặp</dt><dd lang="en">travel itinerary · a detailed itinerary · revise the itinerary</dd></div>
+<div><dt>Gần nghĩa</dt><dd><span lang="en">schedule</span>, <span lang="en">agenda</span> (agenda là chương trình họp, không phải chuyến đi)</dd></div>
+<div><dt>Hay gặp ở</dt><dd>Part 3, Part 4 và email trong Part 7</dd></div>
+</dl>
+</section>
+</sc-if>
+</div>
+</main>
+
+<footer style="padding: 12px 16px 20px; border-top: 2px solid var(--line); background: var(--surface);">
+<sc-if value="{{back}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="PassJlpt.ReviewRating" intervals="{{intervals}}" on-rate="{{rate}}"></x-import>
+</sc-if>
+<sc-if value="{{front}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="PassJlpt.Button" variant="primary" size="lg" block="{{ true }}" on-click="{{flip}}">Lật thẻ</x-import>
+</sc-if>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"flipped":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+componentDidUpdate(prev) { if ((prev && prev.flipped) !== this.props.flipped) this.setState({ open: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const open = s.open !== undefined ? s.open : this.props.flipped !== false;
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    front: !open, back: open,
+    flip: () => this.setState({ open: true }),
+    rate: () => this.setState({ open: false }),
+    intervals: ['1 phút', '8 phút', '3 ngày', '7 ngày']
+  };
+}
+}
+</script>
+</body>
+</html>

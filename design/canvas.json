@@ -1,0 +1,345 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-06T05:44:38Z"
+ },
+ "title": "Pass TOEIC — Màn hình",
+ "launch": {
+  "view": "canvas",
+  "page": "exam"
+ },
+ "pages": [
+  {
+   "id": "start",
+   "name": "0 · Đăng nhập & đăng ký"
+  },
+  {
+   "id": "home",
+   "name": "1 · Trang chủ & luyện tập"
+  },
+  {
+   "id": "exam",
+   "name": "2 · Thi thử TOEIC"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "home",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Trang chủ · Mobile"
+  },
+  "PracticeHub.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "home",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Luyện theo Part · Mobile"
+  },
+  "PracticePart5.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "home",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Luyện Part 5 · có giải thích · Mobile"
+  },
+  "Dictation.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "home",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Nghe chép chính tả · Mobile"
+  },
+  "VocabReview.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "home",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Ôn từ vựng TOEIC · Mobile"
+  },
+  "ExamList.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "exam",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Danh sách đề · Mobile"
+  },
+  "ExamIntro.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "exam",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Trước khi thi · cấu trúc đề · Mobile"
+  },
+  "ExamPart1.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "exam",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Part 1 · Photographs · Mobile"
+  },
+  "ExamPart2.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "exam",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Part 2 · Question-Response · Mobile"
+  },
+  "ExamPart3.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "exam",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Part 3–4 · Conversations & Talks · Mobile"
+  },
+  "ExamPart5.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "exam",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Part 5 · Incomplete Sentences · Mobile"
+  },
+  "ExamPart6.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "exam",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Part 6 · Text Completion · Mobile"
+  },
+  "ExamPart7.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "exam",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Part 7 · Multiple Passages · Mobile"
+  },
+  "ExamResult.dc.html": {
+   "x": 3760,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "exam",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Kết quả · 10–990 · Mobile"
+  },
+  "AnswerReview.dc.html": {
+   "x": 4230,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "exam",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Xem lại câu sai · transcript · Mobile"
+  },
+  "ExamPart7Desktop.dc.html": {
+   "x": 0,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "exam",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Part 7 · chia đôi màn · Desktop"
+  },
+  "Welcome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "start",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Chào mừng · giới thiệu · Mobile"
+  },
+  "SignUp.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "start",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Đăng ký · Mobile"
+  },
+  "SignIn.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "start",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Đăng nhập · Mobile"
+  },
+  "VerifyEmail.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "start",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Xác minh email OTP · Mobile"
+  },
+  "ForgotPassword.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "start",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Quên mật khẩu · Mobile"
+  },
+  "ResetPassword.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "start",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Đặt mật khẩu mới · Mobile"
+  },
+  "SessionExpired.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "start",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Hết phiên đăng nhập · Mobile"
+  },
+  "AuthDesktop.dc.html": {
+   "x": 0,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "start",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Đăng nhập & đăng ký · Desktop"
+  }
+ },
+ "order": [
+  "Welcome.dc.html",
+  "SignUp.dc.html",
+  "SignIn.dc.html",
+  "VerifyEmail.dc.html",
+  "ForgotPassword.dc.html",
+  "ResetPassword.dc.html",
+  "SessionExpired.dc.html",
+  "AuthDesktop.dc.html",
+  "Main.dc.html",
+  "PracticeHub.dc.html",
+  "PracticePart5.dc.html",
+  "Dictation.dc.html",
+  "VocabReview.dc.html",
+  "ExamList.dc.html",
+  "ExamIntro.dc.html",
+  "ExamPart1.dc.html",
+  "ExamPart2.dc.html",
+  "ExamPart3.dc.html",
+  "ExamPart5.dc.html",
+  "ExamPart6.dc.html",
+  "ExamPart7.dc.html",
+  "ExamResult.dc.html",
+  "AnswerReview.dc.html",
+  "ExamPart7Desktop.dc.html"
+ ],
+ "notes": {
+  "home_m": {
+   "x": 0,
+   "y": -300,
+   "text": "Trang chủ, luyện theo Part, chép chính tả, từ vựng · Mobile",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "home"
+  },
+  "exam_m": {
+   "x": 0,
+   "y": -300,
+   "text": "Chọn đề → Part 1–7 → kết quả → xem lại · Mobile",
+   "kind": "title1",
+   "maxW": 4620,
+   "page": "exam"
+  },
+  "exam_d": {
+   "x": 0,
+   "y": 1144,
+   "text": "Part 7 trên màn rộng · Desktop",
+   "kind": "title1",
+   "maxW": 4620,
+   "page": "exam"
+  },
+  "start_m": {
+   "x": 0,
+   "y": -300,
+   "text": "Chào mừng, đăng ký, đăng nhập, xác minh email, quên mật khẩu · Mobile",
+   "kind": "title1",
+   "maxW": 3210,
+   "page": "start"
+  },
+  "start_d": {
+   "x": 0,
+   "y": 1144,
+   "text": "Đăng nhập & đăng ký · Desktop",
+   "kind": "title1",
+   "maxW": 3210,
+   "page": "start"
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Pass JLPT",
+   "namespace": "passjlpt",
+   "artifact": "https://claude.ai/code/artifact/6746c878-86b8-4dcd-a9e1-2c336f2a032a",
+   "version": "1796533905-0141",
+   "copiedAt": "2026-12-06T05:44:38Z"
+  }
+ ]
+}

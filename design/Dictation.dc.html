@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nghe chép chính tả</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+.dc-line{margin:0;font-size:21px;line-height:52px;font-weight:500}
+.dc-in{box-sizing:border-box;width:112px;height:44px;padding:0 10px;margin:0 2px;border-radius:12px;border:2px solid var(--line-strong);background:var(--surface-raised);color:var(--ink);font:inherit;font-size:19px;font-weight:600;vertical-align:middle}
+.dc-in:focus{outline:none;box-shadow:var(--focus-ring)}
+.dc-ok{border-color:var(--correct);background:var(--correct-soft)}
+.dc-bad{border-color:var(--wrong);background:var(--wrong-soft)}
+.dc-mode{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:9999px;border:2px solid var(--line);background:var(--surface-raised);font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.dc-mode[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-soft);color:var(--ai)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header style="display: flex; align-items: center; gap: 8px; padding: 12px 16px;">
+<a href="PracticeHub.dc.html" aria-label="Thoát bài luyện" style="display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1;"><x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ chép chính tả" value="{{ 3 }}" max="{{ 10 }}" value-text="3/10"></x-import></div>
+<span style="font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink-muted);">3/10</span>
+</header>
+
+<main style="flex-grow: 1; overflow-y: auto; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700;">Nghe và điền từ còn thiếu</h1>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">Câu hỏi Part 2. Nghe chậm lại nếu cần, rồi gõ đúng chính tả.</p>
+</div>
+
+<div role="group" aria-label="Kiểu luyện" style="display: flex; gap: 8px;">
+<button type="button" class="dc-mode" aria-pressed="true">Điền từ thiếu</button>
+<button type="button" class="dc-mode" aria-pressed="false">Chép cả câu</button>
+</div>
+
+<x-import component-from-global-scope="PassJlpt.AudioPlayer" title="Part 2 · Câu 12" title-lang="vi" badge="Lần nghe 2" duration="{{ 6 }}" default-speed="{{ 0.85 }}"></x-import>
+
+<section aria-label="Câu cần điền" style="padding: 16px 20px; border-radius: 22px; background: var(--surface-raised); box-shadow: var(--ledge);">
+<p class="dc-line" lang="en">Where should I <label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Từ thứ nhất</span><input class="dc-in {{c1}}" value="{{w1}}" onChange="{{set1}}" autocomplete="off" spellcheck="false"></label> these <label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Từ thứ hai</span><input class="dc-in {{c2}}" value="{{w2}}" onChange="{{set2}}" autocomplete="off" spellcheck="false"></label> of printer paper?</p>
+</section>
+
+<sc-if value="{{checked}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Phân tích âm" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 22px; background: var(--surface-sunken);">
+<strong style="font-size: 15px; line-height: 22px;">Vì sao dễ nghe nhầm</strong>
+<p style="margin: 0; font-size: 15px; line-height: 22px;"><span lang="en">these boxes</span> đọc nối thành /ðiːz ˈbɒksɪz/. Đuôi /ɪz/ ngắn và nhẹ, nên tai dễ bỏ qua số nhiều.</p>
+<p style="margin: 0; font-size: 15px; line-height: 22px;"><span lang="en">put these</span> nối /t/ với /ð/, nghe gần như <span lang="en">“pu-these”</span>.</p>
+</section>
+</sc-if>
+</main>
+
+<x-import component-from-global-scope="PassJlpt.CheckBar" state="{{bar}}" can-check="{{canCheck}}" heading="{{heading}}" answer="Where should I put these boxes of printer paper?" answer-lang="en" answer-label="Câu đầy đủ" explanation="Bạn đúng 1/2 từ. Nghe lại ở 0,75× và chú ý âm cuối của danh từ." on-check="{{check}}" on-continue="{{reset}}" on-skip="{{skip}}" sticky="{{ false }}"></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"status":{"editor":"enum","options":["idle","checked"],"default":"checked"},"$preview":{"width":390,"height":844}}'>
+const KEY = ['put', 'boxes'];
+function norm(v) { return String(v || '').trim().toLowerCase(); }
+class Component extends DCLogic {
+componentDidUpdate(prev) { if ((prev && prev.status) !== this.props.status) this.setState({ w1: undefined, w2: undefined, bar: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const st = this.props.status || 'checked';
+  const w1 = s.w1 !== undefined ? s.w1 : (st === 'checked' ? 'put' : '');
+  const w2 = s.w2 !== undefined ? s.w2 : (st === 'checked' ? 'box' : '');
+  const ok1 = norm(w1) === KEY[0];
+  const ok2 = norm(w2) === KEY[1];
+  const bar = s.bar !== undefined ? s.bar : (st === 'checked' ? 'wrong' : 'idle');
+  const checked = bar !== 'idle';
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    w1, w2, checked, bar,
+    c1: checked && bar !== 'skipped' ? (ok1 ? 'dc-ok' : 'dc-bad') : '',
+    c2: checked && bar !== 'skipped' ? (ok2 ? 'dc-ok' : 'dc-bad') : '',
+    heading: bar === 'wrong' && (ok1 || ok2) ? 'Gần đúng' : undefined,
+    canCheck: norm(w1) !== '' && norm(w2) !== '',
+    set1: (e) => this.setState({ w1: e.target.value }),
+    set2: (e) => this.setState({ w2: e.target.value }),
+    check: () => this.setState({ bar: ok1 && ok2 ? 'correct' : 'wrong' }),
+    skip: () => this.setState({ bar: 'skipped' }),
+    reset: () => this.setState({ w1: '', w2: '', bar: 'idle' })
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Part 7 chia đôi màn</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+.d7-root{height:100vh;min-height:640px}
+.d7-cols{flex-grow:1;min-height:0;display:flex;flex-wrap:wrap}
+.d7-left{flex:999 1 560px;min-width:0;height:100%;overflow-y:auto;box-sizing:border-box;padding:24px 32px 48px}
+.d7-right{flex:1 1 440px;min-width:0;height:100%;overflow-y:auto;box-sizing:border-box;padding:24px 24px 48px;background:var(--surface-raised);border-left:2px solid var(--line)}
+@media (max-width: 1000px){.d7-root{height:auto}.d7-left,.d7-right{height:auto;overflow:visible}.d7-right{border-left:0;border-top:2px solid var(--line)}}
+.d7-doc{max-width:720px;display:flex;flex-direction:column;gap:20px}
+.d7-card{padding:24px 28px;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge);line-height:1.7}
+.d7-card p{margin:0 0 12px}
+.d7-card table{width:100%;border-collapse:collapse;font-size:15px;line-height:22px}
+.d7-card td,.d7-card th{padding:8px 0;border-top:2px solid var(--line);text-align:left}
+.d7-card td:last-child,.d7-card th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.d7-lab{display:inline-flex;align-items:center;height:26px;padding:0 10px;margin-bottom:12px;border-radius:8px;background:var(--brand-soft);color:var(--brand-ink);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.d7-hl{background:var(--yuzu-soft);border-radius:4px;padding:0 2px}
+.d7-tool{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface-raised);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.d7-tool[aria-pressed="true"]{border-color:var(--yuzu-ledge);background:var(--yuzu-soft);color:var(--yuzu-ink)}
+.d7-q{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-top:2px solid var(--line)}
+.d7-q:first-of-type{border-top:0}
+.to-opt{box-sizing:border-box;width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface-raised);color:var(--ink);font:inherit;font-size:15px;line-height:20px;text-align:left;cursor:pointer}
+.to-letter{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9999px;border:2px solid var(--line-strong);font-size:13px;font-weight:800}
+.to-opt[aria-checked="true"]{border-color:var(--ai);background:var(--ai-soft);box-shadow:0 3px 0 var(--ai)}
+.to-opt[aria-checked="true"] .to-letter{border-color:var(--ai);background:var(--ai);color:var(--on-ai)}
+</style>
+</helmet>
+<div class="d7-root" data-theme="{{theme}}" style="display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 24px; background: var(--surface-raised); border-bottom: 2px solid var(--line);">
+<a href="ExamList.dc.html" aria-label="Thoát bài thi" style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="display: flex; flex-direction: column; min-width: 0;">
+<span style="font-size: 16px; line-height: 22px; font-weight: 800;">Đề 05 · Reading</span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Part 7 · Đoạn ba · Câu 196–200</span>
+</div>
+<div style="flex: 1 1 240px; max-width: 420px;"><x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ" value="{{answeredCount}}" max="{{ 200 }}" value-text="{{progressText}}"></x-import></div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 12px;">
+<x-import component-from-global-scope="PassJlpt.ExamTimer" seconds="{{ 412 }}"></x-import>
+<a href="ExamResult.dc.html" class="jp-btn jp-btn-primary" style="text-decoration: none; box-sizing: border-box;">Nộp bài</a>
+</div>
+</header>
+
+<div class="d7-cols">
+<main class="d7-left" aria-label="Các đoạn văn">
+<div class="d7-doc">
+<div role="toolbar" aria-label="Công cụ đọc" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<button type="button" class="d7-tool" aria-pressed="{{hlAria}}" onClick="{{toggleHl}}"><x-import component-from-global-scope="PassJlpt.Icon" name="brush" size="{{ 18 }}"></x-import>Tô sáng</button>
+<button type="button" class="d7-tool" aria-label="Giảm cỡ chữ" onClick="{{smaller}}"><x-import component-from-global-scope="PassJlpt.Icon" name="minus" size="{{ 18 }}"></x-import></button>
+<button type="button" class="d7-tool" aria-label="Tăng cỡ chữ" onClick="{{bigger}}"><x-import component-from-global-scope="PassJlpt.Icon" name="text-size" size="{{ 18 }}"></x-import>{{fsLabel}}</button>
+</div>
+
+<article class="d7-card" lang="en" style="font-size: {{fs}};" aria-labelledby="d7-a1">
+<span class="d7-lab" lang="vi">Đoạn 1 · Quảng cáo</span>
+<h2 id="d7-a1" style="margin: 0 0 8px; font-size: 22px; line-height: 28px; font-weight: 800;">Harbor View Conference Center</h2>
+<p>Meeting spaces for every team. Prices are per day and include Wi-Fi and a projector.</p>
+<table>
+<tr><th>Room</th><th>Guests</th><th>Rate</th></tr>
+<tr><td>Lotus Hall</td><td>up to 150</td><td>$1,200</td></tr>
+<tr><td>Garden Room</td><td>up to 60</td><td>$650</td></tr>
+<tr><td>Studio A</td><td>up to 25</td><td>$300</td></tr>
+</table>
+<p style="margin-top: 12px;">Catering is available for groups of 20 or more. <span class="{{hl}}">Book before March 1 and receive 10% off your room rate.</span></p>
+</article>
+
+<article class="d7-card" lang="en" style="font-size: {{fs}};" aria-labelledby="d7-a2">
+<span class="d7-lab" lang="vi">Đoạn 2 · Email</span>
+<p id="d7-a2" style="font-size: 15px; line-height: 22px; color: var(--ink-muted);"><strong style="color: var(--ink);">To:</strong> events@harborview.com · <strong style="color: var(--ink);">From:</strong> Daniel Ruiz · <strong style="color: var(--ink);">Date:</strong> <span class="{{hl}}">February 20</span> · <strong style="color: var(--ink);">Subject:</strong> Room request</p>
+<p>Hello,</p>
+<p>I would like to reserve a room for our regional sales workshop on March 14. We expect <span class="{{hl}}">about 45 participants</span>, and we will need lunch for everyone.</p>
+<p>I noticed the discount on your Web site. Could you confirm that it applies to this booking?</p>
+<p>Best regards,<br>Daniel Ruiz, Brightline Supplies</p>
+</article>
+
+<article class="d7-card" lang="en" style="font-size: {{fs}};" aria-labelledby="d7-a3">
+<span class="d7-lab" lang="vi">Đoạn 3 · Đánh giá</span>
+<p id="d7-a3" style="font-size: 15px; line-height: 22px; color: var(--ink-muted);">Posted March 18 by Daniel Ruiz · Rating: 4/5</p>
+<p>The room was the right size for our group, and the view of the harbor was a nice bonus. The projector stopped working twice, but the problem was quickly addressed by the staff.</p>
+<p>Lunch was excellent, and several participants asked for the caterer's name. I would happily hold our next workshop here.</p>
+</article>
+</div>
+</main>
+
+<aside class="d7-right" aria-label="Câu hỏi">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 4px;">
+<h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700;">Câu 196–200</h2>
+<span style="font-size: 13px; color: var(--ink-muted);">{{setDone}}</span>
+</div>
+<sc-for list="{{qs}}" as="q" hint-placeholder-count="5">
+<section class="d7-q" aria-labelledby="d7-q{{q.n}}">
+<p id="d7-q{{q.n}}" lang="en" style="margin: 0; font-size: 16px; line-height: 23px; font-weight: 700;">{{q.n}}. {{q.prompt}}</p>
+<div role="radiogroup" aria-labelledby="d7-q{{q.n}}" style="display: flex; flex-direction: column; gap: 6px;">
+<sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4">
+<button type="button" role="radio" class="to-opt" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="to-letter" aria-hidden="true">{{o.l}}</span><span lang="en">{{o.text}}</span></button>
+</sc-for>
+</div>
+</section>
+</sc-for>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 2px solid var(--line);">
+<h2 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 800;">Reading · câu 101–200</h2>
+<x-import component-from-global-scope="PassJlpt.QuestionNavigator" count="{{ 100 }}" current="{{ 96 }}" answered="{{navAnswered}}" flagged="{{navFlagged}}"></x-import>
+</div>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+const QS = [
+  { n: 196, prompt: 'What is the purpose of the e-mail?', opts: ['To cancel a booking', 'To reserve a space', 'To request a refund', 'To apply for a job'] },
+  { n: 197, prompt: 'Which room will Mr. Ruiz most likely book?', opts: ['Lotus Hall', 'Garden Room', 'Studio A', 'The Harbor Terrace'] },
+  { n: 198, prompt: 'What is suggested about Mr. Ruiz’s booking?', opts: ['It qualified for a discount.', 'It was moved to a later date.', 'It was for two days.', 'It was made by phone.'] },
+  { n: 199, prompt: 'In the review, the word “addressed” in paragraph 1, line 3, is closest in meaning to', opts: ['spoken to', 'dealt with', 'written on', 'sent to'] },
+  { n: 200, prompt: 'What will Mr. Ruiz most likely do in the future?', opts: ['Use the center again', 'Request a refund', 'Hire a new caterer', 'Buy a projector'] }
+];
+const L = ['A', 'B', 'C', 'D'];
+const SIZES = [15, 17, 19];
+const BEFORE = Array.from({ length: 95 }, (_, i) => i + 1).filter((n) => [12, 37, 58, 81].indexOf(n) < 0);
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const picks = s.picks || { 196: 1, 197: 1 };
+  const hl = s.hl !== undefined ? s.hl : true;
+  const fi = s.fi !== undefined ? s.fi : 1;
+  const setDone = Object.keys(picks).length;
+  const answered = 97 + BEFORE.length + setDone;
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    fs: SIZES[fi] + 'px', fsLabel: SIZES[fi] + 'px',
+    smaller: () => this.setState({ fi: Math.max(0, fi - 1) }),
+    bigger: () => this.setState({ fi: Math.min(SIZES.length - 1, fi + 1) }),
+    hl: hl ? 'd7-hl' : '', hlAria: hl ? 'true' : 'false',
+    toggleHl: () => this.setState({ hl: !hl }),
+    qs: QS.map((q) => ({ n: q.n, prompt: q.prompt, opts: q.opts.map((t, i) => ({ l: L[i], text: t, checked: picks[q.n] === i ? 'true' : 'false', pick: () => this.setState({ picks: Object.assign({}, picks, { [q.n]: i }) }) })) })),
+    setDone: 'Đã làm ' + setDone + '/5',
+    answeredCount: answered, progressText: answered + '/200 đã làm',
+    navAnswered: BEFORE.concat(Object.keys(picks).map((n) => Number(n) - 100)),
+    navFlagged: [37, 81]
+  };
+}
+}
+</script>
+</body>
+</html>

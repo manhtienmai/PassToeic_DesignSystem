@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hết phiên đăng nhập</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header style="display: flex; align-items: center; min-height: 68px; padding: 12px 16px; box-sizing: border-box;">
+<span style="font-size: 20px; line-height: 28px; font-weight: 800; letter-spacing: -0.01em;">Pass TOEIC</span>
+</header>
+
+<main style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px 24px 40px; text-align: center;">
+<span aria-hidden="true" style="display: grid; place-items: center; width: 96px; height: 96px; border-radius: 9999px; background: {{v.bg}}; color: {{v.fg}}; box-shadow: 0 6px 0 {{v.ledge}};"><x-import component-from-global-scope="PassJlpt.Icon" name="{{v.icon}}" size="{{ 44 }}"></x-import></span>
+<h1 style="margin: 0; font-size: 26px; line-height: 34px; font-weight: 800;">Phiên đăng nhập đã hết hạn</h1>
+<p style="margin: 0; max-width: 320px; font-size: 15px; line-height: 22px; color: var(--ink-muted);">{{v.text}}</p>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: var(--surface-sunken); font-size: 14px; line-height: 20px; text-align: left;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="cloud-download" size="{{ 20 }}"></x-import>
+<span>Bài thi dở, câu sai và từ vựng vẫn được lưu trên tài khoản.</span>
+</div>
+</main>
+
+<footer style="display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--surface-raised); border-top: 2px solid var(--line);">
+<a href="SignIn.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Đăng nhập lại</a>
+<sc-if value="{{v.other}}" hint-placeholder-val="{{ false }}">
+<a href="ForgotPassword.dc.html" class="jp-btn jp-btn-ghost jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Không phải tôi? Đổi mật khẩu</a>
+</sc-if>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"reason":{"editor":"enum","options":["inactive","otherDevice"],"default":"inactive"},"$preview":{"width":390,"height":844}}'>
+const V = {
+  inactive: { other: false, icon: 'moon', bg: 'var(--ai-soft)', fg: 'var(--ai)', ledge: 'var(--ai)', text: 'Bạn chưa mở Pass TOEIC trên máy này hơn 30 ngày, nên chúng mình đăng xuất để giữ an toàn cho tài khoản.' },
+  otherDevice: { other: true, icon: 'shield', bg: 'var(--yuzu-soft)', fg: 'var(--yuzu-ink)', ledge: 'var(--yuzu-ledge)', text: 'Tài khoản của bạn vừa đăng nhập trên một thiết bị khác (iPhone, 09:41 hôm nay), nên phiên trên máy này đã kết thúc.' }
+};
+class Component extends DCLogic {
+renderVals() {
+  return { theme: this.props.dark ? 'dark' : 'light', v: V[this.props.reason] || V.inactive };
+}
+}
+</script>
+</body>
+</html>

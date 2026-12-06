@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Part 3–4 Conversations và Talks</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+.xp-head .jp-timer{flex:none;white-space:nowrap}
+.xq{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge)}
+.xq-p{margin:0;font-size:16px;line-height:24px;font-weight:700}
+.xq-n{display:inline-grid;place-items:center;min-width:34px;height:26px;margin-right:8px;padding:0 6px;border-radius:8px;background:var(--surface-sunken);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;vertical-align:1px}
+.xq-o{box-sizing:border-box;width:100%;min-height:48px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface-raised);color:var(--ink);font:inherit;font-size:15px;line-height:21px;text-align:left;cursor:pointer}
+.xq-l{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9999px;border:2px solid var(--line-strong);font-size:13px;font-weight:800}
+.xq-o[aria-checked="true"]{border-color:var(--ai);background:var(--ai-soft);box-shadow:0 3px 0 var(--ai)}
+.xq-o[aria-checked="true"] .xq-l{border-color:var(--ai);background:var(--ai);color:var(--on-ai)}
+.xg{width:100%;border-collapse:collapse;font-size:15px;line-height:20px}
+.xg th,.xg td{padding:8px 12px;border-top:2px solid var(--line);text-align:left}
+.xg thead th{border-top:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.xg td:last-child,.xg th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.xp-grid-btn{flex:none;display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 14px;margin-bottom:4px;border-radius:14px;border:2px solid var(--line);background:var(--surface-raised);color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header class="xp-head" style="display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; background: var(--surface-raised); border-bottom: 2px solid var(--line);">
+<div style="display: flex; align-items: center; gap: 8px;">
+<a href="ExamList.dc.html" aria-label="Thoát bài thi" style="display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0;">
+<span style="font-size: 15px; line-height: 20px; font-weight: 700;">Đề 05 · Listening</span>
+<span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{partLabel}}</span>
+</div>
+<x-import component-from-global-scope="PassJlpt.ExamTimer" seconds="{{secs}}"></x-import>
+</div>
+<x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ" value="{{answeredCount}}" max="{{ 200 }}" value-text="{{progressText}}"></x-import>
+</header>
+
+<main style="flex-grow: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px;">
+<h1 style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 800;">{{setTitle}}</h1>
+<span style="font-size: 13px; font-weight: 700; color: var(--ink-muted);">{{setMeta}}</span>
+</div>
+
+<x-import component-from-global-scope="PassJlpt.AudioPlayer" title="{{audioTitle}}" title-lang="vi" mode="exam" exam-note="Đọc lướt câu hỏi trong lúc chờ. Sau bài nghe có 8 giây cho mỗi câu." duration="{{ 48 }}" default-position="{{ 21 }}" default-playing="{{ true }}"></x-import>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 4px 4px; border-radius: 22px; background: var(--brand-soft);">
+<figcaption style="padding: 0 12px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-ink);">Graphic · <span lang="en">{{graphicTitle}}</span></figcaption>
+<table class="xg" lang="en">
+<thead><tr><th scope="col">{{colA}}</th><th scope="col">{{colB}}</th></tr></thead>
+<tbody>
+<sc-for list="{{graphic}}" as="r" hint-placeholder-count="4">
+<tr><td>{{r.a}}</td><td>{{r.b}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</figure>
+
+<sc-for list="{{questions}}" as="q" hint-placeholder-count="3">
+<section class="xq" aria-label="Câu {{q.n}}">
+<p class="xq-p" lang="en"><span class="xq-n" lang="vi">{{q.n}}</span>{{q.prompt}}</p>
+<div role="radiogroup" aria-label="Lựa chọn câu {{q.n}}" style="display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4">
+<button type="button" role="radio" class="xq-o" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="xq-l" aria-hidden="true">{{o.l}}</span><span lang="en">{{o.text}}</span></button>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</main>
+
+<footer style="display: flex; align-items: center; gap: 12px; padding: 12px 16px 16px; background: var(--surface-raised); border-top: 2px solid var(--line);">
+<button type="button" class="xp-grid-btn" aria-label="Danh sách câu hỏi" onClick="{{openSheet}}"><x-import component-from-global-scope="PassJlpt.Icon" name="grid" size="{{ 18 }}"></x-import>{{navLabel}}</button>
+<p role="status" style="margin: 0 0 4px; min-width: 0; display: flex; flex-direction: column;"><strong style="font-size: 15px; line-height: 20px;">{{footTitle}}</strong><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Hết 3 câu tự sang bài tiếp</span></p>
+</footer>
+
+<x-import component-from-global-scope="PassJlpt.BottomSheet" title="Danh sách câu hỏi" description="{{sheetDesc}}" open="{{sheetOpen}}" on-close="{{closeSheet}}">
+<x-import component-from-global-scope="PassJlpt.QuestionNavigator" count="{{ 100 }}" current="{{curN}}" answered="{{answered}}" flagged="{{flagged}}" on-jump="{{closeSheet}}"></x-import>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"part":{"editor":"enum","options":["3","4"],"default":"3"},"sheetOpen":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const SETS = {
+  '3': {
+    partLabel: 'Part 3 · Conversations', setTitle: 'Câu 62–64', setMeta: 'Bài 8/13 · có hình', audioTitle: 'Hội thoại · Câu 62–64', secs: 1104,
+    footTitle: 'Đang phát hội thoại', sheetDesc: 'Listening · Part 3 là câu 32–70',
+    graphicTitle: 'Meeting Rooms · 4th Floor', colA: 'Room', colB: 'Seats',
+    graphic: [{ a: 'Maple', b: '8' }, { a: 'Oak', b: '12' }, { a: 'Pine', b: '20' }, { a: 'Cedar', b: '40' }],
+    questions: [
+      { n: 62, prompt: 'What is the purpose of the meeting?', opts: ['To train new employees', 'To review a budget', 'To plan a product launch', 'To interview job candidates'] },
+      { n: 63, prompt: 'Look at the graphic. Which room will the speakers most likely use?', opts: ['Maple', 'Oak', 'Pine', 'Cedar'] },
+      { n: 64, prompt: 'What will the woman most likely do next?', opts: ['Send an invitation', 'Order lunch', 'Call a client', 'Print some documents'] }
+    ],
+    base: Array.from({ length: 61 }, (_, i) => i + 1).filter((n) => n !== 9 && n !== 44)
+  },
+  '4': {
+    partLabel: 'Part 4 · Talks', setTitle: 'Câu 95–97', setMeta: 'Bài 9/10 · có hình', audioTitle: 'Thông báo · Câu 95–97', secs: 248,
+    footTitle: 'Đang phát bài nói', sheetDesc: 'Listening · Part 4 là câu 71–100',
+    graphicTitle: 'Departures · 10:30–11:00', colA: 'Destination', colB: 'Platform',
+    graphic: [{ a: 'Northgate', b: '1' }, { a: 'Hillview', b: '2' }, { a: 'Riverside', b: '4' }, { a: 'Lakeside', b: '6' }],
+    questions: [
+      { n: 95, prompt: 'Where is the announcement most likely being made?', opts: ['At an airport', 'At a train station', 'At a bus terminal', 'At a ferry port'] },
+      { n: 96, prompt: 'Look at the graphic. Which platform will the train to Riverside now leave from?', opts: ['Platform 1', 'Platform 2', 'Platform 4', 'Platform 6'] },
+      { n: 97, prompt: 'What are listeners asked to do?', opts: ['Show their tickets', 'Move to the front cars', 'Check a mobile app', 'Wait in a lounge'] }
+    ],
+    base: Array.from({ length: 94 }, (_, i) => i + 1).filter((n) => n !== 9 && n !== 44 && n !== 81)
+  }
+};
+const L = ['A', 'B', 'C', 'D'];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if ((prev && prev.part) !== this.props.part) this.setState({ picks: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const set = SETS[this.props.part] || SETS['3'];
+  const first = set.questions[0].n;
+  const picks = s.picks || { [first]: 2 };
+  const picked = Object.keys(picks).map(Number);
+  const answered = set.base.concat(picked);
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    partLabel: set.partLabel, setTitle: set.setTitle, setMeta: set.setMeta, audioTitle: set.audioTitle, secs: set.secs,
+    footTitle: set.footTitle, sheetDesc: set.sheetDesc,
+    graphicTitle: set.graphicTitle, colA: set.colA, colB: set.colB, graphic: set.graphic,
+    questions: set.questions.map((q) => ({
+      n: q.n, prompt: q.prompt,
+      opts: q.opts.map((t, i) => ({ l: L[i], text: t, checked: picks[q.n] === i ? 'true' : 'false', pick: () => this.setState({ picks: Object.assign({}, picks, { [q.n]: i }) }) }))
+    })),
+    answered, flagged: [9],
+    answeredCount: answered.length, progressText: answered.length + '/200 đã làm',
+    curN: first, navLabel: first + '/200',
+    sheetOpen: s.sheet !== undefined ? s.sheet : !!this.props.sheetOpen,
+    openSheet: () => this.setState({ sheet: true }),
+    closeSheet: () => this.setState({ sheet: false })
+  };
+}
+}
+</script>
+</body>
+</html>

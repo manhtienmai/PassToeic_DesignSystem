@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kết quả thi thử</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+.rs-row{display:flex;align-items:center;gap:12px}
+.rs-bar{position:relative;flex-grow:1;height:10px;border-radius:9999px;background:var(--surface-sunken);overflow:hidden}
+.rs-bar i{position:absolute;inset:0 auto 0 0;border-radius:9999px;background:var(--ai)}
+.rs-weak i{background:var(--yuzu-ledge)}
+.rs-h{margin:0;font-size:13px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.rs-mis{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:2px solid var(--line);color:var(--ink);text-decoration:none}
+.rs-mis:first-child{border-top:0}
+.rs-cnt{flex:none;display:grid;place-items:center;min-width:40px;height:32px;padding:0 8px;border-radius:9999px;background:var(--wrong-soft);color:var(--wrong);font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.rs-seg{display:inline-flex;gap:4px;padding:4px;border-radius:9999px;background:var(--surface-sunken)}
+.rs-seg button{height:32px;padding:0 12px;border:0;border-radius:9999px;background:transparent;color:var(--ink-muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.rs-seg button[aria-pressed="true"]{background:var(--surface-raised);color:var(--ai)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header style="display: flex; align-items: center; gap: 4px; padding: 12px 16px 4px;">
+<a href="ExamList.dc.html" aria-label="Về danh sách đề" style="display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<span style="flex-grow: 1; font-size: 15px; font-weight: 700;">Kết quả · Đề 05</span>
+<a href="ExamResult.dc.html" aria-label="Chia sẻ kết quả" style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="share" size="{{ 22 }}"></x-import></a>
+</header>
+
+<main style="flex-grow: 1; overflow-y: auto; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 24px;">
+<x-import component-from-global-scope="PassJlpt.Spotlight" tone="ai" eyebrow="Điểm ước tính" eyebrow-icon="target" title="725 / 990" subtitle="Tăng 15 điểm so với đề 03. Còn 25 điểm nữa là chạm mục tiêu 750." stats="{{stats}}" actions="{{actions}}" heading-level="{{ 1 }}">
+<x-import component-from-global-scope="PassJlpt.ProgressRing" value="{{ 725 }}" max="{{ 990 }}" size="{{ 104 }}" stroke="{{ 10 }}" tone="current" track="light" value-text="725" label="725 trên 990 điểm"></x-import>
+</x-import>
+
+<section aria-labelledby="rs-parts" style="display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+<h2 id="rs-parts" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700;">Theo Part</h2>
+<div class="rs-seg" role="group" aria-label="Hiển thị">
+<button type="button" aria-pressed="{{showCount}}" onClick="{{setCount}}">Số câu</button>
+<button type="button" aria-pressed="{{showPct}}" onClick="{{setPct}}">Tỉ lệ</button>
+</div>
+</div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<h3 class="rs-h">{{g.title}}</h3>
+<sc-for list="{{g.parts}}" as="p" hint-placeholder-count="4">
+<div class="rs-row">
+<span style="flex: none; width: 56px; font-size: 14px; line-height: 20px; font-weight: 700;">Part {{p.n}}</span>
+<span class="rs-bar {{p.cls}}" aria-hidden="true"><i style="width: {{p.pct}};"></i></span>
+<span style="flex: none; width: 64px; text-align: right; font-size: 14px; line-height: 20px; font-weight: 800; font-variant-numeric: tabular-nums;">{{p.label}}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">Điểm quy đổi là ước tính của Pass TOEIC, không phải điểm chính thức. Vạch vàng là Part dưới 65%.</p>
+</section>
+
+<section aria-labelledby="rs-time" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 22px; background: var(--yuzu-soft);">
+<h2 id="rs-time" style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 22px; font-weight: 800; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="clock" size="{{ 20 }}"></x-import>Hết giờ khi còn 4 câu Part 7</h2>
+<p style="margin: 0; font-size: 14px; line-height: 20px;">Bạn dùng 17 phút cho Part 5 (gợi ý khoảng 10 phút). Bớt 30 giây mỗi câu Part 5 là đủ thời gian làm hết Part 7.</p>
+</section>
+
+<section aria-labelledby="rs-mis" style="display: flex; flex-direction: column;">
+<h2 id="rs-mis" style="margin: 0 0 4px; font-size: 20px; line-height: 28px; font-weight: 700;">Sai nhiều nhất</h2>
+<a class="rs-mis" href="AnswerReview.dc.html"><span class="rs-cnt">7</span><span style="flex-grow: 1; display: flex; flex-direction: column;"><strong style="font-size: 15px; line-height: 20px;">Part 7 · ghép thông tin 2 đoạn</strong><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Câu 176–200</span></span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 20 }}"></x-import></a>
+<a class="rs-mis" href="AnswerReview.dc.html"><span class="rs-cnt">4</span><span style="flex-grow: 1; display: flex; flex-direction: column;"><strong style="font-size: 15px; line-height: 20px;">Part 3 · câu hỏi ý định người nói</strong><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Câu 45, 53, 59, 68</span></span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 20 }}"></x-import></a>
+<a class="rs-mis" href="AnswerReview.dc.html"><span class="rs-cnt">3</span><span style="flex-grow: 1; display: flex; flex-direction: column;"><strong style="font-size: 15px; line-height: 20px;">Part 6 · chèn câu vào đoạn</strong><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Câu 133, 138, 146</span></span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 20 }}"></x-import></a>
+</section>
+
+<a href="PracticeHub.dc.html" class="jp-btn jp-btn-secondary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Luyện Part 7</a>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const LIST = [{ n: 1, c: 6, t: 6 }, { n: 2, c: 20, t: 25 }, { n: 3, c: 30, t: 39 }, { n: 4, c: 22, t: 30 }];
+const READ = [{ n: 5, c: 24, t: 30 }, { n: 6, c: 10, t: 16 }, { n: 7, c: 33, t: 54 }];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const pct = !!s.pct;
+  const map = (p) => {
+    const v = Math.round((p.c / p.t) * 100);
+    return { n: p.n, pct: v + '%', cls: v < 65 ? 'rs-weak' : '', label: pct ? v + '%' : p.c + '/' + p.t };
+  };
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    stats: [{ label: 'Listening', value: '395', unit: '/495' }, { label: 'Reading', value: '330', unit: '/495' }, { label: 'Đúng', value: '145', unit: '/200' }],
+    actions: [{ label: 'Xem lại câu sai', href: 'AnswerReview.dc.html', icon: 'arrow-right' }],
+    groups: [
+      { title: 'Listening · đúng 78/100', parts: LIST.map(map) },
+      { title: 'Reading · đúng 67/100', parts: READ.map(map) }
+    ],
+    showCount: pct ? 'false' : 'true', showPct: pct ? 'true' : 'false',
+    setCount: () => this.setState({ pct: false }), setPct: () => this.setState({ pct: true })
+  };
+}
+}
+</script>
+</body>
+</html>

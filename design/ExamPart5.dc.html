@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Part 5 Incomplete Sentences</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+.xp-head .jp-timer{flex:none;white-space:nowrap}
+.xp-foot .jp-btn{white-space:nowrap;padding-left:12px;padding-right:12px}
+.to-opt{box-sizing:border-box;width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface-raised);box-shadow:0 4px 0 var(--line);color:var(--ink);font:inherit;font-size:17px;line-height:24px;font-weight:600;text-align:left;cursor:pointer}
+.to-letter{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9999px;border:2px solid var(--line-strong);font-size:14px;font-weight:800}
+.to-opt[aria-checked="true"]{border-color:var(--ai);background:var(--ai-soft);box-shadow:0 4px 0 var(--ai)}
+.to-opt[aria-checked="true"] .to-letter{border-color:var(--ai);background:var(--ai);color:var(--on-ai)}
+.to-blank{display:inline-block;min-width:72px;border-bottom:2px solid var(--ink);margin:0 2px}
+.xp-flag{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:9999px;border:0;background:transparent;color:var(--ai);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.xp-flag[aria-pressed="true"]{background:var(--yuzu-soft);color:var(--yuzu-ink)}
+.xp-grid-btn{flex:none;display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 14px;margin-bottom:4px;border-radius:14px;border:2px solid var(--line);background:var(--surface-raised);color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header class="xp-head" style="display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; background: var(--surface-raised); border-bottom: 2px solid var(--line);">
+<div style="display: flex; align-items: center; gap: 8px;">
+<a href="ExamList.dc.html" aria-label="Thoát bài thi" style="display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0;">
+<span style="font-size: 15px; line-height: 20px; font-weight: 700;">Đề 05 · Reading</span>
+<span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Part 5 · <span lang="en">Incomplete Sentences</span></span>
+</div>
+<x-import component-from-global-scope="PassJlpt.ExamTimer" seconds="{{ 4280 }}"></x-import>
+</div>
+<x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ" value="{{answeredCount}}" max="{{ 200 }}" value-text="{{progressText}}"></x-import>
+</header>
+
+<main style="flex-grow: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--surface-sunken);">
+<x-import component-from-global-scope="PassJlpt.Icon" name="speed" size="{{ 20 }}"></x-import>
+<p style="margin: 0; flex-grow: 1; font-size: 13px; line-height: 18px;"><strong>Nhịp ổn:</strong> 21 giây/câu. Giữ dưới 30 giây để còn đủ giờ cho Part 7.</p>
+</div>
+
+<section aria-label="Câu {{q.n}}" style="display: flex; flex-direction: column; gap: 20px; padding: 20px; border-radius: 22px; background: var(--surface-raised); box-shadow: var(--ledge);">
+<div style="display: flex; align-items: center; justify-content: space-between;">
+<span style="display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--ai-soft); color: var(--ai); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;">Câu {{q.n}}</span>
+<button type="button" class="xp-flag" aria-pressed="{{flagAria}}" onClick="{{toggleFlag}}"><x-import component-from-global-scope="PassJlpt.Icon" name="flag" size="{{ 18 }}"></x-import>{{flagLabel}}</button>
+</div>
+<p lang="en" style="margin: 0; font-size: 20px; line-height: 32px; font-weight: 500;">{{q.before}}<span class="to-blank" aria-label="chỗ trống"></span>{{q.after}}</p>
+<div role="radiogroup" aria-label="Các lựa chọn" style="display: flex; flex-direction: column; gap: 12px;">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+<button type="button" role="radio" class="to-opt" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="to-letter" aria-hidden="true">{{o.l}}</span><span lang="en">{{o.text}}</span></button>
+</sc-for>
+</div>
+</section>
+<p style="margin: 0 4px; font-size: 13px; line-height: 18px; color: var(--ink-muted);">Bài thi thử không hiện đúng/sai cho đến khi nộp bài.</p>
+</main>
+
+<footer class="xp-foot" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px 16px; background: var(--surface-raised); border-top: 2px solid var(--line);">
+<button type="button" class="xp-grid-btn" aria-label="Danh sách câu hỏi" onClick="{{openSheet}}"><x-import component-from-global-scope="PassJlpt.Icon" name="grid" size="{{ 18 }}"></x-import>{{q.n}}/200</button>
+<x-import component-from-global-scope="PassJlpt.Button" variant="secondary" on-click="{{prev}}" disabled="{{atFirst}}" block="{{ true }}" style="flex: 1 1 0;">Câu trước</x-import>
+<x-import component-from-global-scope="PassJlpt.Button" variant="primary" on-click="{{next}}" block="{{ true }}" style="flex: 1 1 0;">Câu tiếp</x-import>
+</footer>
+
+<x-import component-from-global-scope="PassJlpt.BottomSheet" title="Danh sách câu hỏi" description="Reading · câu 101–200 · Part 5 là 101–130" open="{{sheetOpen}}" on-close="{{closeSheet}}">
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<x-import component-from-global-scope="PassJlpt.QuestionNavigator" count="{{ 100 }}" current="{{navCur}}" answered="{{navAnswered}}" flagged="{{navFlagged}}" on-jump="{{closeSheet}}"></x-import>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">Ô số 1 trong lưới là câu 101.</p>
+<a href="ExamResult.dc.html" class="jp-btn jp-btn-secondary jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Nộp bài</a>
+</div>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"sheetOpen":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const QS = [
+  { n: 107, before: 'Ms. Tanaka has asked that all expense reports ', after: ' by the end of the month.', opts: ['submit', 'be submitted', 'submitting', 'to submit'] },
+  { n: 108, before: 'The marketing team will meet ', after: ' the conference room on the third floor.', opts: ['at', 'on', 'in', 'to'] },
+  { n: 109, before: '', after: ' the heavy rain, the outdoor concert was held as scheduled.', opts: ['Although', 'Despite', 'Because', 'However'] }
+];
+const L = ['A', 'B', 'C', 'D'];
+const LISTEN_DONE = 97;
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const qi = s.qi || 0;
+  const q = QS[qi];
+  const picks = s.picks || { 107: 1 };
+  const flags = s.flags || [];
+  const flagged = flags.indexOf(q.n) >= 0;
+  const readDone = [101, 102, 103, 104, 105, 106].concat(Object.keys(picks).map(Number));
+  const total = LISTEN_DONE + readDone.length;
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    q,
+    opts: q.opts.map((t, i) => ({ l: L[i], text: t, checked: picks[q.n] === i ? 'true' : 'false', pick: () => this.setState({ picks: Object.assign({}, picks, { [q.n]: i }) }) })),
+    flagAria: flagged ? 'true' : 'false', flagLabel: flagged ? 'Đã đánh dấu' : 'Đánh dấu',
+    toggleFlag: () => this.setState({ flags: flagged ? flags.filter((n) => n !== q.n) : flags.concat(q.n) }),
+    answeredCount: total, progressText: total + '/200 đã làm',
+    atFirst: qi === 0,
+    prev: () => this.setState({ qi: Math.max(0, qi - 1) }),
+    next: () => (qi < QS.length - 1 ? this.setState({ qi: qi + 1 }) : this.setState({ sheet: true })),
+    navCur: q.n - 100,
+    navAnswered: readDone.map((n) => n - 100),
+    navFlagged: flags.map((n) => n - 100),
+    sheetOpen: s.sheet !== undefined ? s.sheet : !!this.props.sheetOpen,
+    openSheet: () => this.setState({ sheet: true }),
+    closeSheet: () => this.setState({ sheet: false })
+  };
+}
+}
+</script>
+</body>
+</html>

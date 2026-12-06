@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Luyện theo Part</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--ai)}a:hover{color:var(--ai)}
+.ph-seg{display:flex;padding:4px;gap:4px;border-radius:9999px;background:var(--surface-sunken)}
+.ph-seg button{flex:1 1 0;height:40px;border:0;border-radius:9999px;background:transparent;color:var(--ink-muted);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.ph-seg button[aria-pressed="true"]{background:var(--surface-raised);color:var(--ai);box-shadow:var(--ledge)}
+.ph-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:2px solid var(--line);text-decoration:none;color:var(--ink)}
+.ph-row:first-child{border-top:0}
+.ph-num{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--ai-soft);color:var(--ai);font-size:20px;font-weight:800}
+.ph-weak .ph-num{background:var(--yuzu-soft);color:var(--yuzu-ink)}
+.ph-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:9999px;border:2px solid var(--line);background:var(--surface-raised);font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.ph-chip b{font-variant-numeric:tabular-nums;color:var(--wrong)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+
+<header style="display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 12px;">
+<div style="display: flex; align-items: center; justify-content: space-between;">
+<h1 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.01em;">Luyện theo Part</h1>
+<a href="Main.dc.html" aria-label="Tìm câu hỏi" style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="search" size="{{ 22 }}"></x-import></a>
+</div>
+<div class="ph-seg" role="group" aria-label="Chọn phần thi">
+<button type="button" aria-pressed="{{isL}}" onClick="{{showL}}">Listening · Nghe</button>
+<button type="button" aria-pressed="{{isR}}" onClick="{{showR}}">Reading · Đọc</button>
+</div>
+</header>
+
+<main style="flex-grow: 1; overflow-y: auto; padding: 4px 16px 96px; display: flex; flex-direction: column; gap: 24px;">
+<section aria-label="{{sectionLabel}}" style="display: flex; flex-direction: column;">
+<sc-for list="{{parts}}" as="p" hint-placeholder-count="4">
+<a class="ph-row {{p.cls}}" href="{{p.href}}">
+<span class="ph-num" aria-hidden="true">{{p.n}}</span>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+<strong style="font-size: 16px; line-height: 22px;">Part {{p.n}} · <span lang="en">{{p.en}}</span></strong>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{p.vi}} · {{p.count}} câu/đề</span>
+</span>
+<span style="flex: none; display: flex; flex-direction: column; align-items: flex-end;">
+<strong style="font-size: 16px; line-height: 22px; font-variant-numeric: tabular-nums;">{{p.acc}}</strong>
+<span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{p.note}}</span>
+</span>
+</a>
+</sc-for>
+</section>
+
+<section aria-labelledby="ph-types" style="display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; flex-direction: column;">
+<h2 id="ph-types" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700;">Dạng câu bạn hay sai</h2>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Chạm để luyện riêng một dạng. Số đỏ là câu sai chưa ôn.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="6">
+<a class="ph-chip" href="PracticePart5.dc.html">{{t.label}} <b>{{t.wrong}}</b></a>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="ph-modes" style="display: flex; flex-direction: column; gap: 12px;">
+<h2 id="ph-modes" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700;">Chế độ luyện</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+<a href="Dictation.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 22px; background: var(--brand-soft); color: var(--ink); text-decoration: none;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="keyboard" variant="duo" size="{{ 32 }}"></x-import>
+<strong style="font-size: 16px; line-height: 22px;">Chép chính tả</strong>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Nghe Part 2–4, gõ lại từng câu</span>
+</a>
+<a href="AnswerReview.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 22px; background: var(--yuzu-soft); color: var(--ink); text-decoration: none;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="replay" variant="duo" size="{{ 32 }}"></x-import>
+<strong style="font-size: 16px; line-height: 22px;">Làm lại câu sai</strong>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">38 câu từ 3 đề gần nhất</span>
+</a>
+<a href="ExamPart7.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 22px; background: var(--ai-soft); color: var(--ink); text-decoration: none;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="timer" variant="duo" size="{{ 32 }}"></x-import>
+<strong style="font-size: 16px; line-height: 22px;">Đọc tính giờ</strong>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Part 7 · mục tiêu dưới 1 phút/câu</span>
+</a>
+<a href="ExamIntro.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 22px; background: var(--surface-raised); box-shadow: var(--ledge); color: var(--ink); text-decoration: none;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="exam" variant="duo" size="{{ 32 }}"></x-import>
+<strong style="font-size: 16px; line-height: 22px;">Mini test</strong>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Đủ 7 Part, rút gọn còn 1 giờ</span>
+</a>
+</div>
+</section>
+</main>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0;">
+<x-import component-from-global-scope="PassJlpt.TabBar" active="bank"></x-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"section":{"editor":"enum","options":["listening","reading"],"default":"listening"},"$preview":{"width":390,"height":844}}'>
+const LISTENING = [
+  { n: 1, en: 'Photographs', vi: 'Mô tả tranh', count: 6, acc: 92, href: 'ExamPart1.dc.html' },
+  { n: 2, en: 'Question-Response', vi: 'Hỏi – đáp', count: 25, acc: 74, href: 'ExamPart2.dc.html' },
+  { n: 3, en: 'Conversations', vi: 'Hội thoại', count: 39, acc: 68, href: 'ExamPart3.dc.html' },
+  { n: 4, en: 'Talks', vi: 'Bài nói ngắn', count: 30, acc: 63, href: 'ExamPart3.dc.html' }
+];
+const READING = [
+  { n: 5, en: 'Incomplete Sentences', vi: 'Điền câu', count: 30, acc: 71, href: 'PracticePart5.dc.html' },
+  { n: 6, en: 'Text Completion', vi: 'Điền đoạn văn', count: 16, acc: 58, href: 'ExamPart6.dc.html' },
+  { n: 7, en: 'Reading Comprehension', vi: 'Đọc hiểu', count: 54, acc: 52, href: 'ExamPart7.dc.html' }
+];
+const TYPES_L = [
+  { label: 'Câu hỏi Wh-', wrong: 6 }, { label: 'Câu hỏi đuôi', wrong: 4 }, { label: 'Câu trả lời gián tiếp', wrong: 9 },
+  { label: 'Ý định người nói', wrong: 5 }, { label: 'Câu hỏi có biểu đồ', wrong: 3 }, { label: 'Nối âm, đồng âm', wrong: 7 }
+];
+const TYPES_R = [
+  { label: 'Từ loại', wrong: 8 }, { label: 'Giới từ', wrong: 5 }, { label: 'Thì động từ', wrong: 4 },
+  { label: 'Chèn câu vào đoạn', wrong: 6 }, { label: 'Từ đồng nghĩa', wrong: 5 }, { label: 'Đoạn kép, đoạn ba', wrong: 10 }
+];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const sec = s.sec || this.props.section || 'listening';
+  const list = sec === 'reading' ? READING : LISTENING;
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    isL: sec === 'listening' ? 'true' : 'false',
+    isR: sec === 'reading' ? 'true' : 'false',
+    showL: () => this.setState({ sec: 'listening' }),
+    showR: () => this.setState({ sec: 'reading' }),
+    sectionLabel: sec === 'reading' ? 'Các Part phần Reading' : 'Các Part phần Listening',
+    parts: list.map((p) => Object.assign({}, p, { acc: p.acc + '%', note: p.acc < 60 ? 'Cần ưu tiên' : 'Tỉ lệ đúng', cls: p.acc < 60 ? 'ph-weak' : '' })),
+    types: sec === 'reading' ? TYPES_R : TYPES_L
+  };
+}
+}
+</script>
+</body>
+</html>
