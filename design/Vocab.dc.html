@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Từ vựng TOEIC</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.vc-ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;color:var(--surface-raised);box-shadow:inset 0 -4px 0 #00000029}
+.vc-tools{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:4px 16px 8px}
+.vc-tool{flex:0 0 148px;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge);color:var(--ink);text-decoration:none}
+.vc-tool strong{font-size:15px;line-height:20px}
+</style>
+</helmet>
+<div class="m-frame" data-theme="{{theme}}">
+<header class="m-head" style="padding-top: 16px;">
+<h1 class="t-h1" style="flex-grow: 1;">Từ vựng</h1>
+<a href="VocabSearch.dc.html" class="m-icon-btn" aria-label="Tìm từ"><x-import component-from-global-scope="PassJlpt.Icon" name="search" size="{{ 22 }}"></x-import></a>
+</header>
+
+<main class="m-main m-main-tab">
+<x-import component-from-global-scope="PassJlpt.Spotlight" eyebrow="Ôn tập hôm nay" eyebrow-icon="calendar" title="24 từ đến hạn" subtitle="Khoảng 6 phút. Ôn trước 23:00 để giữ chuỗi 12 ngày." stats="{{stats}}" actions="{{actions}}">
+<x-import component-from-global-scope="PassJlpt.Sticker" name="vocab" size="{{ 104 }}" animate="float"></x-import>
+</x-import>
+
+<section aria-labelledby="vc-decks" style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;">
+<h2 id="vc-decks" class="t-h2">Bộ từ theo chủ đề</h2>
+<span class="t-sub">{{deckMeta}}</span>
+</div>
+<div class="t-seg" role="group" aria-label="Lọc bộ từ">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column;">
+<sc-for list="{{decks}}" as="d" hint-placeholder-count="6">
+<a class="t-row" href="VocabLearn.dc.html">
+<span class="vc-ic" aria-hidden="true" style="background: {{d.bg}};"><x-import component-from-global-scope="PassJlpt.Icon" name="{{d.icon}}" variant="duo" weight="bold" size="{{ 24 }}"></x-import></span>
+<span class="t-row-main">
+<strong>{{d.name}}</strong>
+<span style="display: flex; align-items: center; gap: 10px;"><span class="t-bar {{d.bar}}" aria-hidden="true"><i style="width: {{d.pct}};"></i></span><span class="t-sub t-num" style="flex: none;">{{d.count}}</span></span>
+</span>
+<sc-if value="{{d.due}}" hint-placeholder-val="{{ false }}"><span class="t-tag t-tag-ai">{{d.dueText}}</span></sc-if>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="vc-forget" style="display: flex; flex-direction: column; gap: 10px;">
+<h2 id="vc-forget" class="t-h2">Từ bạn hay quên</h2>
+<div class="t-chips-wrap">
+<a class="t-chip" href="WordDetail.dc.html" lang="en">reimburse</a>
+<a class="t-chip" href="WordDetail.dc.html" lang="en">tentative</a>
+<a class="t-chip" href="WordDetail.dc.html" lang="en">comply with</a>
+<a class="t-chip" href="WordDetail.dc.html" lang="en">itinerary</a>
+<a class="t-chip" href="WordDetail.dc.html" lang="en">in advance</a>
+</div>
+</section>
+
+<section aria-labelledby="vc-tools" style="display: flex; flex-direction: column; gap: 12px;">
+<h2 id="vc-tools" class="t-h2">Luyện thêm</h2>
+<div class="vc-tools">
+<a href="Notebook.dc.html" class="vc-tool"><x-import component-from-global-scope="PassJlpt.Sticker" name="star" size="{{ 56 }}"></x-import><strong>Sổ từ của tôi</strong><span class="t-sub">86 từ · 31 từ câu sai</span></a>
+<a href="MatchPairs.dc.html" class="vc-tool"><x-import component-from-global-scope="PassJlpt.Sticker" name="games" size="{{ 56 }}"></x-import><strong>Ghép cặp nhanh</strong><span class="t-sub">Từ ↔ nghĩa · 60 giây</span></a>
+<a href="LockScreenSetup.dc.html" class="vc-tool"><x-import component-from-global-scope="PassJlpt.Sticker" name="bell" size="{{ 56 }}"></x-import><strong>Học trên màn hình khoá</strong><span class="t-sub">Widget, thẻ từ không cần mở app</span></a>
+<a href="WordDetail.dc.html" class="vc-tool"><x-import component-from-global-scope="PassJlpt.Sticker" name="grammar" size="{{ 56 }}"></x-import><strong>Họ từ cho Part 5</strong><span class="t-sub">Danh, động, tính, trạng từ</span></a>
+<a href="WordDetail.dc.html" class="vc-tool"><x-import component-from-global-scope="PassJlpt.Sticker" name="chat" size="{{ 56 }}"></x-import><strong>Từ đồng nghĩa</strong><span class="t-sub">Cách đề diễn đạt lại ý</span></a>
+</div>
+</section>
+</main>
+
+<div class="m-tabbar"><x-import component-from-global-scope="PassJlpt.TabBar" active="vocab"></x-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const DECKS = [
+  { name: 'Văn phòng', icon: 'folder', bg: 'var(--chart-1)', done: 96, total: 120, due: 8 },
+  { name: 'Nhân sự & tuyển dụng', icon: 'users', bg: 'var(--chart-5)', done: 54, total: 110, due: 5 },
+  { name: 'Tài chính & ngân sách', icon: 'receipt', bg: 'var(--chart-3)', done: 41, total: 130, due: 7 },
+  { name: 'Đi công tác', icon: 'globe', bg: 'var(--ai)', done: 88, total: 100, due: 4 },
+  { name: 'Marketing & bán hàng', icon: 'megaphone', bg: 'var(--chart-6)', done: 37, total: 120, due: 0 },
+  { name: 'Nhà hàng & sự kiện', icon: 'calendar', bg: 'var(--chart-4)', done: 70, total: 70, due: 0 },
+  { name: 'Sản xuất & kho vận', icon: 'map', bg: 'var(--brand-ledge)', done: 0, total: 110, due: 0 },
+  { name: 'Hợp đồng & pháp lý', icon: 'shield', bg: 'var(--chart-5)', done: 0, total: 90, due: 0 }
+];
+const FILTERS = [{ id: 'all', label: 'Tất cả' }, { id: 'doing', label: 'Đang học' }, { id: 'done', label: 'Đã xong' }];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const f = s.f || 'all';
+  const list = DECKS.filter((d) => f === 'all' || (f === 'done' ? d.done === d.total : d.done < d.total && d.done > 0));
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    stats: [{ label: 'Đã thuộc', value: '386' }, { label: 'Đang học', value: '112' }, { label: 'Mục tiêu', value: '1.500' }],
+    actions: [{ label: 'Bắt đầu ôn', href: 'VocabReview.dc.html', icon: 'arrow-right' }, { label: 'Học từ mới', href: 'VocabLearn.dc.html' }],
+    filters: FILTERS.map((x) => ({ label: x.label, on: x.id === f ? 'true' : 'false', pick: () => this.setState({ f: x.id }) })),
+    deckMeta: list.length + ' bộ · 850 từ',
+    decks: list.map((d, i) => ({
+      name: d.name, icon: d.icon,
+      bg: d.bg,
+      pct: Math.round((d.done / d.total) * 100) + '%',
+      bar: d.done === d.total ? 't-bar-ok' : '',
+      count: d.done + '/' + d.total,
+      due: d.due > 0, dueText: d.due + ' đến hạn'
+    }))
+  };
+}
+}
+</script>
+</body>
+</html>

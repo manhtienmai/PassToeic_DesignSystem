@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thiết lập mục tiêu · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.gs-segs{flex-grow:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gs-segs span{height:8px;border-radius:9999px;background:var(--line)}
+.gs-segs span.on{background:var(--ai)}
+.gs-opt{box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:var(--surface-raised);box-shadow:0 4px 0 var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.gs-opt[aria-checked="true"]{border-color:var(--ai);background:var(--ai-soft);box-shadow:0 4px 0 var(--ai)}
+.gs-dot{flex:none;width:22px;height:22px;box-sizing:border-box;border-radius:9999px;border:2px solid var(--line-strong)}
+.gs-opt[aria-checked="true"] .gs-dot{border:7px solid var(--ai)}
+.gs-score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gs-score button{height:72px;border-radius:16px;border:2px solid var(--line);background:var(--surface-raised);box-shadow:0 4px 0 var(--line);color:var(--ink);font:inherit;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer}
+.gs-score button[aria-checked="true"]{border-color:var(--ai);background:var(--ai);color:var(--on-ai);box-shadow:0 4px 0 var(--ai)}
+</style>
+</helmet>
+<div class="d-focus" data-theme="{{theme}}">
+<header class="m-head">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}"><button type="button" class="m-icon-btn" aria-label="Quay lại" onClick="{{back}}" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></button></sc-if>
+<div class="gs-segs" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="{{stepNo}}" aria-label="{{progLabel}}"><span class="{{s1}}"></span><span class="{{s2}}"></span><span class="{{s3}}"></span><span class="{{s4}}"></span></div>
+<sc-if value="{{canSkip}}" hint-placeholder-val="{{ true }}"><button type="button" class="t-link" onClick="{{next}}">Bỏ qua</button></sc-if>
+</header>
+
+<main class="m-main">
+<sc-if value="{{isScore}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="t-over">Bước 1/4 · Mục tiêu</span><h1 class="t-h1">Bạn muốn đạt bao nhiêu điểm?</h1><p class="t-body" style="color: var(--ink-muted);">Lộ trình và điểm dự đoán sẽ so với mục tiêu này. Đổi được bất cứ lúc nào.</p></div>
+<div class="gs-score" role="radiogroup" aria-label="Điểm mục tiêu">
+<sc-for list="{{scores}}" as="o" hint-placeholder-count="6"><button type="button" role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
+</div>
+<section class="t-card" aria-labelledby="gs-now">
+<h2 id="gs-now" class="t-h3">Bạn đã thi TOEIC chưa?</h2>
+<div class="t-seg" role="group" aria-label="Đã thi TOEIC chưa">
+<button type="button" aria-pressed="{{notYetAria}}" onClick="{{setNotYet}}">Chưa thi</button>
+<button type="button" aria-pressed="{{hadAria}}" onClick="{{setHad}}">Đã thi</button>
+</div>
+<sc-if value="{{had}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="PassJlpt.TextField" label="Điểm gần nhất" type="number" input-mode="numeric" placeholder="10–990" default-value="585" hint="Dùng để gợi ý điểm bắt đầu."></x-import></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isDate}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="t-over">Bước 2/4 · Ngày thi</span><h1 class="t-h1">Khi nào bạn định thi?</h1><p class="t-body" style="color: var(--ink-muted);">Chưa đăng ký cũng được, chọn khoảng thời gian gần đúng.</p></div>
+<div role="radiogroup" aria-label="Thời điểm thi" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{dates}}" as="o" hint-placeholder-count="4"><button type="button" role="radio" class="gs-opt" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="gs-dot" aria-hidden="true"></span><span style="display: flex; flex-direction: column;"><strong style="font-size: 16px; line-height: 22px;">{{o.label}}</strong><span class="t-sub">{{o.desc}}</span></span></button></sc-for>
+</div>
+<x-import component-from-global-scope="PassJlpt.TextField" label="Ngày thi đã đăng ký (nếu có)" type="date" hint="Có ngày cụ thể thì lộ trình chia theo tuần chính xác hơn."></x-import>
+</sc-if>
+
+<sc-if value="{{isTime}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="t-over">Bước 3/4 · Thời gian học</span><h1 class="t-h1">Mỗi ngày bạn học được bao lâu?</h1></div>
+<div role="radiogroup" aria-label="Thời gian mỗi ngày" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{times}}" as="o" hint-placeholder-count="4"><button type="button" role="radio" class="gs-opt" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="gs-dot" aria-hidden="true"></span><span style="flex-grow: 1; display: flex; flex-direction: column;"><strong style="font-size: 16px; line-height: 22px;">{{o.label}}</strong><span class="t-sub">{{o.desc}}</span></span><sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}"><span class="t-tag t-tag-ai">Gợi ý</span></sc-if></button></sc-for>
+</div>
+<section class="t-card" aria-label="Nhắc học">
+<x-import component-from-global-scope="PassJlpt.Switch" label="Nhắc học mỗi ngày" description="Lúc 20:00, đổi được trong Cài đặt." default-checked="{{ true }}"></x-import>
+</section>
+</sc-if>
+
+<sc-if value="{{isPlan}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="t-over">Bước 4/4 · Lộ trình</span><h1 class="t-h1">Lộ trình của bạn đã sẵn sàng</h1></div>
+<section class="t-card" aria-label="Tóm tắt lộ trình" style="gap: 4px;">
+<div class="t-row"><span class="t-tile"><x-import component-from-global-scope="PassJlpt.Icon" name="target" variant="duo" size="{{ 22 }}"></x-import></span><span class="t-row-main"><strong>Mục tiêu {{scoreLabel}}</strong><span class="t-sub">{{fromLine}}</span></span><button type="button" class="t-link" onClick="{{goScore}}">Sửa</button></div>
+<div class="t-row"><span class="t-tile t-tile-brand"><x-import component-from-global-scope="PassJlpt.Icon" name="calendar" variant="duo" size="{{ 22 }}"></x-import></span><span class="t-row-main"><strong>{{dateLabel}}</strong><span class="t-sub">Mỗi tuần 1 đề thi thử</span></span><button type="button" class="t-link" onClick="{{goDate}}">Sửa</button></div>
+<div class="t-row"><span class="t-tile t-tile-yuzu"><x-import component-from-global-scope="PassJlpt.Icon" name="clock" variant="duo" size="{{ 22 }}"></x-import></span><span class="t-row-main"><strong>{{timeLabel}}</strong><span class="t-sub">{{timeDesc}}</span></span><button type="button" class="t-link" onClick="{{goTime}}">Sửa</button></div>
+</section>
+<div class="t-soft" style="background: var(--ai-soft);"><strong style="font-size: 16px;">Gợi ý: làm bài kiểm tra đầu vào</strong><p class="t-body" style="font-size: 14px; line-height: 20px;">Mini test đủ 7 Part giúp Pass TOEIC biết Part nào cần ưu tiên trước. Bạn có thể làm sau.</p></div>
+</sc-if>
+</main>
+
+<footer class="m-foot">
+<sc-if value="{{notPlan}}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="PassJlpt.Button" variant="primary" size="lg" block="{{ true }}" on-click="{{next}}">Tiếp tục</x-import></sc-if>
+<sc-if value="{{isPlan}}" hint-placeholder-val="{{ false }}">
+<a href="AuthDesktop.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Lưu lộ trình</a>
+<a href="ExamIntroDesktop.dc.html" class="jp-btn jp-btn-ghost jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Làm bài đầu vào trước</a>
+</sc-if>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"step":{"editor":"enum","options":["score","date","time","plan"],"default":"score"},"$preview":{"width":1440,"height":900}}'>
+const STEPS = ['score', 'date', 'time', 'plan'];
+const SCORES = [450, 550, 650, 750, 850, 900];
+const DATES = [
+  { id: '1m', label: 'Trong 1 tháng', desc: 'Tập trung đề thi thử và câu sai' },
+  { id: '3m', label: '2–3 tháng tới', desc: 'Cân bằng luyện Part và từ vựng' },
+  { id: '6m', label: '4–6 tháng tới', desc: 'Xây nền từ vựng, ngữ pháp trước' },
+  { id: 'none', label: 'Chưa xác định', desc: 'Học theo tuần, thêm ngày thi sau' }
+];
+const TIMES = [
+  { min: 15, label: '15 phút · Nhẹ nhàng', desc: '20 từ + 10 câu Part 5 mỗi ngày' },
+  { min: 30, label: '30 phút · Đều đặn', desc: 'Thêm 1 bài nghe Part 3 hoặc 4' },
+  { min: 45, label: '45 phút · Nghiêm túc', desc: 'Thêm 1 đoạn đọc Part 7' },
+  { min: 60, label: '60 phút · Tăng tốc', desc: 'Thêm nửa đề thi thử mỗi ngày' }
+];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.step !== this.props.step) this.setState({ step: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const step = s.step || this.props.step || 'score';
+  const i = STEPS.indexOf(step);
+  const score = s.score || 750;
+  const date = s.date || '3m';
+  const min = s.min || 30;
+  const had = !!s.had;
+  const dObj = DATES.find((d) => d.id === date);
+  const tObj = TIMES.find((t) => t.min === min);
+  const go = (k) => () => this.setState({ step: k });
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    isScore: step === 'score', isDate: step === 'date', isTime: step === 'time', isPlan: step === 'plan', notPlan: step !== 'plan',
+    canBack: i > 0, canSkip: step === 'date' || step === 'time',
+    back: () => this.setState({ step: STEPS[Math.max(0, i - 1)] }),
+    next: () => this.setState({ step: STEPS[Math.min(3, i + 1)] }),
+    stepNo: i + 1, progLabel: 'Bước ' + (i + 1) + ' trên 4',
+    s1: i >= 0 ? 'on' : '', s2: i >= 1 ? 'on' : '', s3: i >= 2 ? 'on' : '', s4: i >= 3 ? 'on' : '',
+    scores: SCORES.map((v) => ({ label: v === 900 ? '900+' : String(v), checked: v === score ? 'true' : 'false', pick: () => this.setState({ score: v }) })),
+    had, hadAria: had ? 'true' : 'false', notYetAria: had ? 'false' : 'true',
+    setHad: () => this.setState({ had: true }), setNotYet: () => this.setState({ had: false }),
+    dates: DATES.map((d) => ({ label: d.label, desc: d.desc, checked: d.id === date ? 'true' : 'false', pick: () => this.setState({ date: d.id }) })),
+    times: TIMES.map((t) => ({ label: t.label, desc: t.desc, rec: t.min === 30, checked: t.min === min ? 'true' : 'false', pick: () => this.setState({ min: t.min }) })),
+    scoreLabel: score === 900 ? '900+' : String(score), fromLine: had ? 'Điểm gần nhất 585' : 'Chưa thi lần nào',
+    dateLabel: dObj.id === 'none' ? 'Chưa có ngày thi' : 'Thi ' + dObj.label.toLowerCase(),
+    timeLabel: min + ' phút mỗi ngày', timeDesc: tObj.desc,
+    goScore: go('score'), goDate: go('date'), goTime: go('time')
+  };
+}
+}
+</script>
+</body>
+</html>

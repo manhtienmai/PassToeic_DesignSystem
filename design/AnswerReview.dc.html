@@ -5,6 +5,7 @@
 <title>Xem lại câu sai</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
 <script src="ds/passjlpt/components/bundle.js"></script>
 </head>
@@ -72,9 +73,10 @@ a{color:var(--ai)}a:hover{color:var(--ai)}
 <h2 id="ar-why" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 800;">Vì sao là (C)</h2>
 <p style="margin: 0; font-size: 15px; line-height: 22px;">Người nam nói có <span lang="en">fifteen people</span>, người nữ muốn <span lang="en">the smallest room that fits everyone</span>. Oak chỉ 12 chỗ nên không đủ; Pine 20 chỗ là phòng nhỏ nhất đủ chỗ.</p>
 <p style="margin: 0; font-size: 15px; line-height: 22px;">Bẫy: Oak là phòng “lần trước” được nhắc tới trong bài, nhưng đã bị loại.</p>
+<a href="AskQuestion.dc.html" class="t-link" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 14px;"><x-import component-from-global-scope="PassJlpt.Icon" name="sparkle" size="{{ 16 }}"></x-import>Hỏi thêm về câu này</a>
 </section>
 
-<x-import component-from-global-scope="PassJlpt.AudioPlayer" title="Hội thoại · Câu 62–64" title-lang="vi" badge="Nghe lại" duration="{{ 48 }}" default-position="{{ 12 }}"></x-import>
+<dc-import name="AudioBar" mode="practice" title="Hội thoại · Câu 62–64" badge="Nghe lại" duration="{{ 48 }}" position="{{ 12 }}" hint-size="100%,170px"></dc-import>
 
 <section aria-labelledby="ar-ts" style="display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 22px; background: var(--surface-raised); box-shadow: var(--ledge);">
 <div style="display: flex; align-items: center; justify-content: space-between;">

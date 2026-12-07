@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hỏi thêm về câu này</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.aq-scrim{position:absolute;inset:0;background:#0e0f1399}
+.aq-sheet{position:absolute;left:0;right:0;bottom:0;height:86%;display:flex;flex-direction:column;border-radius:28px 28px 0 0;background:var(--surface);box-shadow:var(--shadow-float);overflow:hidden}
+.aq-head{display:flex;align-items:center;gap:10px;padding:10px 16px 12px;border-bottom:2px solid var(--line);background:var(--surface-raised)}
+.aq-body{flex-grow:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:16px}
+.aq-ctx{display:flex;gap:10px;padding:10px 12px;border-radius:16px;background:var(--surface-raised);box-shadow:var(--ledge);font-size:14px;line-height:20px}
+.aq-me{align-self:flex-end;max-width:80%;padding:10px 14px;border-radius:18px 18px 6px 18px;background:var(--ai);color:var(--on-ai);font-size:15px;line-height:22px}
+.aq-ai{align-self:flex-start;max-width:88%;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:18px 18px 18px 6px;background:var(--surface-raised);box-shadow:var(--ledge);font-size:15px;line-height:22px}
+.aq-sugs{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px}
+.aq-input{display:flex;align-items:center;gap:8px;padding:10px 16px 16px;background:var(--surface)}
+.aq-input span{flex-grow:1;display:flex;align-items:center;height:48px;padding:0 16px;border-radius:9999px;border:2px solid var(--line);background:var(--surface-raised);color:var(--ink-muted);font-size:15px}
+.aq-send{flex:none;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:9999px;background:var(--ai);color:var(--on-ai)}
+</style>
+</helmet>
+<div class="m-frame" data-theme="{{theme}}">
+<header class="m-head" aria-hidden="true"><span class="m-icon-btn" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></span><span style="font-weight: 700;">Chữa đề 03 · câu 48</span></header>
+<main class="m-main" aria-hidden="true"><section class="t-card"><p lang="en" style="margin: 0; font-size: 17px; line-height: 26px; font-weight: 600;">Why does the man say, "That's a shame"?</p><span class="to-opt to-bad"><span class="to-letter">A</span>He disagrees with a price.</span><span class="to-opt to-ok"><span class="to-letter">C</span>He is disappointed the restaurant is too small.</span></section></main>
+<div class="aq-scrim" aria-hidden="true"></div>
+
+<section class="aq-sheet" role="dialog" aria-modal="true" aria-labelledby="aq-title">
+<div class="aq-head">
+<span style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--ai-soft); color: var(--ai);"><x-import component-from-global-scope="PassJlpt.Icon" name="sparkle" variant="duo" size="{{ 20 }}"></x-import></span>
+<div style="flex-grow: 1; display: flex; flex-direction: column;"><h2 id="aq-title" class="t-h3">Hỏi thêm về câu 48</h2><span class="t-sub">Part 3 · Ý định người nói · còn 8 lượt hôm nay</span></div>
+<a href="{{back}}" class="m-icon-btn" aria-label="Đóng"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+</div>
+<div class="aq-body" aria-live="polite">
+<div class="aq-ctx"><x-import component-from-global-scope="PassJlpt.Icon" name="info" size="{{ 18 }}"></x-import><span>Bạn chọn <b>(A)</b>, đáp án là <b>(C)</b>. Kumo đã đọc lời thoại và giải thích của câu này.</span></div>
+<sc-for list="{{chat}}" as="m" hint-placeholder-count="2">
+<sc-if value="{{m.me}}" hint-placeholder-val="{{ true }}"><div class="aq-me">{{m.text}}</div></sc-if>
+<sc-if value="{{m.ai}}" hint-placeholder-val="{{ true }}"><div class="aq-ai"><span>{{m.text}}</span><sc-if value="{{m.hasEn}}" hint-placeholder-val="{{ false }}"><span lang="en" style="padding-left: 10px; border-left: 3px solid var(--line); color: var(--ink-muted); font-size: 14px;">{{m.en}}</span></sc-if></div></sc-if>
+</sc-for>
+<p class="t-sub" style="font-size: 12px; line-height: 16px;">Câu trả lời do AI tạo, có thể sai. Thấy chưa đúng thì <a href="ReportQuestion.dc.html" class="t-link" style="font-size: 12px; min-height: 0; padding: 0;">báo lỗi</a>.</p>
+</div>
+<div class="aq-sugs" role="group" aria-label="Câu hỏi gợi ý"><sc-for list="{{sugs}}" as="g" hint-placeholder-count="3"><button type="button" class="t-chip" onClick="{{g.ask}}">{{g.q}}</button></sc-for></div>
+<div class="aq-input"><span>Hỏi bất cứ điều gì về câu này…</span><button type="button" class="aq-send" aria-label="Gửi"><x-import component-from-global-scope="PassJlpt.Icon" name="arrow-right" size="{{ 20 }}"></x-import></button></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const QA = [
+  { q: 'Vì sao không chọn A?', a: '(A) nói người đàn ông không đồng ý về giá, nhưng đến câu sau mới có người nhắc giá ("more expensive"), và người nói là chị Lisa. "That’s a shame" đáp lại câu ngay trước: nhà hàng chỉ đủ 20 chỗ.' },
+  { q: '"That’s a shame" nghĩa là gì?', a: 'Nghĩa là "tiếc thật", dùng khi nghe một tin không như mong muốn. Không mang nghĩa xấu hổ.', en: 'Example: "The concert was cancelled." "Oh, that’s a shame."' },
+  { q: 'Cho mình mẹo làm câu kiểu này', a: 'Câu "Why does the man say..." luôn đọc trước, ghi nhớ câu trích. Khi nghe tới câu đó, chú ý câu ngay trước nó: ý định gần như luôn là phản hồi cho câu trước.' }
+];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const asked = s.asked || [0];
+  const chat = [];
+  asked.forEach((i) => { chat.push({ me: true, ai: false, text: QA[i].q }); chat.push({ me: false, ai: true, text: QA[i].a, en: QA[i].en || '', hasEn: !!QA[i].en }); });
+  return {
+    theme: dark ? 'dark' : 'light', back: 'AnswerReview.dc.html', chat,
+    sugs: QA.map((x, i) => ({ q: x.q, i })).filter((x) => asked.indexOf(x.i) < 0).map((x) => ({ q: x.q, ask: () => this.setState({ asked: asked.concat([x.i]) }) }))
+  };
+}
+}
+</script>
+</body>
+</html>

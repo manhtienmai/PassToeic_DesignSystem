@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thông báo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.nt-item{position:relative;display:flex;gap:12px;padding:14px 12px;margin:0 -12px;border-radius:18px;color:var(--ink);text-decoration:none}
+.nt-item.unread{background:var(--surface-raised);box-shadow:var(--ledge)}
+.nt-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;color:#1d1b26;box-shadow:inset 0 -3px 0 #00000024}
+.nt-dot{position:absolute;right:12px;top:18px;width:10px;height:10px;border-radius:9999px;background:var(--ai)}
+.nt-body{flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding-right:18px}
+.nt-body strong{font-size:15px;line-height:21px}
+.nt-body > span{font-size:14px;line-height:20px;color:var(--ink-muted)}
+.nt-body small{font-size:12px;line-height:16px;font-weight:700;color:var(--ink-muted)}
+</style>
+</helmet>
+<div class="m-frame ob" data-theme="{{theme}}">
+<header class="m-head">
+<a href="Main.dc.html" class="m-icon-btn" aria-label="Quay lại Trang chủ" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<h1 class="t-h2" style="flex-grow: 1;">Thông báo</h1>
+<sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><button type="button" class="t-link" onClick="{{readAll}}">Đã đọc hết</button></sc-if>
+</header>
+<main class="m-main" style="gap: 14px;">
+<div class="t-seg" role="group" aria-label="Lọc thông báo"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 12px; text-align: center;">
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="sleep" mood="sleepy" size="{{ 120 }}" decorative="{{ true }}"></x-import>
+<h2 class="t-h3">Chưa có thông báo nào</h2>
+<p class="t-sub">Nhắc học, kết quả đề và bài mới trong lộ trình sẽ hiện ở đây.</p>
+</section>
+</sc-if>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section aria-label="{{g.title}}" style="display: flex; flex-direction: column; gap: 4px;">
+<h2 class="t-over" style="padding: 6px 0;">{{g.title}}</h2>
+<sc-for list="{{g.items}}" as="n" hint-placeholder-count="3">
+<a class="nt-item {{n.cls}}" href="{{n.href}}" onClick="{{n.read}}">
+<span class="nt-ic" aria-hidden="true" style="background: {{n.bg}};"><x-import component-from-global-scope="PassJlpt.Icon" name="{{n.icon}}" variant="duo" weight="bold" size="{{ 22 }}"></x-import></span>
+<span class="nt-body"><strong>{{n.title}}</strong><span>{{n.body}}</span><small>{{n.time}}</small></span>
+<sc-if value="{{n.unread}}" hint-placeholder-val="{{ false }}"><span class="nt-dot" aria-label="Chưa đọc"></span></sc-if>
+</a>
+</sc-for>
+</section>
+</sc-for>
+
+<a href="Settings.dc.html" class="t-soft" style="flex-direction: row; align-items: center; gap: 12px; color: var(--ink); text-decoration: none;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="bell" size="{{ 22 }}"></x-import>
+<span class="t-row-main"><strong style="font-size: 15px;">Cài đặt thông báo</strong><span class="t-sub">Giờ nhắc học, nhắc giữ chuỗi, tin khuyến mãi</span></span>
+<x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import>
+</a>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"state":{"editor":"enum","options":["list","empty"],"default":"list"},"$preview":{"width":390,"height":844}}'>
+const ITEMS = [
+  { g: 'Hôm nay', cat: 'study', icon: 'fire', bg: 'var(--ob-coral)', title: 'Còn 2 bài để giữ chuỗi 12 ngày', body: 'Ôn 24 từ và chép chính tả Part 2, khoảng 14 phút.', time: '20:00', href: 'Main.dc.html', unread: true },
+  { g: 'Hôm nay', cat: 'study', icon: 'flag', bg: 'var(--ob-violet)', title: 'Tuần 9 đã mở: Part 7 nhiều đoạn', body: 'Chặng Tăng tốc còn 2 tuần. Mục tiêu chặng: 700 ở đề thi thử #4.', time: '07:00', href: 'Roadmap.dc.html', unread: true },
+  { g: 'Hôm qua', cat: 'study', icon: 'exam', bg: 'var(--ob-sky)', title: 'Đề 03 đã chấm xong: 640 điểm', body: 'Tăng 40 điểm so với đề trước. Part 7 vẫn là chỗ mất điểm nhiều nhất.', time: '21:42', href: 'ExamResult.dc.html', unread: false },
+  { g: 'Hôm qua', cat: 'study', icon: 'trophy', bg: 'var(--ob-sun)', title: 'Mở huy hiệu Tai thính · Bạc', body: 'Bạn đã nghe xong 50 bài. Còn 50 bài nữa lên Vàng.', time: '21:40', href: 'Achievements.dc.html', unread: false },
+  { g: 'Tuần này', cat: 'study', icon: 'layers', bg: 'var(--ob-mint)', title: '24 từ đến hạn ôn', body: 'Chủ đề Văn phòng và Tài chính. Ôn đúng hạn giúp nhớ lâu hơn.', time: 'Thứ năm', href: 'VocabReview.dc.html', unread: false },
+  { g: 'Tuần này', cat: 'system', icon: 'cloud-download', bg: 'var(--ob-sky)', title: 'Có Đề 06 mới', body: 'Tải về để làm khi không có mạng, khoảng 72 MB.', time: 'Thứ ba', href: 'Downloads.dc.html', unread: false },
+  { g: 'Tuần này', cat: 'system', icon: 'card', bg: 'var(--ob-violet)', title: 'Gói Plus gia hạn ngày 15/2', body: 'Bạn có thể đổi gói hoặc huỷ gia hạn trước ngày này.', time: 'Thứ hai', href: 'Subscription.dc.html', unread: false }
+];
+const TABS = [{ id: 'all', label: 'Tất cả' }, { id: 'study', label: 'Học tập' }, { id: 'system', label: 'Hệ thống' }];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const tab = s.tab || 'all';
+  const read = s.read || {};
+  const empty = this.props.state === 'empty';
+  const list = empty ? [] : ITEMS.map((n, i) => Object.assign({ i }, n, { unread: n.unread && !read[i] && !s.all })).filter((n) => tab === 'all' || n.cat === tab);
+  const groups = [];
+  list.forEach((n) => {
+    let g = groups.find((x) => x.title === n.g);
+    if (!g) { g = { title: n.g, items: [] }; groups.push(g); }
+    g.items.push(Object.assign({}, n, { cls: n.unread ? 'unread' : '', read: () => this.setState({ read: Object.assign({}, read, { [n.i]: true }) }) }));
+  });
+  return {
+    theme: dark ? 'dark' : 'light',
+    tabs: TABS.map((t) => ({ label: t.label, on: t.id === tab ? 'true' : 'false', pick: () => this.setState({ tab: t.id }) })),
+    groups, isEmpty: list.length === 0,
+    hasUnread: list.some((n) => n.unread),
+    readAll: () => this.setState({ all: true })
+  };
+}
+}
+</script>
+</body>
+</html>

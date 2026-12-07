@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Onboarding · Chào mừng</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.ow-hero{flex:1 1 auto;justify-content:space-between;padding-bottom:28px;border-radius:0 0 40px 40px}
+.ow-brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800}
+.ow-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--hero-on);color:var(--hero)}
+.ow-stage{position:relative;display:grid;place-items:center;padding-top:8px}
+.ow-bubble{position:absolute;left:4px;top:4px;max-width:150px;padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--surface-raised);color:var(--ink);font-size:14px;line-height:20px;font-weight:700;box-shadow:0 4px 0 #1d1b2626}
+.ow-blob{position:absolute;border-radius:9999px}
+.ow-pills{display:flex;gap:8px}
+.ow-pill{flex:1 1 0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px;border-radius:18px;background:var(--surface-raised);color:var(--ink);box-shadow:0 4px 0 #1d1b2626}
+.ow-pill b{font-size:14px;line-height:18px}
+.ow-pill span{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;color:#1d1b26}
+</style>
+</helmet>
+<div class="m-frame ob ob-sky" data-theme="{{theme}}">
+<section class="ob-hero ow-hero" aria-label="Chào mừng">
+<div class="ob-top" style="justify-content: space-between;">
+<span class="ow-brand"><span class="ow-mark" aria-hidden="true"><x-import component-from-global-scope="PassJlpt.Icon" name="target" weight="bold" size="{{ 20 }}"></x-import></span>Pass TOEIC</span>
+<button type="button" class="ob-round" aria-label="{{themeLabel}}" aria-pressed="{{darkAria}}" onClick="{{toggleTheme}}"><x-import component-from-global-scope="PassJlpt.Icon" name="{{themeIcon}}" size="{{ 22 }}"></x-import></button>
+</div>
+<div class="ow-stage">
+<span class="ow-blob" aria-hidden="true" style="width: 64px; height: 64px; right: 18px; top: 26px; background: var(--ob-sun);"></span>
+<span class="ow-blob" aria-hidden="true" style="width: 28px; height: 28px; left: 40px; bottom: 30px; background: var(--ob-coral);"></span>
+<span class="ow-blob" aria-hidden="true" style="width: 18px; height: 18px; right: 70px; bottom: 12px; background: var(--ob-violet);"></span>
+<p class="ow-bubble">Chào bạn! Mình là Kumo, bạn học cùng mỗi ngày.</p>
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="wave" mood="happy" size="{{ 230 }}" decorative="{{ true }}"></x-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<h1 class="ob-title" style="font-size: 32px; line-height: 38px;">Đạt điểm TOEIC bạn cần, mỗi ngày một chút</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 500;">Trả lời 3 câu hỏi, Kumo xếp lộ trình vừa sức và kịp ngày thi.</p>
+</div>
+<div class="ow-pills" aria-label="3 câu hỏi">
+<div class="ow-pill"><span aria-hidden="true" style="background: var(--ob-coral);"><x-import component-from-global-scope="PassJlpt.Icon" name="target" weight="bold" size="{{ 18 }}"></x-import></span><b>Mục tiêu</b></div>
+<div class="ow-pill"><span aria-hidden="true" style="background: var(--ob-violet);"><x-import component-from-global-scope="PassJlpt.Icon" name="chart" weight="bold" size="{{ 18 }}"></x-import></span><b>Trình độ</b></div>
+<div class="ow-pill"><span aria-hidden="true" style="background: var(--ob-mint);"><x-import component-from-global-scope="PassJlpt.Icon" name="calendar" weight="bold" size="{{ 18 }}"></x-import></span><b>Ngày thi</b></div>
+</div>
+</section>
+<footer style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 20px 20px;">
+<a href="{{next}}" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Bắt đầu · chỉ 1 phút</a>
+<a href="SignIn.dc.html" class="t-link" style="min-height: 44px; display: inline-flex; align-items: center;">Tôi đã có tài khoản</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.dark !== this.props.dark) this.setState({ dark: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const propDark = this.props.dark === true || this.props.dark === 'true';
+  const dark = s.dark !== undefined ? s.dark : propDark;
+  return {
+    theme: dark ? 'dark' : 'light',
+    darkAria: dark ? 'true' : 'false',
+    themeIcon: dark ? 'sun' : 'moon',
+    themeLabel: dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối',
+    toggleTheme: () => this.setState({ dark: !dark }),
+    next: dark ? 'OnboardGoalDark.dc.html' : 'OnboardGoal.dc.html'
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thanh điều hướng website</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<header class="w-nav" style="font-family: var(--font-sans); color: var(--ink);">
+<div class="w-wrap w-nav-in">
+<a href="Landing.dc.html" class="w-brand"><span class="w-mark" aria-hidden="true"><x-import component-from-global-scope="PassJlpt.Icon" name="target" size="{{ 18 }}"></x-import></span>Pass TOEIC</a>
+<nav aria-label="Điều hướng website" class="w-nav-links">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="5"><a href="{{l.href}}" aria-current="{{l.cur}}">{{l.label}}</a></sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px;">
+<a href="AuthDesktop.dc.html" class="jp-btn jp-btn-ghost" style="text-decoration: none; box-sizing: border-box;">Đăng nhập</a>
+<a href="AuthDesktop.dc.html" class="jp-btn jp-btn-primary" style="text-decoration: none; box-sizing: border-box;">Học miễn phí</a>
+</div>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","pricing","download","blog","help","none"],"default":"home"},"$preview":{"width":1440,"height":80}}'>
+const LINKS = [
+  { id: 'home', label: 'Tính năng', href: 'Landing.dc.html' },
+  { id: 'pricing', label: 'Bảng giá', href: 'Pricing.dc.html' },
+  { id: 'download', label: 'Tải app', href: 'Download.dc.html' },
+  { id: 'blog', label: 'Blog', href: 'Blog.dc.html' },
+  { id: 'help', label: 'Trợ giúp', href: 'Help.dc.html' }
+];
+class Component extends DCLogic {
+renderVals() {
+  const a = this.props.active || 'home';
+  return { links: LINKS.map((l) => Object.assign({}, l, { cur: l.id === a ? 'page' : 'false' })) };
+}
+}
+</script>
+</body>
+</html>

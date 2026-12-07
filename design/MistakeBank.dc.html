@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ôn câu sai & câu đã lưu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.mb-sum{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:24px;background:var(--hero);color:#1d1b26;box-shadow:0 5px 0 var(--hero-ledge)}
+.mb-sum b{font-size:40px;line-height:44px;font-weight:800;font-variant-numeric:tabular-nums}
+.mb-topics{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px}
+.mb-topic{flex:none;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:16px;background:var(--surface-raised);box-shadow:var(--ledge);color:var(--ink);text-decoration:none}
+.mb-topic b{font-size:20px;line-height:24px;font-weight:800}
+.mb-topic > span{font-size:13px;line-height:18px;color:var(--ink-muted);white-space:nowrap}
+.mb-item{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:20px;background:var(--surface-raised);box-shadow:var(--ledge);color:var(--ink);text-decoration:none}
+.mb-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mb-q{margin:0;font-size:15px;line-height:22px}
+.mb-ans{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;line-height:20px}
+.mb-x{text-decoration:line-through;text-decoration-color:var(--wrong);text-decoration-thickness:2px;color:var(--ink-muted)}
+.mb-ok{font-weight:800;color:var(--correct)}
+.mb-note{display:flex;gap:8px;padding:8px 10px;border-radius:12px;background:var(--ai-soft);color:var(--ink);font-size:14px;line-height:20px}
+</style>
+</helmet>
+<div class="m-frame ob ob-coral" data-theme="{{theme}}">
+<header class="m-head">
+<a href="PracticeHub.dc.html" class="m-icon-btn" aria-label="Quay lại Luyện tập" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<h1 class="t-h2" style="flex-grow: 1;">Ôn câu sai</h1>
+</header>
+<main class="m-main" style="gap: 16px;">
+<section class="mb-sum" aria-label="Tổng quan">
+<b>12</b>
+<span style="flex-grow: 1; display: flex; flex-direction: column;"><strong style="font-size: 16px; line-height: 22px;">câu đến hạn ôn hôm nay</strong><span style="font-size: 14px; line-height: 20px; font-weight: 600;">Trong 31 câu sai · 9 câu đã lưu</span></span>
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="book" mood="determined" size="{{ 72 }}" decorative="{{ true }}" shadow="{{ false }}"></x-import>
+</section>
+
+<div class="t-seg" role="group" aria-label="Loại câu"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+
+<sc-if value="{{isWrong}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="mb-topics" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="mb-topics" class="t-over">Sai nhiều theo chủ điểm</h2>
+<div class="mb-topics"><sc-for list="{{topics}}" as="g" hint-placeholder-count="4"><a class="mb-topic" href="{{g.href}}"><b>{{g.n}}</b><span>{{g.label}}</span></a></sc-for></div>
+</section>
+</sc-if>
+
+<div style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px;" role="group" aria-label="Lọc theo Part"><sc-for list="{{parts}}" as="p" hint-placeholder-count="6"><button type="button" class="ob-chip" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
+
+<sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+<a class="mb-item" href="AnswerReview.dc.html">
+<div class="mb-top"><span class="t-tag t-tag-ai">Part {{it.part}}</span><span class="t-sub" style="flex-grow: 1;">{{it.src}}</span><sc-if value="{{it.due}}" hint-placeholder-val="{{ false }}"><span class="t-tag t-tag-bad">Ôn hôm nay</span></sc-if></div>
+<p class="mb-q" lang="en">{{it.q}}</p>
+<div class="mb-ans"><span>Bạn chọn <span class="mb-x" lang="en">{{it.mine}}</span></span><span aria-hidden="true">→</span><span class="mb-ok" lang="en">{{it.right}}</span><span class="t-sub">· {{it.meta}}</span></div>
+<sc-if value="{{it.hasNote}}" hint-placeholder-val="{{ false }}"><div class="mb-note"><x-import component-from-global-scope="PassJlpt.Icon" name="edit" size="{{ 16 }}"></x-import><span>{{it.note}}</span></div></sc-if>
+</a>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p class="t-sub" style="text-align: center; padding: 24px 0;">Không có câu nào ở Part này.</p></sc-if>
+</main>
+<footer class="m-foot">
+<a href="PracticePart5.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Làm lại 12 câu đến hạn</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"tab":{"editor":"enum","options":["wrong","saved"],"default":"wrong"},"$preview":{"width":390,"height":844}}'>
+const WRONG = [
+  { part: 5, src: 'Đề 05 · câu 109', q: '_____ the heavy rain, the outdoor product launch went ahead as planned.', mine: 'Although', right: 'Despite', meta: 'Sai 2 lần · Liên từ hay giới từ', due: true },
+  { part: 7, src: 'Đề 03 · câu 158', q: 'What is suggested about Ms. Patel?', mine: '(B)', right: '(D)', meta: 'Câu suy luận', due: true },
+  { part: 3, src: 'Đề 03 · câu 47 · giọng Úc', q: 'Why does the man say, "That’s a shame"?', mine: '(A)', right: '(C)', meta: 'Ý định người nói', due: true },
+  { part: 2, src: 'Đề 03 · câu 18', q: 'When will the shipment arrive?', mine: 'By truck.', right: 'Sometime next week.', meta: 'Bẫy từ nghe giống', due: false },
+  { part: 6, src: 'Đề 02 · câu 135', q: 'Sales fell in March. _____, the team revised its plan.', mine: 'However', right: 'Therefore', meta: 'Trạng từ nối', due: false },
+  { part: 5, src: 'Luyện Part 5 · câu 103', q: '...process invoices more _____ than the previous system did.', mine: 'efficient', right: 'efficiently', meta: 'Từ loại', due: false }
+];
+const SAVED = [
+  { part: 7, src: 'Đề 04 · câu 186 · ba văn bản', q: 'How much will Mr. Chen pay for the order?', mine: '(A)', right: '(C)', meta: 'Đã lưu 3/12', note: 'Giá ở văn bản 2, giảm giá ở văn bản 3.' },
+  { part: 4, src: 'Đề 02 · câu 92 · giọng Canada', q: 'Look at the graphic. Which floor will the meeting be on?', mine: '(B)', right: '(B)', meta: 'Làm đúng nhưng đoán', note: 'Nhìn bảng trước khi nghe.' },
+  { part: 5, src: 'Ngữ pháp · Thì động từ', q: 'By the time the CEO arrives, the staff _____ the room.', mine: 'prepare', right: 'will have prepared', meta: 'Đã lưu 1/12', note: '"By the time" + hiện tại → tương lai hoàn thành.' }
+];
+const TOPICS = [
+  { n: 8, label: 'Từ loại', href: 'GrammarDetail.dc.html' },
+  { n: 6, label: 'Bẫy đồng nghĩa', href: 'Paraphrase.dc.html' },
+  { n: 5, label: 'Liên từ hay giới từ', href: 'GrammarDetail.dc.html' },
+  { n: 4, label: 'Suy luận Part 7', href: 'PartTips.dc.html' }
+];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.tab !== this.props.tab) this.setState({ tab: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const tab = s.tab || this.props.tab || 'wrong';
+  const pf = s.pf || 0;
+  const src = tab === 'wrong' ? WRONG : SAVED;
+  const partsAvail = [0].concat(Array.from(new Set(src.map((x) => x.part))).sort());
+  const cur = partsAvail.indexOf(pf) >= 0 ? pf : 0;
+  const items = src.filter((x) => cur === 0 || x.part === cur);
+  return {
+    theme: dark ? 'dark' : 'light',
+    tabs: [{ id: 'wrong', label: 'Câu sai · 31' }, { id: 'saved', label: 'Đã lưu · 9' }].map((t) => ({ label: t.label, on: t.id === tab ? 'true' : 'false', pick: () => this.setState({ tab: t.id, pf: 0 }) })),
+    isWrong: tab === 'wrong', topics: TOPICS,
+    parts: partsAvail.map((p) => ({ label: p === 0 ? 'Tất cả' : 'Part ' + p, on: p === cur ? 'true' : 'false', pick: () => this.setState({ pf: p }) })),
+    items: items.map((x) => Object.assign({ due: false, note: '' }, x, { hasNote: !!x.note })),
+    empty: items.length === 0
+  };
+}
+}
+</script>
+</body>
+</html>

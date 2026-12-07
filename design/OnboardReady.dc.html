@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Onboarding · Lộ trình đã sẵn sàng</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.or-hero{align-items:center;text-align:center;gap:6px;padding-bottom:24px}
+.or-conf{position:absolute;border-radius:4px;pointer-events:none}
+.or-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.or-tile{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:18px;color:#1d1b26}
+.or-tile small{font-size:12px;line-height:16px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.or-tile b{font-size:24px;line-height:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.or-tile span{font-size:13px;line-height:18px;font-weight:600}
+.or-path{display:flex;flex-direction:column}
+.or-step{position:relative;display:flex;gap:14px;padding-bottom:18px}
+.or-step:last-child{padding-bottom:0}
+.or-step::before{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:3px;border-radius:3px;background:var(--line)}
+.or-step:last-child::before{display:none}
+.or-node{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:9999px;color:#1d1b26;font-weight:800;box-shadow:inset 0 -3px 0 #00000026}
+</style>
+</helmet>
+<div class="m-frame ob ob-sky" data-theme="{{theme}}">
+<section class="ob-hero or-hero" aria-label="Hoàn tất">
+<div class="ob-top" style="align-self: stretch;">
+<a href="{{back}}" class="ob-round" aria-label="Sửa câu trả lời"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<span style="flex-grow: 1;"></span>
+</div>
+<span class="or-conf" aria-hidden="true" style="width: 12px; height: 12px; left: 64px; top: 70px; background: var(--ob-coral); transform: rotate(20deg);"></span>
+<span class="or-conf" aria-hidden="true" style="width: 10px; height: 16px; right: 72px; top: 92px; background: var(--ob-sun); transform: rotate(-25deg);"></span>
+<span class="or-conf" aria-hidden="true" style="width: 14px; height: 14px; left: 92px; top: 170px; border-radius: 9999px; background: var(--ob-violet);"></span>
+<span class="or-conf" aria-hidden="true" style="width: 12px; height: 12px; right: 50px; top: 176px; background: var(--ob-mint); transform: rotate(45deg);"></span>
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="trophy" mood="cheer" size="{{ 150 }}" decorative="{{ true }}"></x-import>
+<h1 class="ob-title">Lộ trình của bạn đã sẵn sàng!</h1>
+<p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 600;">Mỗi ngày khoảng <strong>40 phút</strong>, đổi được bất cứ lúc nào.</p>
+</section>
+
+<main class="m-main" style="gap: 18px; padding-top: 22px;">
+<div class="or-tiles" aria-label="Tóm tắt">
+<div class="or-tile" style="background: var(--ob-violet);"><small>Hiện tại</small><b>~500</b><span>Trung cấp</span></div>
+<div class="or-tile" style="background: var(--ob-coral);"><small>Mục tiêu</small><b>750</b><span>+250 điểm</span></div>
+<div class="or-tile" style="background: var(--ob-mint);"><small>Ngày thi</small><b>14/3</b><span>còn 97 ngày</span></div>
+</div>
+
+<section class="ob-card" aria-labelledby="or-plan" style="gap: 16px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="or-plan" class="t-h3">14 tuần đến ngày thi</h2><span class="t-sub">3 chặng</span></div>
+<ol class="or-path" style="margin: 0; padding: 0; list-style: none;">
+<sc-for list="{{phases}}" as="p" hint-placeholder-count="3">
+<li class="or-step">
+<span class="or-node" aria-hidden="true" style="background: {{p.bg}};">{{p.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 2px; padding-top: 2px;"><span class="t-sub" style="font-weight: 700;">{{p.when}}</span><strong style="font-size: 16px; line-height: 22px;">{{p.title}}</strong><span class="t-sub" style="font-size: 14px; line-height: 20px;">{{p.desc}}</span></div>
+</li>
+</sc-for>
+</ol>
+</section>
+</main>
+
+<footer class="m-foot">
+<a href="SignUp.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Tạo tài khoản để lưu lộ trình</a>
+<a href="Main.dc.html" class="jp-btn jp-btn-ghost jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Học thử trước đã</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const PHASES = [
+  { when: 'Tuần 1–4', title: 'Xây nền', desc: 'Từ vựng theo chủ đề, ngữ pháp Part 5–6', bg: 'var(--ob-violet)' },
+  { when: 'Tuần 5–10', title: 'Tăng tốc', desc: 'Nghe Part 3–4, đọc Part 7 có tính giờ', bg: 'var(--ob-coral)' },
+  { when: 'Tuần 11–14', title: 'Về đích', desc: 'Mỗi tuần 1 đề thi thử đủ 200 câu, ôn câu sai', bg: 'var(--ob-mint)' }
+];
+class Component extends DCLogic {
+renderVals() {
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  return {
+    theme: dark ? 'dark' : 'light',
+    back: dark ? 'OnboardDateDark.dc.html' : 'OnboardDate.dc.html',
+    phases: PHASES.map((p, i) => Object.assign({ n: i + 1 }, p))
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@
 <title>Part 3–4 Conversations và Talks</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
 <script src="ds/passjlpt/components/bundle.js"></script>
 </head>
@@ -49,7 +50,7 @@ a{color:var(--ai)}a:hover{color:var(--ai)}
 <span style="font-size: 13px; font-weight: 700; color: var(--ink-muted);">{{setMeta}}</span>
 </div>
 
-<x-import component-from-global-scope="PassJlpt.AudioPlayer" title="{{audioTitle}}" title-lang="vi" mode="exam" exam-note="Đọc lướt câu hỏi trong lúc chờ. Sau bài nghe có 8 giây cho mỗi câu." duration="{{ 48 }}" default-position="{{ 21 }}" default-playing="{{ true }}"></x-import>
+<dc-import name="AudioBar" mode="exam" title="{{audioTitle}}" note="Đọc lướt câu hỏi trong lúc chờ. Sau bài nghe có 8 giây cho mỗi câu." duration="{{ 48 }}" position="{{ 21 }}" playing="{{ true }}" hint-size="100%,150px"></dc-import>
 
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 4px 4px; border-radius: 22px; background: var(--brand-soft);">
 <figcaption style="padding: 0 12px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-ink);">Graphic · <span lang="en">{{graphicTitle}}</span></figcaption>

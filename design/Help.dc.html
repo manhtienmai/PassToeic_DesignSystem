@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trung tâm trợ giúp Pass TOEIC</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.hp-cat{display:flex;align-items:center;gap:14px;padding:18px;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge);color:var(--ink);text-decoration:none;font:inherit;text-align:left;border:0;cursor:pointer}
+.hp-cat[aria-pressed="true"]{box-shadow:0 4px 0 var(--ai);background:var(--ai-soft)}
+.hp-area{box-sizing:border-box;width:100%;min-height:140px;padding:12px 14px;border-radius:14px;border:2px solid var(--line-strong);background:var(--surface-raised);color:var(--ink);font:inherit;font-size:16px;line-height:24px;resize:vertical}
+.hp-area:focus{outline:none;box-shadow:var(--focus-ring)}
+</style>
+</helmet>
+<div class="w-page" data-theme="{{theme}}">
+<dc-import name="WebNav" active="help" hint-size="100%,73px"></dc-import>
+<main>
+<section style="padding: 56px 0 40px; background: var(--brand-soft);" aria-labelledby="hp-h1">
+<div class="w-wrap" style="display: flex; flex-direction: column; gap: 12px; max-width: 860px;">
+<h1 id="hp-h1" class="w-h1" style="font-size: clamp(32px, 4.4vw, 48px);">Chúng mình giúp gì được cho bạn?</h1>
+<p class="w-lead" style="color: var(--ink);">Tìm câu trả lời nhanh hoặc gửi câu hỏi cho đội hỗ trợ.</p>
+</div>
+</section>
+
+<div class="w-wrap" style="display: flex; flex-direction: column; gap: 40px; padding-top: 40px; padding-bottom: 72px;">
+<section aria-label="Chủ đề trợ giúp" class="w-grid3">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<button type="button" class="hp-cat" aria-pressed="{{c.on}}" onClick="{{c.pick}}"><span class="t-tile {{c.tile}}"><x-import component-from-global-scope="PassJlpt.Icon" name="{{c.icon}}" variant="duo" size="{{ 22 }}"></x-import></span><span style="display: flex; flex-direction: column;"><strong style="font-size: 16px; line-height: 22px;">{{c.label}}</strong><span class="t-sub">{{c.n}} bài</span></span></button>
+</sc-for>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+<section style="flex: 999 1 520px; min-width: 0;" aria-label="Hỏi đáp">
+<x-import component-from-global-scope="PassJlpt.Faq" heading="{{faqHeading}}" items="{{faq}}" search="{{ true }}" search-placeholder="Tìm câu hỏi, ví dụ: huỷ gói" default-open="{{ 0 }}"></x-import>
+</section>
+<section class="t-card" aria-labelledby="hp-contact" style="flex: 1 1 360px; padding: 24px; gap: 16px;">
+<h2 id="hp-contact" class="t-h2">Gửi câu hỏi</h2>
+<p class="t-sub" style="font-size: 14px;">Đội hỗ trợ trả lời qua email trong [THỜI GIAN PHẢN HỒI]. Báo lỗi một câu hỏi cụ thể thì dùng nút "Báo lỗi" ngay trong bài làm sẽ nhanh hơn.</p>
+<x-import component-from-global-scope="PassJlpt.TextField" label="Email nhận trả lời" type="email" auto-complete="email" placeholder="ten@email.com"></x-import>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700;">Nội dung<textarea class="hp-area" placeholder="Mô tả vấn đề, kèm tên đề và số câu nếu có"></textarea></label>
+<x-import component-from-global-scope="PassJlpt.Button" variant="primary" size="lg" block="{{ true }}">Gửi câu hỏi</x-import>
+<p class="t-sub" style="text-align: center;">Hoặc email <a href="#email" style="font-weight: 700;">[EMAIL HỖ TRỢ]</a></p>
+</section>
+</div>
+</div>
+</main>
+<dc-import name="WebFooter" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2400}}'>
+const CATS = [
+  { id: 'account', label: 'Tài khoản & đăng nhập', icon: 'user', n: 6 },
+  { id: 'billing', label: 'Gói Plus & thanh toán', icon: 'card', n: 5 },
+  { id: 'exam', label: 'Thi thử & điểm', icon: 'exam', n: 7 },
+  { id: 'vocab', label: 'Từ vựng & lịch ôn', icon: 'layers', n: 4 },
+  { id: 'sync', label: 'App, web & đồng bộ', icon: 'refresh', n: 5 },
+  { id: 'report', label: 'Báo lỗi nội dung', icon: 'flag', n: 3 }
+];
+const FAQ = {
+  account: [
+    { q: 'Tôi quên mật khẩu thì làm sao?', a: 'Ở màn đăng nhập, chọn "Quên mật khẩu?" rồi nhập email. Bạn sẽ nhận liên kết để đặt mật khẩu mới.' },
+    { q: 'Đổi email đăng nhập được không?', a: 'Được, trong Tài khoản. Bạn cần nhập mã gửi tới email mới để xác minh.' },
+    { q: 'Vì sao tôi bị đăng xuất?', a: 'Khi lâu không mở app hoặc tài khoản đăng nhập ở thiết bị khác, phiên cũ có thể kết thúc để giữ an toàn.' }
+  ],
+  billing: [
+    { q: 'Huỷ gói Plus thì sao?', a: 'Bạn vẫn dùng Plus đến hết kỳ đã trả, sau đó tài khoản trở về gói Miễn phí. Tiến độ được giữ nguyên.' },
+    { q: 'Mua trên app có dùng được trên web không?', a: 'Được. Gói Plus gắn với tài khoản, đăng nhập ở đâu cũng dùng được.' }
+  ],
+  exam: [
+    { q: 'Điểm thi thử được tính thế nào?', a: 'Pass TOEIC quy đổi số câu đúng của mỗi phần sang thang 5–495, cộng lại thành điểm ước tính 10–990. Đây không phải điểm chính thức.' },
+    { q: 'Tôi thoát giữa chừng thì bài làm có mất không?', a: 'Không. Bài làm được lưu liên tục, bạn làm tiếp ở đúng câu đang dừng trên app hoặc web.' },
+    { q: 'Vì sao không nghe lại được phần Listening?', a: 'Chế độ thi thật phát mỗi bài một lần như đề thật. Tắt chế độ này ở màn trước khi thi nếu bạn muốn luyện thoải mái.' }
+  ],
+  vocab: [{ q: 'Lịch ôn từ vựng hoạt động thế nào?', a: 'Sau mỗi lần ôn, bạn chọn Lại, Khó, Ổn hoặc Dễ. Từ càng dễ nhớ thì lần ôn tiếp theo càng cách xa.' }],
+  sync: [{ q: 'Học ngoại tuyến được không?', a: 'Với gói Plus, bạn tải đề về app để làm không cần mạng. Kết quả đồng bộ khi có mạng trở lại.' }],
+  report: [{ q: 'Tôi thấy một câu có đáp án sai', a: 'Bấm "Báo lỗi" ngay trong câu đó, chọn lý do và gửi. Đội nội dung sẽ kiểm tra lại.' }]
+};
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const c = s.c || 'exam';
+  const cObj = CATS.find((x) => x.id === c);
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    cats: CATS.map((x, i) => ({ label: x.label, icon: x.icon, n: x.n, tile: ['', 't-tile-brand', 't-tile-yuzu'][i % 3], on: x.id === c ? 'true' : 'false', pick: () => this.setState({ c: x.id }) })),
+    faqHeading: cObj.label, faq: FAQ[c]
+  };
+}
+}
+</script>
+</body>
+</html>

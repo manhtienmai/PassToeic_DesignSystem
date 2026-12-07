@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hoàn thành bài học</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.lc-hero{align-items:center;text-align:center;gap:6px;padding-bottom:24px}
+.lc-stars{display:flex;gap:6px;margin:4px 0}
+.lc-stars svg{width:38px;height:38px}
+.lc-stars polygon{stroke:#1d1b26;stroke-width:1.6;stroke-linejoin:round}
+.lc-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lc-tile{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:18px;background:var(--surface-raised);box-shadow:var(--ledge)}
+.lc-tile small{font-size:12px;line-height:16px;font-weight:700;color:var(--ink-muted)}
+.lc-tile b{font-size:22px;line-height:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.lc-wrong{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:2px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;line-height:21px}
+.lc-wrong:first-of-type{border-top:0}
+.lc-q{flex:none;min-width:44px;font-size:13px;font-weight:800;color:var(--ink-muted)}
+.lc-x{text-decoration:line-through;text-decoration-color:var(--wrong);text-decoration-thickness:2px;color:var(--ink-muted)}
+.lc-ok{font-weight:800;color:var(--correct)}
+</style>
+</helmet>
+<div class="m-frame ob {{heroCls}}" data-theme="{{theme}}">
+<main class="m-main" style="padding: 0 0 20px; gap: 18px;">
+<section class="ob-hero lc-hero" aria-label="Kết quả bài học">
+<div class="ob-top" style="align-self: stretch;"><a href="Main.dc.html" class="ob-round" aria-label="Đóng"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a><span style="flex-grow: 1;"></span><span class="ob-step">Tuần 9 · bài 5/7</span></div>
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="{{pose}}" mood="{{mood}}" size="{{ 132 }}" decorative="{{ true }}"></x-import>
+<div class="lc-stars" role="img" aria-label="{{starsLabel}}"><sc-for list="{{stars}}" as="st" hint-placeholder-count="3"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3.4 14.59,9.04 20.75,9.76 16.18,13.96 17.41,20.04 12,17 6.59,20.04 7.82,13.96 3.25,9.76 9.41,9.04" fill="{{st.fill}}"></polygon></svg></sc-for></div>
+<h1 class="ob-title">{{headline}}</h1>
+<p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 600;">Part 5 · 20 câu từ loại</p>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 0 16px;">
+<div class="lc-tiles">
+<div class="lc-tile"><small>Đúng</small><b>{{correct}}/20</b></div>
+<div class="lc-tile"><small>Thời gian</small><b>{{time}}</b></div>
+<div class="lc-tile"><small>XP</small><b style="color: var(--ai);">+{{xp}}</b></div>
+</div>
+
+<section class="ob-card" aria-labelledby="lc-cmp" style="gap: 8px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="lc-cmp" class="t-h3">Từ loại</h2><span class="t-sub">{{cmpText}}</span></div>
+<span class="t-bar {{barCls}}" aria-hidden="true" style="flex: none;"><i style="width: {{pct}};"></i></span>
+<p class="t-sub">{{tip}}</p>
+</section>
+
+<sc-if value="{{hasWrong}}" hint-placeholder-val="{{ true }}">
+<section class="ob-card" aria-labelledby="lc-wrong" style="gap: 2px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 6px;"><h2 id="lc-wrong" class="t-h3">{{wrongTitle}}</h2><a href="MistakeBank.dc.html" class="t-link" style="font-size: 14px;">Ôn câu sai</a></div>
+<sc-for list="{{wrong}}" as="w" hint-placeholder-count="4">
+<a class="lc-wrong" href="AnswerReview.dc.html"><span class="lc-q">Câu {{w.q}}</span><span style="flex-grow: 1;" lang="en"><span class="lc-x">{{w.mine}}</span> → <span class="lc-ok">{{w.right}}</span></span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a>
+</sc-for>
+</section>
+</sc-if>
+
+<section class="t-soft" aria-label="Rương cuối tuần" style="flex-direction: row; align-items: center; gap: 12px;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="gift" variant="duo" size="{{ 26 }}"></x-import>
+<span class="t-row-main" style="gap: 6px;"><strong style="font-size: 15px;">Rương tuần 9 · còn 2 bài</strong><span class="t-bar" aria-hidden="true" style="flex: none;"><i style="width: 71%;"></i></span></span>
+</section>
+</div>
+</main>
+<footer class="m-foot">
+<a href="{{nextHref}}" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">{{nextLabel}}</a>
+<a href="Main.dc.html" class="jp-btn jp-btn-ghost jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Về trang chủ</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"result":{"editor":"enum","options":["good","perfect","low"],"default":"good"},"$preview":{"width":390,"height":844}}'>
+const WRONG = [
+  { q: 103, mine: 'efficient', right: 'efficiently' },
+  { q: 108, mine: 'reliable', right: 'reliability' },
+  { q: 112, mine: 'decide', right: 'decision' },
+  { q: 117, mine: 'competition', right: 'competitive' },
+  { q: 104, mine: 'success', right: 'successful' },
+  { q: 106, mine: 'expand', right: 'expansion' },
+  { q: 110, mine: 'careful', right: 'carefully' },
+  { q: 114, mine: 'apply', right: 'applicants' },
+  { q: 119, mine: 'responsible', right: 'responsibility' },
+  { q: 120, mine: 'profit', right: 'profitable' },
+  { q: 115, mine: 'attend', right: 'attendance' }
+];
+const R = {
+  good: { correct: 16, stars: 2, time: '9:12', xp: 40, mood: 'happy', pose: 'none', hero: 'ob-mint', headline: 'Xong bài, làm tốt lắm!', cmp: 'Lần trước 70% → 80%', pct: 80, tip: 'Sau động từ thường, chỗ trống trước "than" hay cần trạng từ đuôi -ly.', next: ['Học tiếp: Ôn 24 từ đến hạn', 'VocabReview.dc.html'] },
+  perfect: { correct: 20, stars: 3, time: '7:48', xp: 60, mood: 'love', pose: 'trophy', hero: 'ob-sky', headline: 'Tuyệt đối 20/20!', cmp: 'Lần trước 80% → 100%', pct: 100, tip: 'Chủ điểm này đã chắc. Kumo sẽ giãn lịch ôn ra 2 tuần.', next: ['Học tiếp: Ôn 24 từ đến hạn', 'VocabReview.dc.html'] },
+  low: { correct: 9, stars: 1, time: '12:30', xp: 15, mood: 'determined', pose: 'book', hero: 'ob-coral', headline: 'Chưa ổn, thử lại nhé', cmp: 'Lần trước 60% → 45%', pct: 45, tip: 'Nhiều câu nhầm danh từ và tính từ. Xem lại bài Từ loại 10 phút rồi làm lại.', next: ['Làm lại 11 câu sai', 'PracticePart5.dc.html'] }
+};
+class Component extends DCLogic {
+renderVals() {
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const r = R[this.props.result] || R.good;
+  const nWrong = 20 - r.correct;
+  return {
+    theme: dark ? 'dark' : 'light', heroCls: r.hero, mood: r.mood, pose: r.pose, headline: r.headline,
+    stars: [0, 1, 2].map((i) => ({ fill: i < r.stars ? '#ffffff' : '#1d1b2629' })),
+    starsLabel: r.stars + ' trên 3 sao',
+    correct: r.correct, time: r.time, xp: r.xp, cmpText: r.cmp, pct: r.pct + '%', tip: r.tip,
+    barCls: r.pct >= 80 ? 't-bar-ok' : (r.pct < 60 ? 't-bar-weak' : ''),
+    hasWrong: nWrong > 0, wrongTitle: nWrong + ' câu sai đã vào sổ',
+    wrong: WRONG.slice(0, Math.min(nWrong, 4)),
+    nextLabel: r.next[0], nextHref: r.next[1]
+  };
+}
+}
+</script>
+</body>
+</html>

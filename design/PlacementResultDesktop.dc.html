@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kết quả kiểm tra đầu vào · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.pr-score{display:flex;align-items:baseline;gap:8px}
+.pr-score b{font-size:64px;line-height:66px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.pr-lr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pr-lr div{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:16px;background:var(--surface-raised);color:var(--ink);box-shadow:0 4px 0 #1d1b2626}
+.pr-lr small{font-size:12px;line-height:16px;font-weight:700;color:var(--ink-muted)}
+.pr-lr b{font-size:22px;line-height:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.pr-part{display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px}
+.pr-part span:first-child{flex:none;width:52px;font-weight:800}
+.pr-part span:last-child{flex:none;width:44px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.pr-change{display:flex;gap:12px;padding:12px 0;border-top:2px solid var(--line);font-size:15px;line-height:22px}
+.pr-change:first-of-type{border-top:0}
+.pr-change i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9999px;color:#1d1b26;font-style:normal}
+</style>
+</helmet>
+<div class="d-focus ob ob-violet" data-theme="{{theme}}">
+<main class="m-main" style="padding: 0 0 20px; gap: 18px;">
+<section class="ob-hero" aria-label="Điểm ước tính" style="gap: 12px;">
+<div class="ob-top"><a href="HomeDesktop.dc.html" class="ob-round" aria-label="Đóng"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a><span style="flex-grow: 1;"></span><span class="ob-step">Xong 40/40 câu · 14:02</span></div>
+<div class="ob-head" style="align-items: center;">
+<div class="ob-head-txt" style="padding-bottom: 0;"><span class="ob-step">Điểm ước tính</span><div class="pr-score"><b>~330</b><span style="font-size: 16px; font-weight: 700;">/ 990</span></div><span style="font-size: 15px; line-height: 22px; font-weight: 600;">Khoảng 290–370 · mức Cơ bản</span></div>
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="flag" mood="cheer" size="{{ 112 }}" decorative="{{ true }}" shadow="{{ false }}"></x-import>
+</div>
+<div class="pr-lr"><div><small>Nghe</small><b>~185</b></div><div><small>Đọc</small><b>~145</b></div></div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 0 16px;">
+<section class="ob-card" aria-labelledby="pr-parts" style="gap: 12px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="pr-parts" class="t-h3">Theo từng Part</h2><span class="t-sub">7 câu "Không chắc"</span></div>
+<sc-for list="{{parts}}" as="p" hint-placeholder-count="7">
+<div class="pr-part"><span>{{p.name}}</span><span class="t-bar {{p.cls}}" aria-hidden="true"><i style="width: {{p.pct}};"></i></span><span>{{p.label}}</span></div>
+</sc-for>
+<p class="t-sub">Mạnh nhất: Part 1 mô tả tranh. Cần ưu tiên: Part 3–4 hội thoại, bài nói và Part 7.</p>
+</section>
+
+<section class="ob-card" aria-labelledby="pr-plan" style="gap: 2px;">
+<h2 id="pr-plan" class="t-h3" style="padding-bottom: 6px;">Kumo đã chỉnh lộ trình</h2>
+<div class="pr-change"><i style="background: var(--ob-violet);"><x-import component-from-global-scope="PassJlpt.Icon" name="arrow-down" size="{{ 16 }}"></x-import></i><span><strong>Xây nền rút từ 6 xuống 5 tuần</strong><br><span class="t-sub">Bạn đã nắm Part 1 và từ vựng cơ bản tốt hơn ước tính ban đầu.</span></span></div>
+<div class="pr-change"><i style="background: var(--ob-coral);"><x-import component-from-global-scope="PassJlpt.Icon" name="headphones" size="{{ 16 }}"></x-import></i><span><strong>Thêm 2 bài nghe Part 3 mỗi tuần</strong><br><span class="t-sub">Đây là phần mất điểm nhiều nhất trong bài kiểm tra.</span></span></div>
+<div class="pr-change"><i style="background: var(--ob-mint);"><x-import component-from-global-scope="PassJlpt.Icon" name="target" size="{{ 16 }}"></x-import></i><span><strong>Mục tiêu 550 vẫn vừa sức</strong><br><span class="t-sub">Cần thêm khoảng 220 điểm trong 19 tuần, 20 phút mỗi ngày.</span></span></div>
+</section>
+<p class="t-sub" style="text-align: center;">Điểm ước tính từ 40 câu, chỉ để xếp lộ trình, không thay cho điểm thi thật.</p>
+</div>
+</main>
+<footer class="m-foot">
+<a href="RoadmapDesktop.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Xem lộ trình mới</a>
+<a href="AnswerReviewDesktop.dc.html" class="jp-btn jp-btn-ghost jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Xem lại 40 câu đã làm</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+const PARTS = [['Part 1', 3, 4], ['Part 2', 3, 6], ['Part 3', 2, 6], ['Part 4', 1, 4], ['Part 5', 5, 10], ['Part 6', 2, 4], ['Part 7', 1, 6]];
+class Component extends DCLogic {
+renderVals() {
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  return {
+    theme: dark ? 'dark' : 'light',
+    parts: PARTS.map(([name, ok, n]) => { const r = ok / n; return { name, label: ok + '/' + n, pct: Math.round(r * 100) + '%', cls: r >= 0.7 ? 't-bar-ok' : (r < 0.4 ? 't-bar-weak' : '') }; })
+  };
+}
+}
+</script>
+</body>
+</html>

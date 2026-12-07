@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tải app Pass TOEIC</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="w-page" data-theme="{{theme}}">
+<dc-import name="WebNav" active="download" hint-size="100%,73px"></dc-import>
+<main>
+<section class="w-sec" aria-labelledby="dl-h1">
+<div class="w-wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px;">
+<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 20px;">
+<h1 id="dl-h1" class="w-h1">Học TOEIC mọi lúc, trên mọi thiết bị</h1>
+<p class="w-lead">Một tài khoản cho iPhone, Android và web. Bài thi dở, sổ từ và lịch ôn luôn được đồng bộ.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<a href="#app-store" class="w-store" title="Thay bằng huy hiệu App Store chính thức"><x-import component-from-global-scope="PassJlpt.Icon" name="download" size="{{ 24 }}"></x-import><span><small>Tải trên</small>App Store</span></a>
+<a href="#google-play" class="w-store" title="Thay bằng huy hiệu Google Play chính thức"><x-import component-from-global-scope="PassJlpt.Icon" name="download" size="{{ 24 }}"></x-import><span><small>Tải trên</small>Google Play</span></a>
+</div>
+<p class="t-sub" style="font-size: 14px;">Hai nút trên là chỗ đặt huy hiệu chính thức của App Store và Google Play.</p>
+<a href="AuthDesktop.dc.html" class="t-link" style="font-size: 16px;">Hoặc học ngay trên web<x-import component-from-global-scope="PassJlpt.Icon" name="arrow-right" size="{{ 18 }}"></x-import></a>
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; align-items: center; gap: 16px;">
+<div class="w-ph" style="width: 260px; height: 260px;">[MÃ QR TẢI APP]</div>
+<span class="t-sub" style="font-size: 14px;">Quét bằng camera điện thoại để mở trang tải app</span>
+</div>
+</div>
+</section>
+
+<section class="w-sec w-sec-alt" aria-labelledby="dl-dev">
+<div class="w-wrap" style="display: flex; flex-direction: column; gap: 28px;">
+<h2 id="dl-dev" class="w-h2">Mỗi thiết bị một thế mạnh</h2>
+<div class="w-grid3">
+<div class="w-feature"><span class="t-tile"><x-import component-from-global-scope="PassJlpt.Icon" name="headphones" variant="duo" size="{{ 24 }}"></x-import></span><strong style="font-size: 18px;">Điện thoại</strong><p class="t-body" style="color: var(--ink-muted);">Ôn từ vựng và nghe Part 2–4 trên đường đi làm. Tải đề về để học không cần mạng.</p></div>
+<div class="w-feature"><span class="t-tile t-tile-brand"><x-import component-from-global-scope="PassJlpt.Icon" name="book" variant="duo" size="{{ 24 }}"></x-import></span><strong style="font-size: 18px;">Máy tính</strong><p class="t-body" style="color: var(--ink-muted);">Làm full test 2 giờ với màn hình rộng: Part 7 đặt đoạn văn và câu hỏi cạnh nhau.</p></div>
+<div class="w-feature"><span class="t-tile t-tile-yuzu"><x-import component-from-global-scope="PassJlpt.Icon" name="refresh" variant="duo" size="{{ 24 }}"></x-import></span><strong style="font-size: 18px;">Đồng bộ</strong><p class="t-body" style="color: var(--ink-muted);">Dừng đề ở câu 82 trên máy tính, mở app là làm tiếp đúng câu đó.</p></div>
+</div>
+</div>
+</section>
+
+<section class="w-sec" aria-labelledby="dl-req">
+<div class="w-wrap" style="display: flex; flex-direction: column; gap: 20px; max-width: 860px;">
+<h2 id="dl-req" class="w-h2">Yêu cầu hệ thống</h2>
+<div class="w-grid3">
+<div class="t-soft"><strong>iPhone, iPad</strong><span class="t-sub" style="font-size: 14px;">[PHIÊN BẢN iOS TỐI THIỂU]</span></div>
+<div class="t-soft"><strong>Android</strong><span class="t-sub" style="font-size: 14px;">[PHIÊN BẢN ANDROID TỐI THIỂU]</span></div>
+<div class="t-soft"><strong>Web</strong><span class="t-sub" style="font-size: 14px;">Phiên bản mới của Chrome, Safari, Edge hoặc Firefox</span></div>
+</div>
+</div>
+</section>
+</main>
+<dc-import name="WebFooter" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+renderVals() { return { theme: this.props.dark ? 'dark' : 'light' }; }
+}
+</script>
+</body>
+</html>

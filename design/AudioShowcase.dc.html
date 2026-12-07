@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trình phát âm thanh · các kiểu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}.as-l{margin:0;font-size:12px;line-height:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}</style></helmet>
+<div class="m-frame" data-theme="light">
+<header class="m-head"><h1 class="t-h2">Trình phát âm thanh</h1></header>
+<main class="m-main" style="gap: 12px;">
+<p class="as-l">Luyện tập · tua, tốc độ, lùi/tới 5 giây, lặp lại</p>
+<dc-import name="AudioBar" mode="practice" title="Part 3 · Câu 47–49" duration="38" position="12" hint-size="100%,170px"></dc-import>
+<p class="as-l">Gọn · trong danh sách, chữa đề, chép chính tả</p>
+<dc-import name="AudioBar" mode="compact" title="Câu 18" duration="14" position="4" speed="0.75" hint-size="100%,60px"></dc-import>
+<p class="as-l">Thi thử · phát 1 lần, không tua</p>
+<dc-import name="AudioBar" mode="exam" title="Part 2 · Câu 12" duration="14" position="9" playing="true" note="Nghe một câu hỏi rồi ba câu đáp (A)–(C)." hint-size="100%,150px"></dc-import>
+<div data-theme="dark" style="display: flex; flex-direction: column; gap: 12px; margin: 4px -16px 0; padding: 16px; background: var(--surface); color: var(--ink);">
+<p class="as-l">Giao diện tối</p>
+<dc-import name="AudioBar" mode="practice" title="Part 4 · Câu 92–94" badge="Giọng Canada" duration="34" position="20" hint-size="100%,170px"></dc-import>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

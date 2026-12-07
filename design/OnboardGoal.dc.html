@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Onboarding · Mục tiêu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.og-score{display:flex;align-items:baseline;gap:6px}
+.og-score b{font-size:60px;line-height:64px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.og-band{display:inline-flex;align-items:center;align-self:flex-start;gap:6px;height:30px;padding:0 12px;border-radius:9999px;background:var(--hero);color:var(--hero-on);font-size:13px;font-weight:800}
+</style>
+</helmet>
+<div class="m-frame ob ob-coral" data-theme="{{theme}}">
+<section class="ob-hero" aria-label="Bước 1 trên 3">
+<div class="ob-top">
+<a href="{{back}}" class="ob-round" aria-label="Quay lại"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<div class="ob-steps" role="img" aria-label="Bước 1 trên 3"><i class="on"></i><i></i><i></i></div>
+<a href="Main.dc.html" class="ob-skip">Bỏ qua</a>
+</div>
+<div class="ob-head">
+<div class="ob-head-txt"><span class="ob-step">Bước 1/3 · Mục tiêu</span><h1 class="ob-title">Bạn muốn đạt bao nhiêu điểm?</h1></div>
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="flag" mood="determined" size="{{ 118 }}" decorative="{{ true }}" shadow="{{ false }}"></x-import>
+</div>
+</section>
+
+<main class="m-main" style="gap: 18px; padding-top: 22px;">
+<section class="ob-card" aria-label="Điểm mục tiêu">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;">
+<div class="og-score"><b>{{score}}</b><span class="t-sub" style="font-size: 16px; font-weight: 700;">/ 990</span></div>
+<span class="og-band">{{band}}</span>
+</div>
+<p class="t-body" style="color: var(--ink-muted); font-size: 15px; line-height: 22px;">{{bandText}}</p>
+<x-import component-from-global-scope="PassJlpt.Slider" label="Kéo để chọn điểm mục tiêu" min="{{ 300 }}" max="{{ 990 }}" step="{{ 5 }}" value="{{score}}" on-change="{{onScore}}" marks="{{marks}}" tone="brand" hide-value="{{ true }}"></x-import>
+<div style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -18px; padding: 2px 18px 4px;"><sc-for list="{{quick}}" as="q" hint-placeholder-count="5"><button type="button" class="ob-chip" aria-pressed="{{q.on}}" onClick="{{q.pick}}">{{q.label}}</button></sc-for></div>
+</section>
+
+<section aria-labelledby="og-why" style="display: flex; flex-direction: column; gap: 10px;">
+<h2 id="og-why" class="t-h3">Bạn học TOEIC để làm gì? <span class="t-sub" style="font-weight: 500;">Chọn nhiều được</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{whys}}" as="w" hint-placeholder-count="5"><button type="button" class="ob-chip" aria-pressed="{{w.on}}" onClick="{{w.pick}}"><x-import component-from-global-scope="PassJlpt.Icon" name="{{w.icon}}" size="{{ 18 }}"></x-import>{{w.label}}</button></sc-for></div>
+</section>
+</main>
+
+<footer class="m-foot">
+<a href="{{next}}" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Tiếp tục</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const BANDS = [
+  { min: 0, label: 'Nền tảng', text: 'Hiểu câu ngắn, quen dần với giọng đọc và dạng đề.' },
+  { min: 450, label: 'Trung bình', text: 'Đọc được email, thông báo ngắn; nghe được ý chính.' },
+  { min: 600, label: 'Khá', text: 'Theo kịp hội thoại công việc thường ngày, ít bị bẫy Part 5.' },
+  { min: 750, label: 'Tốt', text: 'Dùng tiếng Anh tự tin trong công việc văn phòng.' },
+  { min: 860, label: 'Xuất sắc', text: 'Hầu như không bỏ sót ý khi nghe và đọc, làm kịp giờ Part 7.' }
+];
+const WHYS = [
+  { id: 'grad', label: 'Tốt nghiệp', icon: 'medal' },
+  { id: 'job', label: 'Xin việc', icon: 'bank' },
+  { id: 'promo', label: 'Thăng chức', icon: 'trophy' },
+  { id: 'abroad', label: 'Du học', icon: 'globe' },
+  { id: 'self', label: 'Tự nâng trình', icon: 'sparkle' }
+];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const score = s.score != null ? s.score : 750;
+  const why = s.why || { job: true };
+  const band = BANDS.filter((b) => score >= b.min).pop();
+  return {
+    theme: dark ? 'dark' : 'light',
+    back: dark ? 'OnboardWelcomeDark.dc.html' : 'OnboardWelcome.dc.html',
+    next: dark ? 'OnboardLevelDark.dc.html' : 'OnboardLevel.dc.html',
+    score, band: band.label, bandText: band.text,
+    onScore: (v) => this.setState({ score: +v }),
+    marks: [{ value: 450, label: '450' }, { value: 600, label: '600' }, { value: 750, label: '750' }, { value: 900, label: '900' }],
+    quick: [500, 600, 700, 800, 900].map((n) => ({ label: n + '+', on: score === n ? 'true' : 'false', pick: () => this.setState({ score: n }) })),
+    whys: WHYS.map((w) => ({ label: w.label, icon: w.icon, on: why[w.id] ? 'true' : 'false', pick: () => this.setState({ why: Object.assign({}, why, { [w.id]: !why[w.id] }) }) }))
+  };
+}
+}
+</script>
+</body>
+</html>

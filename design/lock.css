@@ -1,0 +1,50 @@
+/* Pass TOEIC · mô phỏng màn hình khoá iOS và Android (chỉ dùng cho demo) */
+.lk{position:relative;box-sizing:border-box;width:100%;height:100%;min-height:844px;overflow:hidden;display:flex;flex-direction:column;color:#fff;font-family:-apple-system,"SF Pro Display","Roboto","Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.lk-ios{background:radial-gradient(110% 60% at 15% 8%,#8fd0ff 0%,transparent 60%),radial-gradient(90% 55% at 95% 45%,#b9a7ff 0%,transparent 62%),radial-gradient(80% 50% at 10% 95%,#ff8a6c 0%,transparent 60%),linear-gradient(170deg,#2f6fd0 0%,#5b4fd6 55%,#3a2f86 100%)}
+.lk-and{background:radial-gradient(100% 55% at 85% 10%,#45d0b6 0%,transparent 60%),radial-gradient(90% 60% at 0% 70%,#5cbcff 0%,transparent 60%),linear-gradient(165deg,#1f8a7a 0%,#1d5f9c 55%,#17264a 100%)}
+.lk-dim::before{content:"";position:absolute;inset:0;background:#0b0c1299;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:0}
+.lk>*{position:relative;z-index:1}
+.lk-status{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 28px;font-size:15px;font-weight:600}
+.lk-sys{display:flex;align-items:center;gap:6px}
+.lk-bars{display:flex;align-items:flex-end;gap:2px;height:12px}
+.lk-bars i{width:3px;border-radius:1px;background:#fff}
+.lk-bars i:nth-child(1){height:4px}.lk-bars i:nth-child(2){height:7px}.lk-bars i:nth-child(3){height:10px}.lk-bars i:nth-child(4){height:12px;opacity:.4}
+.lk-batt{position:relative;width:25px;height:12px;border:1.5px solid #ffffffcc;border-radius:4px;box-sizing:border-box;padding:1.5px}
+.lk-batt::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;border-radius:0 2px 2px 0;background:#ffffffcc}
+.lk-batt i{display:block;width:72%;height:100%;border-radius:1.5px;background:#fff}
+.lk-date{font-size:20px;line-height:24px;font-weight:600;text-align:center;opacity:.92}
+.lk-clock{font-size:104px;line-height:104px;font-weight:700;letter-spacing:-0.02em;text-align:center;font-variant-numeric:tabular-nums}
+.lk-bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:0 46px 14px}
+.lk-quick{display:grid;place-items:center;width:50px;height:50px;border-radius:9999px;background:#ffffff2e;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lk-home{align-self:center;width:136px;height:5px;margin:0 auto 9px;border-radius:9999px;background:#fff}
+.lk-app{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#4db3ff;color:#1d1b26}
+.lk-app-s{width:20px;height:20px;border-radius:6px}
+/* iOS lock screen widgets: hệ thống vẽ đơn sắc theo hình nền */
+.lk-widgets{display:flex;justify-content:center;gap:16px;margin-top:6px}
+.lk-w{background:#ffffff26;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lk-w-rect{box-sizing:border-box;width:158px;height:72px;padding:8px 12px;border-radius:18px;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.lk-w-rect b{font-size:17px;line-height:21px;font-weight:700}
+.lk-w-rect > span{font-size:12px;line-height:15px;opacity:.86}
+.lk-w-circ{position:relative;width:72px;height:72px;border-radius:9999px;display:grid;place-items:center;text-align:center}
+.lk-w-circ b{display:block;font-size:22px;line-height:24px;font-weight:700}
+.lk-w-circ small{display:block;font-size:10px;line-height:12px;font-weight:600;opacity:.9}
+.lk-ring{position:absolute;inset:4px;border-radius:9999px;background:conic-gradient(#fff var(--p),#ffffff40 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+/* iOS notification */
+.lk-noti{display:flex;gap:10px;margin:0 10px;padding:12px 14px;border-radius:22px;background:#ffffffc7;color:#1d1b26;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.lk-noti-txt{flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:15px;line-height:20px}
+.lk-noti-txt strong{font-size:15px;line-height:20px}
+.lk-noti-time{flex:none;font-size:13px;color:#1d1b2699}
+/* Android */
+.an-status{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 22px;font-size:14px;font-weight:500}
+.an-clock{padding:18px 30px 0;font-size:96px;line-height:92px;font-weight:400;letter-spacing:-0.02em;font-family:"Roboto","Be Vietnam Pro",system-ui,sans-serif}
+.an-date{padding:10px 32px 0;font-size:17px;line-height:22px;font-weight:500;opacity:.92}
+.an-card{margin:0 12px;border-radius:26px;background:#e8f2f6;color:#13202a;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.an-head{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:#3d5260}
+.an-ic{display:grid;place-items:center;width:24px;height:24px;border-radius:9999px;background:#4db3ff;color:#1d1b26}
+.an-acts{display:flex;gap:8px;flex-wrap:wrap}
+.an-act{height:38px;padding:0 16px;border:0;border-radius:9999px;background:#c9e3ef;color:#0f3346;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.an-act.pri{background:#1f6f8b;color:#fff}
+.an-lockbar{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:0 40px 30px}
+.an-fp{display:grid;place-items:center;width:58px;height:58px;border-radius:9999px;border:2px solid #ffffffb3}
+.an-fp i{width:26px;height:30px;border-radius:13px 13px 10px 10px;border:2px solid #fff;border-bottom-width:0;box-sizing:border-box}
+.an-sc{display:grid;place-items:center;width:52px;height:52px;border-radius:9999px;background:#ffffff26}

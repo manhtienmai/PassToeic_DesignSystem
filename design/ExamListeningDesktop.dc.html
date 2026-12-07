@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Listening · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.xl-body{flex-grow:1;display:flex;flex-wrap:wrap;gap:24px;width:100%;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:28px 24px 48px}
+.xl-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.xl-side{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.xg{width:100%;border-collapse:collapse;font-size:15px;line-height:20px}
+.xg th,.xg td{padding:8px 12px;border-top:2px solid var(--line);text-align:left}
+.xg thead th{border-top:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.xg td:last-child,.xg th:last-child{text-align:right}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="display: flex; flex-direction: column; min-height: 100vh; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+<div class="d-topbar">
+<a href="ExamListDesktop.dc.html" class="m-icon-btn" aria-label="Thoát bài thi"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="display: flex; flex-direction: column;"><strong style="font-size: 16px; line-height: 22px;">Đề 05 · Listening</strong><span class="t-sub">{{partLabel}}</span></div>
+<div style="flex: 1 1 240px; max-width: 420px;"><x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ" value="{{answeredCount}}" max="{{ 200 }}" value-text="{{progressText}}"></x-import></div>
+<div class="t-seg" role="group" aria-label="Xem Part (bản mẫu)" style="margin-left: auto;">
+<sc-for list="{{partBtns}}" as="b" hint-placeholder-count="4"><button type="button" aria-pressed="{{b.on}}" onClick="{{b.pick}}">{{b.label}}</button></sc-for>
+</div>
+<x-import component-from-global-scope="PassJlpt.ExamTimer" seconds="{{secs}}"></x-import>
+</div>
+
+<div class="xl-body">
+<main class="xl-main" aria-label="Câu hỏi">
+<dc-import name="AudioBar" mode="exam" title="{{audioTitle}}" note="{{examNote}}" duration="{{ 48 }}" position="{{ 21 }}" playing="{{ true }}" hint-size="100%,150px"></dc-import>
+
+<sc-if value="{{isP1}}" hint-placeholder-val="{{ false }}">
+<div class="w-ph" role="img" aria-label="Ảnh mẫu Part 1" style="height: 340px;"><span><x-import component-from-global-scope="PassJlpt.Icon" name="image" size="{{ 40 }}"></x-import><br>[ẢNH ĐỀ PART 1]<br><span class="t-sub">Hai người cạnh bàn họp, một người chỉ vào bản vẽ</span></span></div>
+</sc-if>
+
+<sc-if value="{{isBubbles}}" hint-placeholder-val="{{ false }}">
+<section class="t-card" aria-labelledby="xl-bub" style="padding: 20px 24px;">
+<h2 id="xl-bub" class="t-h3">Câu {{bubN}} · chọn đáp án bạn nghe được</h2>
+<div role="radiogroup" aria-labelledby="xl-bub" style="display: grid; grid-template-columns: repeat({{bubCount}}, minmax(0, 1fr)); gap: 14px; max-width: 480px;">
+<sc-for list="{{bubbles}}" as="b" hint-placeholder-count="4"><button type="button" role="radio" class="xp-bub" aria-checked="{{b.checked}}" aria-label="Đáp án {{b.l}}" onClick="{{b.pick}}">{{b.l}}</button></sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isSet}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+<figure style="flex: 1 1 260px; margin: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 4px 4px; border-radius: 22px; background: var(--brand-soft);">
+<figcaption class="t-over" style="padding: 0 12px; color: var(--brand-ink);">Graphic · <span lang="en">{{graphicTitle}}</span></figcaption>
+<table class="xg" lang="en"><thead><tr><th scope="col">{{colA}}</th><th scope="col">{{colB}}</th></tr></thead><tbody><sc-for list="{{graphic}}" as="r" hint-placeholder-count="4"><tr><td>{{r.a}}</td><td>{{r.b}}</td></tr></sc-for></tbody></table>
+</figure>
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+<sc-for list="{{questions}}" as="q" hint-placeholder-count="3">
+<section class="t-card" aria-label="Câu {{q.n}}" style="gap: 10px;">
+<p lang="en" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700;"><span class="t-tag" lang="vi" style="margin-right: 8px;">{{q.n}}</span>{{q.prompt}}</p>
+<div role="radiogroup" aria-label="Lựa chọn câu {{q.n}}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+<sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4"><button type="button" role="radio" class="to-opt" style="min-height: 46px; font-size: 15px; box-shadow: none;" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="to-letter" aria-hidden="true">{{o.l}}</span><span lang="en">{{o.text}}</span></button></sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</main>
+
+<aside class="xl-side" aria-label="Danh sách câu hỏi">
+<section class="t-card">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 class="t-h3">Listening · câu 1–100</h2><span class="t-sub t-num">{{doneText}}</span></div>
+<x-import component-from-global-scope="PassJlpt.QuestionNavigator" count="{{ 100 }}" current="{{curN}}" answered="{{answered}}" flagged="{{flagged}}"></x-import>
+</section>
+<section class="t-soft" role="status">
+<strong style="font-size: 15px;">{{footTitle}}</strong>
+<span class="t-sub" style="font-size: 14px;">Phần nghe chạy liên tục. Bạn vẫn đổi được đáp án các câu đã nghe đến khi hết phần Listening.</span>
+</section>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"part":{"editor":"enum","options":["1","2","3","4"],"default":"3"},"$preview":{"width":1440,"height":900}}'>
+const L = ['A', 'B', 'C', 'D'];
+const SETS = {
+  '1': { partLabel: 'Part 1 · Photographs', audioTitle: 'Part 1 · Câu 3', note: 'Bốn câu mô tả (A)–(D) chỉ đọc, không in trên đề.', secs: 2652, cur: 3, bub: 4, foot: 'Đang phát câu 3' },
+  '2': { partLabel: 'Part 2 · Question-Response', audioTitle: 'Part 2 · Câu 13', note: 'Một câu hỏi rồi ba câu đáp (A)–(C), không in trên đề.', secs: 2318, cur: 13, bub: 3, foot: 'Đang phát câu 13' },
+  '3': { partLabel: 'Part 3 · Conversations', audioTitle: 'Hội thoại · Câu 62–64', note: 'Đọc lướt câu hỏi trong lúc chờ. Sau bài nghe có 8 giây cho mỗi câu.', secs: 1104, cur: 62, foot: 'Đang phát hội thoại câu 62–64',
+    graphicTitle: 'Meeting Rooms · 4th Floor', colA: 'Room', colB: 'Seats',
+    graphic: [{ a: 'Maple', b: '8' }, { a: 'Oak', b: '12' }, { a: 'Pine', b: '20' }, { a: 'Cedar', b: '40' }],
+    questions: [
+      { n: 62, prompt: 'What is the purpose of the meeting?', opts: ['To train new employees', 'To review a budget', 'To plan a product launch', 'To interview job candidates'] },
+      { n: 63, prompt: 'Look at the graphic. Which room will the speakers most likely use?', opts: ['Maple', 'Oak', 'Pine', 'Cedar'] },
+      { n: 64, prompt: 'What will the woman most likely do next?', opts: ['Send an invitation', 'Order lunch', 'Call a client', 'Print some documents'] }
+    ] },
+  '4': { partLabel: 'Part 4 · Talks', audioTitle: 'Thông báo · Câu 95–97', note: 'Đọc lướt câu hỏi trong lúc chờ. Sau bài nghe có 8 giây cho mỗi câu.', secs: 248, cur: 95, foot: 'Đang phát bài nói câu 95–97',
+    graphicTitle: 'Departures · 10:30–11:00', colA: 'Destination', colB: 'Platform',
+    graphic: [{ a: 'Northgate', b: '1' }, { a: 'Hillview', b: '2' }, { a: 'Riverside', b: '4' }, { a: 'Lakeside', b: '6' }],
+    questions: [
+      { n: 95, prompt: 'Where is the announcement most likely being made?', opts: ['At an airport', 'At a train station', 'At a bus terminal', 'At a ferry port'] },
+      { n: 96, prompt: 'Look at the graphic. Which platform will the train to Riverside now leave from?', opts: ['Platform 1', 'Platform 2', 'Platform 4', 'Platform 6'] },
+      { n: 97, prompt: 'What are listeners asked to do?', opts: ['Show their tickets', 'Move to the front cars', 'Check a mobile app', 'Wait in a lounge'] }
+    ] }
+};
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.part !== this.props.part) this.setState({ part: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const pk = s.part || this.props.part || '3';
+  const set = SETS[pk] || SETS['3'];
+  const picks = s.picks || {};
+  const before = Array.from({ length: set.cur - 1 }, (_, i) => i + 1).filter((n) => n !== 9 && n !== 44);
+  const picked = Object.keys(picks).map(Number).filter((n) => n >= set.cur);
+  const answered = before.concat(picked);
+  const isSet = !!set.questions;
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    partBtns: ['1', '2', '3', '4'].map((k) => ({ label: 'Part ' + k, on: k === pk ? 'true' : 'false', pick: () => this.setState({ part: k }) })),
+    partLabel: set.partLabel, audioTitle: set.audioTitle, examNote: set.note, secs: set.secs, footTitle: set.foot,
+    isP1: pk === '1', isBubbles: !isSet, isSet,
+    bubN: set.cur, bubCount: set.bub || 4,
+    bubbles: L.slice(0, set.bub || 4).map((l, i) => ({ l, checked: picks[set.cur] === i ? 'true' : 'false', pick: () => this.setState({ picks: Object.assign({}, picks, { [set.cur]: i }) }) })),
+    graphicTitle: set.graphicTitle, colA: set.colA, colB: set.colB, graphic: set.graphic || [],
+    questions: (set.questions || []).map((q) => ({ n: q.n, prompt: q.prompt, opts: q.opts.map((t, i) => ({ l: L[i], text: t, checked: picks[q.n] === i ? 'true' : 'false', pick: () => this.setState({ picks: Object.assign({}, picks, { [q.n]: i }) }) })) })),
+    answered, flagged: [9], curN: set.cur,
+    answeredCount: answered.length, progressText: answered.length + '/200 đã làm', doneText: answered.length + '/100 đã làm'
+  };
+}
+}
+</script>
+</body>
+</html>

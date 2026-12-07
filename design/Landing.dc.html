@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Pass TOEIC · Luyện thi TOEIC Listening và Reading</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.ld-hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:64px 0 72px}
+.ld-hero-copy{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.ld-hero-art{flex:1 1 420px;min-width:0;position:relative;min-height:420px;border-radius:32px;background:var(--brand);box-shadow:0 8px 0 var(--brand-ledge);overflow:hidden;display:grid;place-items:center;padding:32px;box-sizing:border-box}
+.ld-hero-art::before{content:"";position:absolute;width:360px;height:360px;right:-120px;top:-140px;border-radius:9999px;background:#ffffff33}
+.ld-hero-art::after{content:"";position:absolute;width:220px;height:220px;left:-80px;bottom:-90px;border-radius:9999px;background:#ffffff26}
+.ld-stack{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;width:100%;max-width:340px}
+.ld-mini{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:22px;background:var(--surface-raised);color:var(--ink);border:2px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.ld-step{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:22px;background:var(--surface);border:2px solid var(--line)}
+.ld-step b{display:grid;place-items:center;width:40px;height:40px;border-radius:9999px;background:var(--ai);color:var(--on-ai);font-size:18px}
+.ld-tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:22px}
+.ld-tbl th,.ld-tbl td{padding:12px 16px;border-top:2px solid var(--line);text-align:left}
+.ld-tbl thead th{border-top:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.ld-tbl td:last-child,.ld-tbl th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ld-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:40px;border-radius:32px;background:var(--ai);color:var(--on-ai)}
+</style>
+</helmet>
+<div class="w-page" data-theme="{{theme}}">
+<dc-import name="WebNav" active="home" hint-size="100%,73px"></dc-import>
+
+<main>
+<div class="w-wrap">
+<section class="ld-hero" aria-labelledby="ld-h1">
+<div class="ld-hero-copy">
+<span class="t-tag t-tag-ai" style="align-self: flex-start; height: 32px; font-size: 13px;">TOEIC Listening &amp; Reading</span>
+<h1 id="ld-h1" class="w-h1">Luyện TOEIC đúng chỗ cần tăng điểm</h1>
+<p class="w-lead">Thi thử đủ 200 câu như đề thật, biết ngay Part nào kéo điểm và luyện đúng dạng câu bạn hay sai. Học trên điện thoại hay máy tính đều tiếp tục được.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<a href="AuthDesktop.dc.html" class="jp-btn jp-btn-primary jp-btn-lg" style="text-decoration: none; box-sizing: border-box;">Học miễn phí</a>
+<a href="Download.dc.html" class="jp-btn jp-btn-secondary jp-btn-lg" style="text-decoration: none; box-sizing: border-box;">Tải app</a>
+</div>
+<p class="t-sub" style="font-size: 14px;">Không cần thẻ thanh toán. Có bản iOS, Android và web.</p>
+</div>
+<div class="ld-hero-art" aria-hidden="true">
+<div class="ld-stack">
+<div class="ld-mini" style="align-items: center; text-align: center;"><span class="t-over">Điểm dự đoán</span><strong class="t-num" style="font-size: 52px; line-height: 56px; letter-spacing: -0.03em;">725</strong><span class="t-sub">trên 990 · mục tiêu 750</span></div>
+<div class="ld-mini">
+<strong style="font-size: 14px;">Tỉ lệ đúng theo Part</strong>
+<div style="display: grid; grid-template-columns: 52px 1fr 40px; align-items: center; gap: 8px 10px; font-size: 13px; font-weight: 700;">
+<span>Part 3</span><span class="t-bar"><i style="width: 68%;"></i></span><span style="text-align: right;">68%</span>
+<span>Part 6</span><span class="t-bar t-bar-weak"><i style="width: 58%;"></i></span><span style="text-align: right;">58%</span>
+<span>Part 7</span><span class="t-bar t-bar-weak"><i style="width: 52%;"></i></span><span style="text-align: right;">52%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<section id="features" class="w-sec w-sec-alt" aria-labelledby="ld-feat">
+<div class="w-wrap" style="display: flex; flex-direction: column; gap: 32px;">
+<div style="max-width: 680px; display: flex; flex-direction: column; gap: 12px;"><h2 id="ld-feat" class="w-h2">Mọi thứ để lên điểm, trong một app</h2><p class="w-lead">Thiết kế quanh cấu trúc đề TOEIC L&amp;R, không phải một app tiếng Anh chung chung.</p></div>
+<div class="w-grid3">
+<sc-for list="{{features}}" as="f" hint-placeholder-count="6">
+<div class="w-feature"><span class="t-tile {{f.tile}}"><x-import component-from-global-scope="PassJlpt.Icon" name="{{f.icon}}" variant="duo" size="{{ 24 }}"></x-import></span><strong style="font-size: 18px; line-height: 26px;">{{f.title}}</strong><p class="t-body" style="color: var(--ink-muted);">{{f.body}}</p></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="w-sec" aria-labelledby="ld-how">
+<div class="w-wrap" style="display: flex; flex-direction: column; gap: 32px;">
+<h2 id="ld-how" class="w-h2">Bắt đầu trong 3 bước</h2>
+<div class="w-grid3">
+<div class="ld-step"><b>1</b><strong style="font-size: 18px;">Đặt mục tiêu</strong><p class="t-body" style="color: var(--ink-muted);">Chọn điểm muốn đạt, thời điểm thi và thời gian học mỗi ngày.</p></div>
+<div class="ld-step"><b>2</b><strong style="font-size: 18px;">Làm bài đầu vào</strong><p class="t-body" style="color: var(--ink-muted);">Mini test đủ 7 Part cho biết bạn đang ở đâu và Part nào cần ưu tiên.</p></div>
+<div class="ld-step"><b>3</b><strong style="font-size: 18px;">Luyện theo lộ trình</strong><p class="t-body" style="color: var(--ink-muted);">Mỗi ngày một ít: từ vựng, Part yếu, và một đề thi thử mỗi tuần.</p></div>
+</div>
+</div>
+</section>
+
+<section class="w-sec w-sec-alt" aria-labelledby="ld-exam">
+<div class="w-wrap" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px;"><h2 id="ld-exam" class="w-h2">Đề thi thử đúng cấu trúc đề thật</h2><p class="w-lead">200 câu trong khoảng 2 giờ. Phần nghe phát một lần, phần đọc tự chia giờ, chấm trên thang 10–990.</p><a href="BlogPost.dc.html" class="t-link" style="font-size: 16px;">Đọc kỹ về cấu trúc đề</a></div>
+<div style="flex: 1 1 480px; overflow-x: auto; border-radius: 22px; background: var(--surface); border: 2px solid var(--line);">
+<table class="ld-tbl">
+<thead><tr><th scope="col">Phần</th><th scope="col">Part</th><th scope="col">Số câu</th></tr></thead>
+<tbody>
+<tr><td rowspan="4"><strong>Listening</strong><br><span class="t-sub">khoảng 45 phút</span></td><td>1 · <span lang="en">Photographs</span></td><td>6</td></tr>
+<tr><td>2 · <span lang="en">Question-Response</span></td><td>25</td></tr>
+<tr><td>3 · <span lang="en">Conversations</span></td><td>39</td></tr>
+<tr><td>4 · <span lang="en">Talks</span></td><td>30</td></tr>
+<tr><td rowspan="3"><strong>Reading</strong><br><span class="t-sub">75 phút</span></td><td>5 · <span lang="en">Incomplete Sentences</span></td><td>30</td></tr>
+<tr><td>6 · <span lang="en">Text Completion</span></td><td>16</td></tr>
+<tr><td>7 · <span lang="en">Reading Comprehension</span></td><td>54</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="w-sec" aria-label="Hỏi đáp">
+<div class="w-wrap" style="max-width: 860px;">
+<x-import component-from-global-scope="PassJlpt.Faq" heading="Câu hỏi thường gặp" items="{{faq}}" default-open="{{ 0 }}"></x-import>
+</div>
+</section>
+
+<section style="padding: 0 0 72px;" aria-labelledby="ld-cta">
+<div class="w-wrap"><div class="ld-cta"><div style="display: flex; flex-direction: column; gap: 8px; max-width: 560px;"><h2 id="ld-cta" class="w-h2" style="color: inherit;">Bắt đầu với một bài đầu vào miễn phí</h2><p style="margin: 0; font-size: 17px; line-height: 26px;">Khoảng 60 phút để biết điểm hiện tại và Part cần luyện trước.</p></div><a href="AuthDesktop.dc.html" class="jp-btn jp-btn-secondary jp-btn-lg" style="text-decoration: none; box-sizing: border-box;">Tạo tài khoản</a></div></div>
+</section>
+</main>
+
+<dc-import name="WebFooter" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":4400}}'>
+const FEATURES = [
+  { icon: 'exam', title: 'Thi thử như phòng thi', body: 'Đủ 200 câu, đồng hồ 120 phút, phần nghe không tua lại. Nộp xong mới biết đúng sai.' },
+  { icon: 'chart', title: 'Biết Part nào kéo điểm', body: 'Tỉ lệ đúng theo Part và dạng câu sau mỗi đề, kèm điểm ước tính trên thang 10–990.' },
+  { icon: 'translate', title: 'Hiểu vì sao sai', body: 'Transcript, bản dịch tiếng Việt và giải thích bẫy cho từng câu nghe và câu đọc.' },
+  { icon: 'layers', title: 'Từ vựng theo chủ đề TOEIC', body: 'Văn phòng, tài chính, đi công tác… ôn lặp lại ngắt quãng, kèm họ từ cho Part 5.' },
+  { icon: 'headphones', title: 'Giọng Anh – Anh và Anh – Mỹ', body: 'Chép chính tả, nghe chậm, chuyển giữa giọng Anh – Anh và Anh – Mỹ khi học từ.' },
+  { icon: 'cloud-download', title: 'App và web đồng bộ', body: 'Bắt đầu đề trên máy tính, làm tiếp trên điện thoại. Tải đề về học ngoại tuyến.' }
+];
+const FAQ = [
+  { q: 'Điểm trong Pass TOEIC có giống điểm thi thật không?', a: 'Đây là điểm ước tính dựa trên số câu đúng của bạn, giúp theo dõi tiến bộ. Điểm chính thức chỉ có khi bạn thi tại đơn vị tổ chức.' },
+  { q: 'Pass TOEIC có luyện Speaking và Writing không?', a: 'Hiện tại Pass TOEIC tập trung vào bài thi Listening & Reading.' },
+  { q: 'Gói miễn phí dùng được những gì?', a: 'Bạn làm được đề thi thử, luyện theo Part và học từ vựng với giới hạn mỗi ngày. Xem chi tiết ở trang Bảng giá.' },
+  { q: 'Tôi dùng một tài khoản cho app và web được không?', a: 'Được. Tiến độ, sổ từ và bài thi dở được đồng bộ giữa các thiết bị.' }
+];
+class Component extends DCLogic {
+renderVals() {
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    features: FEATURES.map((f, i) => Object.assign({}, f, { tile: ['', 't-tile-brand', 't-tile-yuzu'][i % 3] })),
+    faq: FAQ
+  };
+}
+}
+</script>
+</body>
+</html>

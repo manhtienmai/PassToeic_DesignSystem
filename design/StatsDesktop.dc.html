@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thống kê · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.sx-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:150px}
+.sx-week div{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.sx-week i{display:block;width:100%;max-width:30px;border-radius:8px 8px 4px 4px;background:var(--chart-1)}
+.sx-week span{font-size:12px;font-weight:700;color:var(--ink-muted)}
+</style>
+</helmet>
+<div class="d-shell" data-theme="{{theme}}">
+<div class="d-side"><x-import component-from-global-scope="PassJlpt.Sidebar" active="chart" brand="Pass TOEIC" sections="{{nav}}" user="{{user}}" style="height: 100%;"></x-import></div>
+<main class="d-main"><div class="d-wrap">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;">
+<h1 class="t-h1" style="flex-grow: 1;">Thống kê</h1>
+<div class="t-seg" role="group" aria-label="Khoảng thời gian" style="min-width: 360px;"><sc-for list="{{ranges}}" as="r" hint-placeholder-count="3"><button type="button" aria-pressed="{{r.on}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div>
+</header>
+
+<div class="d-grid3">
+<div class="t-card"><span class="t-over">Điểm gần nhất</span><strong class="t-num" style="font-size: 30px; line-height: 38px;">725</strong><span class="t-sub">Nghe 395 · Đọc 330</span></div>
+<div class="t-card"><span class="t-over">Thời gian học</span><strong class="t-num" style="font-size: 30px; line-height: 38px;">{{k.time}}</strong><span class="t-sub">{{k.timeNote}}</span></div>
+<div class="t-card"><span class="t-over">Câu đã làm</span><strong class="t-num" style="font-size: 30px; line-height: 38px;">{{k.qs}}</strong><span class="t-sub">Tỉ lệ đúng {{k.acc}}</span></div>
+<div class="t-card"><span class="t-over">Từ đã thuộc</span><strong class="t-num" style="font-size: 30px; line-height: 38px;">386</strong><span class="t-sub">Mục tiêu 1.500</span></div>
+</div>
+
+<div class="d-cols">
+<div class="d-col-main">
+<section class="t-card" aria-labelledby="sd-score" style="padding: 24px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="sd-score" class="t-h2">Điểm thi thử</h2><span class="t-tag t-tag-ai">+85 từ đề 01</span></div>
+<x-import component-from-global-scope="PassJlpt.LineChart" label="Điểm tổng, Listening và Reading qua các đề" labels="{{labels}}" series="{{series}}" target="{{target}}" max="{{ 990 }}" height="{{ 260 }}"></x-import>
+</section>
+<section class="t-card" aria-labelledby="sd-parts" style="padding: 24px;">
+<h2 id="sd-parts" class="t-h2">Tỉ lệ đúng theo Part</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px 32px;">
+<sc-for list="{{parts}}" as="p" hint-placeholder-count="7"><div style="display: flex; align-items: center; gap: 12px;"><span style="flex: none; width: 56px; font-size: 14px; font-weight: 700;">{{p.name}}</span><span class="t-bar {{p.cls}}" aria-hidden="true"><i style="width: {{p.pct}};"></i></span><span class="t-num" style="flex: none; width: 40px; text-align: right; font-size: 14px; font-weight: 800;">{{p.pct}}</span></div></sc-for>
+</div>
+</section>
+</div>
+<aside class="d-col-side">
+<section class="t-card" aria-labelledby="sd-week">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="sd-week" class="t-h3">Phút học tuần này</h2><span class="t-sub">Mục tiêu 30 phút/ngày</span></div>
+<div class="sx-week" role="img" aria-label="Phút học 7 ngày: thứ Hai 32, thứ Ba 28, thứ Tư 41, thứ Năm 0, thứ Sáu 35, thứ Bảy 52, Chủ nhật 24"><sc-for list="{{week}}" as="d" hint-placeholder-count="7"><div><i style="height: {{d.h}};"></i><span>{{d.l}}</span></div></sc-for></div>
+</section>
+<section class="t-card" aria-labelledby="sd-hist" style="gap: 4px;">
+<h2 id="sd-hist" class="t-h3" style="margin-bottom: 4px;">Lịch sử thi thử</h2>
+<sc-for list="{{history}}" as="h" hint-placeholder-count="4"><a class="t-row" href="ExamResultDesktop.dc.html"><span class="t-row-main"><strong>{{h.name}}</strong><span class="t-sub">{{h.when}}</span></span><strong class="t-num" style="font-size: 16px;">{{h.score}}</strong></a></sc-for>
+</section>
+</aside>
+</div>
+</div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1200}}'>
+const NAV = [
+  { items: [
+    { id: 'home', label: 'Trang chủ', icon: 'home', href: 'HomeDesktop.dc.html' },
+    { id: 'path', label: 'Lộ trình', icon: 'flag', href: 'RoadmapDesktop.dc.html' },
+    { id: 'exam', label: 'Đề thi thử', icon: 'exam', href: 'ExamListDesktop.dc.html' },
+    { id: 'bank', label: 'Luyện theo Part', icon: 'bank', href: 'PracticeHubDesktop.dc.html' },
+    { id: 'vocab', label: 'Từ vựng', icon: 'vocab', href: 'VocabDesktop.dc.html', badge: 24 },
+    { id: 'grammar', label: 'Ngữ pháp', icon: 'grammar', href: 'GrammarDesktop.dc.html' }
+  ] },
+  { title: 'Cá nhân', items: [
+    { id: 'chart', label: 'Thống kê', icon: 'chart', href: 'StatsDesktop.dc.html' },
+    { id: 'user', label: 'Tài khoản', icon: 'user', href: 'AccountDesktop.dc.html' }
+  ] }
+];
+const RANGES = [{ id: 'week', label: 'Tuần này' }, { id: 'month', label: 'Tháng này' }, { id: 'all', label: 'Tất cả' }];
+const KPI = { week: { time: '3h 32m', timeNote: '6/7 ngày có học', qs: '420', acc: '72%' }, month: { time: '14h 05m', timeNote: 'Trung bình 28 phút/ngày', qs: '1.860', acc: '70%' }, all: { time: '31h 40m', timeNote: 'Từ 01/11/2026', qs: '4.215', acc: '68%' } };
+const WEEK = [['T2', 32], ['T3', 28], ['T4', 41], ['T5', 0], ['T6', 35], ['T7', 52], ['CN', 24]];
+const PARTS = [{ name: 'Part 1', v: 92 }, { name: 'Part 2', v: 74 }, { name: 'Part 3', v: 68 }, { name: 'Part 4', v: 63 }, { name: 'Part 5', v: 71 }, { name: 'Part 6', v: 58 }, { name: 'Part 7', v: 52 }];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const r = s.r || 'week';
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    nav: NAV, user: { initials: 'MA', name: 'Minh Anh', meta: 'Mục tiêu 750 · chuỗi 12 ngày' },
+    ranges: RANGES.map((x) => ({ label: x.label, on: x.id === r ? 'true' : 'false', pick: () => this.setState({ r: x.id }) })),
+    k: KPI[r],
+    labels: ['Đề 01', 'Đề 02', 'Đề 03', 'Đề 05'],
+    series: [{ name: 'Tổng', data: [640, 685, 710, 725] }, { name: 'Listening', data: [355, 370, 385, 395] }, { name: 'Reading', data: [285, 315, 325, 330] }],
+    target: { value: 750, label: 'Mục tiêu 750' },
+    week: WEEK.map((d) => ({ l: d[0], h: Math.max(4, Math.round((d[1] / 60) * 100)) + '%' })),
+    parts: PARTS.map((p) => ({ name: p.name, pct: p.v + '%', cls: p.v < 60 ? 't-bar-weak' : '' })),
+    history: [{ name: 'Đề 05 · Full test', when: '06/12/2026', score: '725' }, { name: 'Đề 03 · Full test', when: '30/11/2026', score: '710' }, { name: 'Đề 02 · Full test', when: '22/11/2026', score: '685' }, { name: 'Đề 01 · Full test', when: '14/11/2026', score: '640' }]
+  };
+}
+}
+</script>
+</body>
+</html>

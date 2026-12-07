@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trang lỗi</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="w-page" data-theme="{{theme}}" style="display: flex; flex-direction: column;">
+<dc-import name="WebNav" active="none" hint-size="100%,73px"></dc-import>
+<main style="flex-grow: 1; display: grid; place-items: center; padding: 64px 24px;">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 560px; text-align: center;">
+<span aria-hidden="true" style="display: grid; place-items: center; width: 112px; height: 112px; border-radius: 32px; background: {{v.bg}}; color: {{v.fg}}; box-shadow: 0 6px 0 {{v.ledge}};"><x-import component-from-global-scope="PassJlpt.Icon" name="{{v.icon}}" size="{{ 52 }}"></x-import></span>
+<span class="t-over">{{v.code}}</span>
+<h1 class="w-h1" style="font-size: clamp(30px, 4vw, 44px);">{{v.title}}</h1>
+<p class="w-lead">{{v.body}}</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+<a href="{{v.primaryHref}}" class="jp-btn jp-btn-primary jp-btn-lg" style="text-decoration: none; box-sizing: border-box;">{{v.primary}}</a>
+<a href="Help.dc.html" class="jp-btn jp-btn-secondary jp-btn-lg" style="text-decoration: none; box-sizing: border-box;">Trung tâm trợ giúp</a>
+</div>
+<sc-if value="{{v.saved}}" hint-placeholder-val="{{ false }}"><p class="t-sub" style="font-size: 14px;">Bài thi đang làm dở vẫn được lưu và sẽ mở lại đúng câu bạn dừng.</p></sc-if>
+</div>
+</main>
+<dc-import name="WebFooter" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["404","500","maintenance"],"default":"404"},"$preview":{"width":1440,"height":900}}'>
+const V = {
+  '404': { code: 'Lỗi 404', icon: 'search', bg: 'var(--ai-soft)', fg: 'var(--ai)', ledge: 'var(--ai)', title: 'Không tìm thấy trang này', body: 'Đường dẫn có thể đã đổi hoặc bị gõ nhầm. Thử về trang chủ hoặc tìm trong trung tâm trợ giúp.', primary: 'Về trang chủ', primaryHref: 'Landing.dc.html', saved: false },
+  '500': { code: 'Lỗi 500', icon: 'alert', bg: 'var(--yuzu-soft)', fg: 'var(--yuzu-ink)', ledge: 'var(--yuzu-ledge)', title: 'Có lỗi ở phía chúng mình', body: 'Trang chưa tải được. Đội kỹ thuật đã nhận được thông báo, bạn thử tải lại sau ít phút nhé.', primary: 'Tải lại trang', primaryHref: 'ErrorPage.dc.html', saved: true },
+  maintenance: { code: 'Đang bảo trì', icon: 'settings', bg: 'var(--brand-soft)', fg: 'var(--brand-ink)', ledge: 'var(--brand)', title: 'Pass TOEIC đang được nâng cấp', body: 'Website tạm dừng đến khoảng [GIỜ KẾT THÚC]. App trên điện thoại vẫn học ngoại tuyến được với đề đã tải.', primary: 'Mở app', primaryHref: 'Download.dc.html', saved: true }
+};
+class Component extends DCLogic {
+renderVals() { return { theme: this.props.dark ? 'dark' : 'light', v: V[this.props.kind] || V['404'] }; }
+}
+</script>
+</body>
+</html>

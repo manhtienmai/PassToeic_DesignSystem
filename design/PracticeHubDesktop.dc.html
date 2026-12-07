@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Luyện theo Part · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.ph-card{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge);color:var(--ink);text-decoration:none}
+.ph-card:hover{box-shadow:0 4px 0 var(--ai)}
+.ph-num{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--ai-soft);color:var(--ai);font-size:20px;font-weight:800}
+.ph-weak .ph-num{background:var(--yuzu-soft);color:var(--yuzu-ink)}
+</style>
+</helmet>
+<div class="d-shell" data-theme="{{theme}}">
+<div class="d-side"><x-import component-from-global-scope="PassJlpt.Sidebar" active="bank" brand="Pass TOEIC" sections="{{nav}}" user="{{user}}" style="height: 100%;"></x-import></div>
+<main class="d-main"><div class="d-wrap">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;">
+<div style="flex-grow: 1;"><h1 class="t-h1">Luyện theo Part</h1><p class="t-sub" style="font-size: 14px;">Chọn một Part để luyện riêng, có giải thích ngay sau mỗi câu.</p></div>
+<a href="DictationDesktop.dc.html" class="jp-btn jp-btn-secondary" style="text-decoration: none; box-sizing: border-box;">Chép chính tả</a>
+<a href="PracticePart5Desktop.dc.html" class="jp-btn jp-btn-primary" style="text-decoration: none; box-sizing: border-box;">Luyện Part yếu nhất</a>
+</header>
+
+<div class="d-cols">
+<div class="d-col-main">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<section aria-label="{{g.title}}" style="display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; align-items: center; gap: 10px;"><x-import component-from-global-scope="PassJlpt.Icon" name="{{g.icon}}" variant="duo" size="{{ 22 }}"></x-import><h2 class="t-h2">{{g.title}}</h2><span class="t-sub">{{g.meta}}</span></div>
+<div class="d-grid3">
+<sc-for list="{{g.parts}}" as="p" hint-placeholder-count="4">
+<a class="ph-card {{p.cls}}" href="{{p.href}}">
+<div style="display: flex; align-items: center; gap: 12px;"><span class="ph-num" aria-hidden="true">{{p.n}}</span><div style="flex-grow: 1; min-width: 0;"><strong style="display: block; font-size: 16px; line-height: 22px;">Part {{p.n}}</strong><span class="t-sub" lang="en">{{p.en}}</span></div></div>
+<span style="font-size: 14px; line-height: 20px;">{{p.vi}} · {{p.count}} câu/đề</span>
+<div style="display: flex; align-items: center; gap: 10px;"><span class="t-bar {{p.bar}}" aria-hidden="true"><i style="width: {{p.acc}};"></i></span><strong class="t-num" style="flex: none; font-size: 14px;">{{p.acc}}</strong></div>
+<span class="t-sub">{{p.note}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+
+<aside class="d-col-side">
+<section class="t-card" aria-labelledby="pd-types">
+<h2 id="pd-types" class="t-h3">Dạng câu bạn hay sai</h2>
+<p class="t-sub">Chạm để luyện riêng một dạng. Số đỏ là câu sai chưa ôn.</p>
+<div class="t-chips-wrap">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="8"><a class="t-chip" href="PracticePart5Desktop.dc.html">{{t.label}} <b class="t-num" style="color: var(--wrong);">{{t.wrong}}</b></a></sc-for>
+</div>
+</section>
+<section class="t-card" aria-labelledby="pd-modes" style="gap: 4px;">
+<h2 id="pd-modes" class="t-h3" style="margin-bottom: 4px;">Chế độ luyện</h2>
+<a class="t-row" href="GrammarDesktop.dc.html"><span class="t-tile" style="background: var(--chart-4); color: var(--surface-raised);"><x-import component-from-global-scope="PassJlpt.Icon" name="grammar" variant="duo" size="{{ 22 }}"></x-import></span><span class="t-row-main"><strong>Ngữ pháp Part 5–6</strong><span class="t-sub">14 chủ điểm · 3 chủ điểm hay sai</span></span></a>
+<a class="t-row" href="DictationDesktop.dc.html"><span class="t-tile t-tile-brand"><x-import component-from-global-scope="PassJlpt.Icon" name="keyboard" variant="duo" size="{{ 22 }}"></x-import></span><span class="t-row-main"><strong>Chép chính tả</strong><span class="t-sub">Nghe Part 2–4, gõ lại từng câu</span></span></a>
+<a class="t-row" href="MistakeBankDesktop.dc.html"><span class="t-tile" style="background: var(--chart-4); color: var(--surface-raised);"><x-import component-from-global-scope="PassJlpt.Icon" name="replay" variant="duo" size="{{ 22 }}"></x-import></span><span class="t-row-main"><strong>Làm lại câu sai</strong><span class="t-sub">38 câu từ 3 đề gần nhất</span></span></a>
+<a class="t-row" href="PracticeReadingDesktop.dc.html"><span class="t-tile"><x-import component-from-global-scope="PassJlpt.Icon" name="timer" variant="duo" size="{{ 22 }}"></x-import></span><span class="t-row-main"><strong>Đọc tính giờ</strong><span class="t-sub">Part 7 · mục tiêu dưới 1 phút/câu</span></span></a>
+<a class="t-row" href="SectionTestDesktop.dc.html"><span class="t-tile t-tile-ok"><x-import component-from-global-scope="PassJlpt.Icon" name="exam" variant="duo" size="{{ 22 }}"></x-import></span><span class="t-row-main"><strong>Thi theo phần</strong><span class="t-sub">Nghe 45', Đọc 75', mini 1 giờ</span></span></a>
+<a class="t-row" href="PartTipsDesktop.dc.html"><span class="t-tile" style="background: var(--chart-5); color: var(--surface-raised);"><x-import component-from-global-scope="PassJlpt.Icon" name="lightbulb" variant="duo" size="{{ 22 }}"></x-import></span><span class="t-row-main"><strong>Mẹo từng Part</strong><span class="t-sub">Cách làm và bẫy hay gặp</span></span></a>
+</section>
+</aside>
+</div>
+</div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1000}}'>
+const NAV = [
+  { items: [
+    { id: 'home', label: 'Trang chủ', icon: 'home', href: 'HomeDesktop.dc.html' },
+    { id: 'path', label: 'Lộ trình', icon: 'flag', href: 'RoadmapDesktop.dc.html' },
+    { id: 'exam', label: 'Đề thi thử', icon: 'exam', href: 'ExamListDesktop.dc.html' },
+    { id: 'bank', label: 'Luyện theo Part', icon: 'bank', href: 'PracticeHubDesktop.dc.html' },
+    { id: 'vocab', label: 'Từ vựng', icon: 'vocab', href: 'VocabDesktop.dc.html', badge: 24 },
+    { id: 'grammar', label: 'Ngữ pháp', icon: 'grammar', href: 'GrammarDesktop.dc.html' }
+  ] },
+  { title: 'Cá nhân', items: [
+    { id: 'chart', label: 'Thống kê', icon: 'chart', href: 'StatsDesktop.dc.html' },
+    { id: 'user', label: 'Tài khoản', icon: 'user', href: 'AccountDesktop.dc.html' }
+  ] }
+];
+const L = [
+  { n: 1, en: 'Photographs', vi: 'Mô tả tranh', count: 6, acc: 92, href: 'PracticeListeningDesktop.dc.html' },
+  { n: 2, en: 'Question-Response', vi: 'Hỏi – đáp', count: 25, acc: 74, href: 'PracticeListeningDesktop.dc.html' },
+  { n: 3, en: 'Conversations', vi: 'Hội thoại', count: 39, acc: 68, href: 'PracticeListeningDesktop.dc.html' },
+  { n: 4, en: 'Talks', vi: 'Bài nói ngắn', count: 30, acc: 63, href: 'PracticeListeningDesktop.dc.html' }
+];
+const R = [
+  { n: 5, en: 'Incomplete Sentences', vi: 'Điền câu', count: 30, acc: 71, href: 'PracticePart5Desktop.dc.html' },
+  { n: 6, en: 'Text Completion', vi: 'Điền đoạn văn', count: 16, acc: 58, href: 'PracticeReadingDesktop.dc.html' },
+  { n: 7, en: 'Reading Comprehension', vi: 'Đọc hiểu', count: 54, acc: 52, href: 'PracticeReadingDesktop.dc.html' }
+];
+const TYPES = [
+  { label: 'Câu trả lời gián tiếp', wrong: 9 }, { label: 'Nối âm, đồng âm', wrong: 7 }, { label: 'Câu hỏi Wh-', wrong: 6 }, { label: 'Ý định người nói', wrong: 5 },
+  { label: 'Đoạn kép, đoạn ba', wrong: 10 }, { label: 'Từ loại', wrong: 8 }, { label: 'Chèn câu vào đoạn', wrong: 6 }, { label: 'Từ đồng nghĩa', wrong: 5 }
+];
+const map = (p) => Object.assign({}, p, { acc: p.acc + '%', note: p.acc < 60 ? 'Cần ưu tiên' : 'Tỉ lệ đúng 3 đề gần nhất', cls: p.acc < 60 ? 'ph-weak' : '', bar: p.acc < 60 ? 't-bar-weak' : '' });
+class Component extends DCLogic {
+renderVals() {
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    nav: NAV, user: { initials: 'MA', name: 'Minh Anh', meta: 'Mục tiêu 750 · chuỗi 12 ngày' },
+    groups: [
+      { title: 'Listening', meta: 'Part 1–4 · 100 câu', icon: 'headphones', parts: L.map(map) },
+      { title: 'Reading', meta: 'Part 5–7 · 100 câu', icon: 'book', parts: R.map(map) }
+    ],
+    types: TYPES
+  };
+}
+}
+</script>
+</body>
+</html>

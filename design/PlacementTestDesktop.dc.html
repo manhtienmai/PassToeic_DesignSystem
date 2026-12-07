@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bài kiểm tra đầu vào · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.pt-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pt-fact{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:16px;background:var(--surface-raised);color:var(--ink);box-shadow:0 4px 0 #1d1b2626}
+.pt-fact small{font-size:12px;line-height:16px;font-weight:700;color:var(--ink-muted)}
+.pt-fact b{font-size:22px;line-height:28px;font-weight:800}
+.pt-check{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:22px}
+.pt-check span:first-child{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:11px;color:#1d1b26}
+.pt-sec{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:9999px;font-size:13px;font-weight:800;color:#1d1b26}
+.xp-bubbles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pt-unsure{align-self:center;min-height:44px;padding:0 16px;border:2px dashed var(--line-strong);border-radius:9999px;background:transparent;color:var(--ink-muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pt-unsure[aria-pressed="true"]{border-style:solid;border-color:var(--ai);color:var(--ai);background:var(--ai-soft)}
+</style>
+</helmet>
+<div class="d-focus ob ob-sky" data-theme="{{theme}}">
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{ true }}">
+<main class="m-main" style="padding: 0 0 20px; gap: 20px;">
+<section class="ob-hero" aria-label="Giới thiệu bài kiểm tra">
+<div class="ob-top"><a href="HomeDesktop.dc.html" class="ob-round" aria-label="Đóng"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a><span style="flex-grow: 1;"></span></div>
+<div class="ob-head">
+<div class="ob-head-txt"><span class="ob-step">Không tính vào điểm</span><h1 class="ob-title">Bài kiểm tra đầu vào</h1></div>
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="headphones" mood="happy" size="{{ 118 }}" decorative="{{ true }}" shadow="{{ false }}"></x-import>
+</div>
+<div class="pt-facts">
+<div class="pt-fact"><small>Thời gian</small><b>15'</b></div>
+<div class="pt-fact"><small>Nghe</small><b>20 câu</b></div>
+<div class="pt-fact"><small>Đọc</small><b>20 câu</b></div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 0 20px;">
+<h2 class="t-h3">Trước khi bắt đầu</h2>
+<div class="pt-check"><span style="background: var(--ob-coral);"><x-import component-from-global-scope="PassJlpt.Icon" name="headphones" size="{{ 18 }}"></x-import></span><span>Đeo tai nghe, ngồi chỗ yên tĩnh. Mỗi đoạn nghe chỉ phát một lần như thi thật.</span></div>
+<div class="pt-check"><span style="background: var(--ob-violet);"><x-import component-from-global-scope="PassJlpt.Icon" name="help" size="{{ 18 }}"></x-import></span><span>Không chắc thì bấm "Không chắc" thay vì đoán bừa, kết quả sẽ sát hơn.</span></div>
+<div class="pt-check"><span style="background: var(--ob-mint);"><x-import component-from-global-scope="PassJlpt.Icon" name="flag" size="{{ 18 }}"></x-import></span><span>Xong bài, Kumo ước tính điểm và chỉnh lại lộ trình cho bạn.</span></div>
+</section>
+</main>
+<footer class="m-foot">
+<button type="button" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" onClick="{{start}}">Bắt đầu</button>
+<a href="HomeDesktop.dc.html" class="jp-btn jp-btn-ghost jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Để sau</a>
+</footer>
+</sc-if>
+
+<sc-if value="{{isQuestion}}" hint-placeholder-val="{{ false }}">
+<header class="m-head">
+<a href="HomeDesktop.dc.html" class="m-icon-btn" aria-label="Dừng bài kiểm tra" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1;"><x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ bài kiểm tra" value="{{qNo}}" max="{{ 40 }}" value-text="{{qText}}"></x-import></div>
+<span class="t-num" style="font-size: 14px; font-weight: 800; color: var(--ink-muted);">{{clock}}</span>
+</header>
+<main class="m-main" style="gap: 16px;">
+<div style="display: flex; align-items: center; justify-content: space-between;"><span class="pt-sec" style="background: {{secBg}};"><x-import component-from-global-scope="PassJlpt.Icon" name="{{secIcon}}" size="{{ 16 }}"></x-import>{{secLabel}}</span><span class="t-sub">Câu {{qNo}}/40</span></div>
+
+<sc-if value="{{isListening}}" hint-placeholder-val="{{ false }}">
+<dc-import name="AudioBar" mode="exam" title="Part 2 · Câu 12" note="Nghe một câu hỏi rồi ba câu đáp (A)–(C). Chỉ phát một lần." duration="{{ 14 }}" position="{{ 9 }}" playing="{{ true }}" hint-size="100%,150px"></dc-import>
+<section class="ob-card" aria-labelledby="pt-q12" style="gap: 12px;">
+<h2 id="pt-q12" class="t-h3">Chọn câu đáp phù hợp nhất</h2>
+<div class="xp-bubbles" role="radiogroup" aria-labelledby="pt-q12"><sc-for list="{{bubbles}}" as="b" hint-placeholder-count="3"><button type="button" role="radio" class="xp-bub" aria-checked="{{b.checked}}" aria-label="Đáp án {{b.l}}" onClick="{{b.pick}}">{{b.l}}</button></sc-for></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isReading}}" hint-placeholder-val="{{ true }}">
+<section class="ob-card" aria-label="Câu hỏi" style="gap: 16px;">
+<p lang="en" style="margin: 0; font-size: 19px; line-height: 30px; font-weight: 500;">All employees must submit their expense reports <span class="to-blank" aria-label="chỗ trống"></span> the end of the month.</p>
+<div class="to-opts" role="radiogroup" aria-label="Các lựa chọn" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4"><button type="button" role="radio" class="to-opt" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="to-letter" aria-hidden="true">{{o.l}}</span><span lang="en">{{o.t}}</span></button></sc-for>
+</div>
+</section>
+</sc-if>
+
+<button type="button" class="pt-unsure" aria-pressed="{{unsure}}" onClick="{{toggleUnsure}}">Không chắc</button>
+<p class="t-sub" style="text-align: center;">Bài kiểm tra không hiện đáp án từng câu. Xem lại tất cả ở trang kết quả.</p>
+</main>
+<footer class="m-foot">
+<sc-if value="{{isListening}}" hint-placeholder-val="{{ false }}"><button type="button" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" disabled="{{cannotNext}}" onClick="{{toReading}}">Câu tiếp</button></sc-if>
+<sc-if value="{{isReading}}" hint-placeholder-val="{{ true }}"><a href="PlacementResultDesktop.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Câu tiếp</a></sc-if>
+</footer>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"stage":{"editor":"enum","options":["intro","listening","reading"],"default":"intro"},"$preview":{"width":1440,"height":900}}'>
+const OPTS = ['in', 'by', 'until', 'on'];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.stage !== this.props.stage) this.setState({ stage: undefined, pick: undefined, unsure: false }); }
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const stage = s.stage || this.props.stage || 'intro';
+  const pick = s.pick != null ? s.pick : null;
+  const unsure = !!s.unsure;
+  const L = stage === 'listening';
+  return {
+    theme: dark ? 'dark' : 'light',
+    isIntro: stage === 'intro', isQuestion: stage !== 'intro', isListening: L, isReading: stage === 'reading',
+    start: () => this.setState({ stage: 'listening', pick: null, unsure: false }),
+    toReading: () => this.setState({ stage: 'reading', pick: null, unsure: false }),
+    qNo: L ? 12 : 27, qText: (L ? 12 : 27) + '/40', clock: L ? '11:20' : '06:05',
+    secLabel: L ? 'Nghe · Part 2' : 'Đọc · Part 5', secIcon: L ? 'headphones' : 'book', secBg: L ? 'var(--ob-coral)' : 'var(--ob-violet)',
+    bubbles: ['A', 'B', 'C'].map((l, i) => ({ l, checked: pick === i ? 'true' : 'false', pick: () => this.setState({ pick: i, unsure: false }) })),
+    opts: OPTS.map((t, i) => ({ l: 'ABCD'[i], t, checked: pick === i ? 'true' : 'false', pick: () => this.setState({ pick: i, unsure: false }) })),
+    unsure: unsure ? 'true' : 'false',
+    toggleUnsure: () => this.setState({ unsure: !unsure, pick: null }),
+    cannotNext: pick == null && !unsure
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tài khoản</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.ac-list{display:flex;flex-direction:column;padding:4px 16px;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge)}
+</style>
+</helmet>
+<div class="m-frame" data-theme="{{theme}}">
+<header class="m-head" style="padding-top: 16px;"><h1 class="t-h1" style="flex-grow: 1;">Tôi</h1><a href="Settings.dc.html" class="m-icon-btn" aria-label="Cài đặt"><x-import component-from-global-scope="PassJlpt.Icon" name="settings" size="{{ 22 }}"></x-import></a></header>
+
+<main class="m-main m-main-tab">
+<section aria-label="Hồ sơ" style="display: flex; align-items: center; gap: 14px;">
+<span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 9999px; background: var(--brand-soft); color: var(--brand-ink); font-size: 22px; font-weight: 800;">MA</span>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column;"><strong style="font-size: 20px; line-height: 28px;">Minh Anh</strong><span class="t-sub" style="font-size: 14px;">minhanh@example.com</span><span class="t-sub" style="font-size: 14px;">Mục tiêu 750 · thi trong 2–3 tháng</span></div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+<div class="t-soft" style="align-items: center; padding: 12px;"><strong class="t-num" style="font-size: 22px;">725</strong><span class="t-sub">Điểm cao nhất</span></div>
+<div class="t-soft" style="align-items: center; padding: 12px;"><strong class="t-num" style="font-size: 22px;">12</strong><span class="t-sub">Ngày liên tiếp</span></div>
+<div class="t-soft" style="align-items: center; padding: 12px;"><strong class="t-num" style="font-size: 22px;">386</strong><span class="t-sub">Từ đã thuộc</span></div>
+</div>
+
+<a href="Paywall.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 22px; background: var(--yuzu-soft); color: var(--ink); text-decoration: none; box-shadow: 0 4px 0 var(--yuzu-ledge);">
+<span class="t-tile" style="background: var(--yuzu); color: var(--on-yuzu);"><x-import component-from-global-scope="PassJlpt.Icon" name="crown" size="{{ 22 }}"></x-import></span>
+<span class="t-row-main"><strong>Nâng cấp Pass TOEIC Plus</strong><span class="t-sub" style="color: var(--ink);">Mở toàn bộ 12 đề, giải thích chi tiết, học ngoại tuyến</span></span>
+<x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 20 }}"></x-import>
+</a>
+
+<section aria-labelledby="ac-learn" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="ac-learn" class="t-over">Học tập</h2>
+<div class="ac-list">
+<a class="t-row" href="Roadmap.dc.html"><x-import component-from-global-scope="PassJlpt.Icon" name="target" size="{{ 22 }}"></x-import><span class="t-row-main"><strong>Mục tiêu &amp; lộ trình</strong></span><span class="t-sub">750</span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a>
+<a class="t-row" href="Stats.dc.html"><x-import component-from-global-scope="PassJlpt.Icon" name="chart" size="{{ 22 }}"></x-import><span class="t-row-main"><strong>Thống kê</strong></span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a>
+<a class="t-row" href="Achievements.dc.html"><x-import component-from-global-scope="PassJlpt.Icon" name="trophy" size="{{ 22 }}"></x-import><span class="t-row-main"><strong>Chuỗi ngày & huy hiệu</strong></span><span class="t-sub">12 ngày</span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a>
+<a class="t-row" href="Notebook.dc.html"><x-import component-from-global-scope="PassJlpt.Icon" name="bookmark" size="{{ 22 }}"></x-import><span class="t-row-main"><strong>Sổ từ của tôi</strong></span><span class="t-sub">86</span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a>
+</div>
+</section>
+
+<section aria-labelledby="ac-app" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="ac-app" class="t-over">Ứng dụng</h2>
+<div class="ac-list">
+<a class="t-row" href="Settings.dc.html"><x-import component-from-global-scope="PassJlpt.Icon" name="settings" size="{{ 22 }}"></x-import><span class="t-row-main"><strong>Cài đặt</strong></span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a>
+<a class="t-row" href="Downloads.dc.html"><x-import component-from-global-scope="PassJlpt.Icon" name="cloud-download" size="{{ 22 }}"></x-import><span class="t-row-main"><strong>Tải đề để học ngoại tuyến</strong></span><span class="t-tag t-tag-yuzu">Plus</span></a>
+<a class="t-row" href="Help.dc.html"><x-import component-from-global-scope="PassJlpt.Icon" name="help" size="{{ 22 }}"></x-import><span class="t-row-main"><strong>Trợ giúp &amp; góp ý</strong></span><x-import component-from-global-scope="PassJlpt.Icon" name="external" size="{{ 18 }}"></x-import></a>
+</div>
+</section>
+
+<section aria-labelledby="ac-acc" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="ac-acc" class="t-over">Tài khoản</h2>
+<div class="ac-list">
+<a class="t-row" href="Paywall.dc.html"><x-import component-from-global-scope="PassJlpt.Icon" name="card" size="{{ 22 }}"></x-import><span class="t-row-main"><strong>Gói của tôi</strong></span><span class="t-sub">Miễn phí</span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a>
+<a class="t-row" href="ResetPassword.dc.html"><x-import component-from-global-scope="PassJlpt.Icon" name="lock" size="{{ 22 }}"></x-import><span class="t-row-main"><strong>Đổi mật khẩu</strong></span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a>
+<a class="t-row" href="Welcome.dc.html"><x-import component-from-global-scope="PassJlpt.Icon" name="logout" size="{{ 22 }}"></x-import><span class="t-row-main"><strong>Đăng xuất</strong></span></a>
+</div>
+</section>
+<p class="t-sub" style="text-align: center;">Pass TOEIC phiên bản [X.Y.Z]</p>
+</main>
+
+<div class="m-tabbar"><x-import component-from-global-scope="PassJlpt.TabBar" active="user"></x-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return { theme: this.props.dark ? 'dark' : 'light' }; }
+}
+</script>
+</body>
+</html>

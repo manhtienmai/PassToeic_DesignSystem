@@ -7,9 +7,13 @@
  "title": "Pass TOEIC — Màn hình",
  "launch": {
   "view": "canvas",
-  "page": "exam"
+  "page": "practice2"
  },
  "pages": [
+  {
+   "id": "onboard",
+   "name": "0a · Onboarding lần đầu"
+  },
   {
    "id": "start",
    "name": "0 · Đăng nhập & đăng ký"
@@ -21,6 +25,34 @@
   {
    "id": "exam",
    "name": "2 · Thi thử TOEIC"
+  },
+  {
+   "id": "vocab",
+   "name": "3 · Từ vựng"
+  },
+  {
+   "id": "account",
+   "name": "4 · Tài khoản & tiến độ"
+  },
+  {
+   "id": "web",
+   "name": "5 · Website"
+  },
+  {
+   "id": "grammar",
+   "name": "6 · Ngữ pháp"
+  },
+  {
+   "id": "roadmap",
+   "name": "7 · Lộ trình học"
+  },
+  {
+   "id": "lockscreen",
+   "name": "8 · Từ vựng màn hình khoá"
+  },
+  {
+   "id": "practice2",
+   "name": "9 · Luyện theo Part & ôn tập"
   }
  ],
  "boards": {
@@ -65,11 +97,11 @@
    "title": "Nghe chép chính tả · Mobile"
   },
   "VocabReview.dc.html": {
-   "x": 1880,
+   "x": 940,
    "y": 0,
    "w": 390,
    "h": 844,
-   "page": "home",
+   "page": "vocab",
    "radius": 28,
    "is_interactive": true,
    "title": "Ôn từ vựng TOEIC · Mobile"
@@ -263,9 +295,1116 @@
    "expand": "fill",
    "is_interactive": true,
    "title": "Đăng nhập & đăng ký · Desktop"
+  },
+  "GoalSetup.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "start",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Thiết lập mục tiêu · Mobile"
+  },
+  "GoalSetupDesktop.dc.html": {
+   "x": 1520,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "start",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Thiết lập mục tiêu · Desktop"
+  },
+  "HomeDesktop.dc.html": {
+   "x": 0,
+   "y": 1444,
+   "w": 1440,
+   "h": 1100,
+   "page": "home",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Trang chủ · Desktop"
+  },
+  "PracticeHubDesktop.dc.html": {
+   "x": 1520,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "home",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Luyện theo Part · Desktop"
+  },
+  "PracticePart5Desktop.dc.html": {
+   "x": 3040,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "home",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Luyện Part 5 · Desktop"
+  },
+  "DictationDesktop.dc.html": {
+   "x": 4560,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "home",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Nghe chép chính tả · Desktop"
+  },
+  "Vocab.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "vocab",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Từ vựng · Mobile"
+  },
+  "VocabLearn.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "vocab",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Học từ mới · Mobile"
+  },
+  "WordDetail.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "vocab",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Chi tiết từ · Mobile"
+  },
+  "Notebook.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "vocab",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Sổ từ của tôi · Mobile"
+  },
+  "MatchPairs.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "vocab",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Ghép cặp nhanh · Mobile"
+  },
+  "VocabDesktop.dc.html": {
+   "x": 0,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "vocab",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Từ vựng · Desktop"
+  },
+  "VocabLearnDesktop.dc.html": {
+   "x": 1520,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "vocab",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Học từ mới · Desktop"
+  },
+  "VocabReviewDesktop.dc.html": {
+   "x": 3040,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "vocab",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Ôn từ vựng · Desktop"
+  },
+  "WordDetailDesktop.dc.html": {
+   "x": 4560,
+   "y": 1444,
+   "w": 1440,
+   "h": 1100,
+   "page": "vocab",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Chi tiết từ · Desktop"
+  },
+  "NotebookDesktop.dc.html": {
+   "x": 6080,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "vocab",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Sổ từ của tôi · Desktop"
+  },
+  "MatchPairsDesktop.dc.html": {
+   "x": 7600,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "vocab",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Ghép cặp nhanh · Desktop"
+  },
+  "ExamListDesktop.dc.html": {
+   "x": 1520,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "exam",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Danh sách đề · Desktop"
+  },
+  "ExamIntroDesktop.dc.html": {
+   "x": 3040,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "exam",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Trước khi thi · Desktop"
+  },
+  "ExamListeningDesktop.dc.html": {
+   "x": 4560,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "exam",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Listening Part 1–4 · Desktop"
+  },
+  "ExamReadingDesktop.dc.html": {
+   "x": 6080,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "exam",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Reading Part 5–6 · Desktop"
+  },
+  "ExamResultDesktop.dc.html": {
+   "x": 7600,
+   "y": 1444,
+   "w": 1440,
+   "h": 1300,
+   "page": "exam",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Kết quả · Desktop"
+  },
+  "AnswerReviewDesktop.dc.html": {
+   "x": 9120,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "exam",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Xem lại câu sai · Desktop"
+  },
+  "Account.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "account",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Tài khoản · Mobile"
+  },
+  "Settings.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "account",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Cài đặt · Mobile"
+  },
+  "Stats.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "account",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Thống kê · Mobile"
+  },
+  "Paywall.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "account",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Gói Plus · Mobile"
+  },
+  "AccountDesktop.dc.html": {
+   "x": 0,
+   "y": 1444,
+   "w": 1440,
+   "h": 1100,
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Tài khoản & cài đặt · Desktop"
+  },
+  "StatsDesktop.dc.html": {
+   "x": 1520,
+   "y": 1444,
+   "w": 1440,
+   "h": 1200,
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Thống kê · Desktop"
+  },
+  "PaywallDesktop.dc.html": {
+   "x": 3040,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Gói Plus · Desktop"
+  },
+  "Landing.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 4400,
+   "page": "web",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Trang chủ website"
+  },
+  "Pricing.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2600,
+   "page": "web",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Bảng giá"
+  },
+  "Download.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1800,
+   "page": "web",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Tải app"
+  },
+  "Blog.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 2000,
+   "page": "web",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Blog"
+  },
+  "BlogPost.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 3200,
+   "page": "web",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Bài viết · Cấu trúc đề TOEIC"
+  },
+  "Help.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 2400,
+   "page": "web",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Trung tâm trợ giúp"
+  },
+  "Legal.dc.html": {
+   "x": 9120,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "web",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Điều khoản & quyền riêng tư"
+  },
+  "ErrorPage.dc.html": {
+   "x": 10640,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "page": "web",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Trang lỗi · 404 / 500 / bảo trì"
+  },
+  "LandingMobile.dc.html": {
+   "x": 12160,
+   "y": 0,
+   "w": 390,
+   "h": 6800,
+   "page": "web",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Trang chủ website · Mobile"
+  },
+  "PricingMobile.dc.html": {
+   "x": 12630,
+   "y": 0,
+   "w": 390,
+   "h": 4200,
+   "page": "web",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Bảng giá · Mobile"
+  },
+  "WebNav.dc.html": {
+   "x": 0,
+   "y": 5000,
+   "w": 1440,
+   "h": 80,
+   "page": "web",
+   "is_interactive": true,
+   "title": "Thành phần · Thanh điều hướng"
+  },
+  "WebFooter.dc.html": {
+   "x": 1520,
+   "y": 5000,
+   "w": 1440,
+   "h": 380,
+   "page": "web",
+   "is_interactive": true,
+   "title": "Thành phần · Chân trang"
+  },
+  "VocabSearch.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "vocab",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Tìm từ vựng · Mobile"
+  },
+  "Dictionary.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "vocab",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Từ điển · Mobile"
+  },
+  "VocabSearchDesktop.dc.html": {
+   "x": 9120,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "vocab",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Tìm từ vựng · Desktop"
+  },
+  "DictionaryDesktop.dc.html": {
+   "x": 10640,
+   "y": 1444,
+   "w": 1440,
+   "h": 1100,
+   "page": "vocab",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Từ điển · Desktop"
+  },
+  "Grammar.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "grammar",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Ngữ pháp · danh sách · Mobile"
+  },
+  "GrammarDetail.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "grammar",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Ngữ pháp · Although / Despite · Mobile"
+  },
+  "GrammarDesktop.dc.html": {
+   "x": 0,
+   "y": 1444,
+   "w": 1440,
+   "h": 1100,
+   "page": "grammar",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Ngữ pháp · danh sách · Desktop"
+  },
+  "GrammarDetailDesktop.dc.html": {
+   "x": 1520,
+   "y": 1444,
+   "w": 1440,
+   "h": 1300,
+   "page": "grammar",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Ngữ pháp · Although / Despite · Desktop"
+  },
+  "OnboardWelcome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Chào mừng · Sáng"
+  },
+  "OnboardWelcomeDark.dc.html": {
+   "x": 0,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Chào mừng · Tối"
+  },
+  "OnboardGoal.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Mục tiêu · Sáng"
+  },
+  "OnboardGoalDark.dc.html": {
+   "x": 470,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Mục tiêu · Tối"
+  },
+  "OnboardLevel.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Trình độ hiện tại · Sáng"
+  },
+  "OnboardLevelDark.dc.html": {
+   "x": 940,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Trình độ hiện tại · Tối"
+  },
+  "OnboardDate.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Ngày thi dự định · Sáng"
+  },
+  "OnboardDateDark.dc.html": {
+   "x": 1410,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Ngày thi dự định · Tối"
+  },
+  "OnboardReady.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Lộ trình đã sẵn sàng · Sáng"
+  },
+  "OnboardReadyDark.dc.html": {
+   "x": 1880,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Lộ trình đã sẵn sàng · Tối"
+  },
+  "Roadmap.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "roadmap",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Lộ trình · Minh Anh (500 → 750) · Sáng"
+  },
+  "RoadmapDark.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "roadmap",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Lộ trình · Minh Anh · Tối"
+  },
+  "RoadmapDesktop.dc.html": {
+   "x": 0,
+   "y": 1444,
+   "w": 1440,
+   "h": 1400,
+   "page": "roadmap",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Lộ trình học · Desktop"
+  },
+  "RoadmapLanHuong.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "roadmap",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Lộ trình · Lan Hương (mới bắt đầu, chưa chốt ngày) · Tối"
+  },
+  "RoadmapQuocBao.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "roadmap",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Lộ trình · Quốc Bảo (785 → 900) · Sáng"
+  },
+  "Notifications.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "home",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Thông báo · Mobile"
+  },
+  "NotificationsDesktop.dc.html": {
+   "x": 6080,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "home",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Thông báo · Desktop"
+  },
+  "LessonComplete.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "home",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Hoàn thành bài học · Mobile"
+  },
+  "LessonCompleteDesktop.dc.html": {
+   "x": 7600,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "home",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Hoàn thành bài học · Desktop"
+  },
+  "PlacementTest.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "roadmap",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Bài kiểm tra đầu vào · Mobile"
+  },
+  "PlacementResult.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "roadmap",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Kết quả kiểm tra đầu vào · Mobile"
+  },
+  "PlacementTestDesktop.dc.html": {
+   "x": 1520,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "roadmap",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Bài kiểm tra đầu vào · Desktop"
+  },
+  "PlacementResultDesktop.dc.html": {
+   "x": 3040,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "roadmap",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Kết quả kiểm tra đầu vào · Desktop"
+  },
+  "Achievements.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "account",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Chuỗi ngày & huy hiệu · Mobile"
+  },
+  "Downloads.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "account",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Học ngoại tuyến · Mobile"
+  },
+  "Subscription.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "account",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Gói của tôi · Mobile"
+  },
+  "DeleteAccount.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "account",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Xoá tài khoản · Mobile"
+  },
+  "AchievementsDesktop.dc.html": {
+   "x": 4560,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Chuỗi ngày & huy hiệu · Desktop"
+  },
+  "SubscriptionDesktop.dc.html": {
+   "x": 6080,
+   "y": 1444,
+   "w": 1440,
+   "h": 900,
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Gói của tôi · Desktop"
+  },
+  "DeleteAccountDesktop.dc.html": {
+   "x": 7600,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Xoá tài khoản · Desktop"
+  },
+  "OnboardReminder.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Bật nhắc học (sau khi xác thực email) · Sáng"
+  },
+  "OnboardReminderDark.dc.html": {
+   "x": 2350,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "page": "onboard",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Bật nhắc học · Tối"
+  },
+  "ReportQuestion.dc.html": {
+   "x": 4700,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "exam",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Báo lỗi câu hỏi · Mobile"
+  },
+  "LockIOSWidgets.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "lockscreen",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "iOS · Widget trên màn hình khoá"
+  },
+  "LockIOSLive.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "lockscreen",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "iOS · Live Activity ôn nhanh (bấm được trên màn hình khoá)"
+  },
+  "LockIOSNotif.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "lockscreen",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "iOS · Thông báo từ mới, giữ để mở rộng"
+  },
+  "LockAndroidNotif.dc.html": {
+   "x": 0,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "page": "lockscreen",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Android · Thông báo từ vựng có nút trên màn hình khoá"
+  },
+  "LockAndroidWidgets.dc.html": {
+   "x": 470,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "page": "lockscreen",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Android · Trang widget màn hình khoá (Android 16 QPR2, máy hỗ trợ)"
+  },
+  "LockScreenSetup.dc.html": {
+   "x": 0,
+   "y": 2488,
+   "w": 390,
+   "h": 844,
+   "page": "lockscreen",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Cài đặt học trên màn hình khoá · iOS · Sáng"
+  },
+  "LockScreenSetupAndroid.dc.html": {
+   "x": 470,
+   "y": 2488,
+   "w": 390,
+   "h": 844,
+   "page": "lockscreen",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Cài đặt học trên màn hình khoá · Android · Tối"
+  },
+  "LockScreenGuide.dc.html": {
+   "x": 940,
+   "y": 2488,
+   "w": 390,
+   "h": 844,
+   "page": "lockscreen",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Hướng dẫn thêm widget · iOS"
+  },
+  "LockScreenGuideAndroid.dc.html": {
+   "x": 1410,
+   "y": 2488,
+   "w": 390,
+   "h": 844,
+   "page": "lockscreen",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Hướng dẫn thêm widget · Android"
+  },
+  "PracticePart1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Luyện Part 1 · đã chữa"
+  },
+  "PracticePart2.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Luyện Part 2 · đang làm"
+  },
+  "PracticeListening.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Luyện Part 3 · lời thoại, giọng đọc, chữa"
+  },
+  "PracticePart4.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Luyện Part 4 · có biểu đồ · tối"
+  },
+  "MistakeBank.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Ôn câu sai & câu đã lưu"
+  },
+  "PracticeListeningDesktop.dc.html": {
+   "x": 0,
+   "y": 1444,
+   "w": 1440,
+   "h": 1300,
+   "page": "practice2",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Luyện nghe · Desktop"
+  },
+  "MistakeBankDesktop.dc.html": {
+   "x": 3040,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "practice2",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Ôn câu sai · Desktop"
+  },
+  "PracticePart6.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Luyện Part 6 · điền đoạn, đã chữa"
+  },
+  "PracticeReading.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Luyện Part 7 · hai văn bản, tô bằng chứng"
+  },
+  "PracticeReadingDesktop.dc.html": {
+   "x": 1520,
+   "y": 1444,
+   "w": 1440,
+   "h": 1100,
+   "page": "practice2",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Luyện đọc · Desktop hai cột"
+  },
+  "SectionTest.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Thi theo phần"
+  },
+  "PartTips.dc.html": {
+   "x": 3760,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Mẹo từng Part (đổi Part ở trên)"
+  },
+  "Paraphrase.dc.html": {
+   "x": 4230,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Luyện bẫy đồng nghĩa"
+  },
+  "AskQuestion.dc.html": {
+   "x": 4700,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Hỏi thêm về câu này"
+  },
+  "SectionTestDesktop.dc.html": {
+   "x": 4560,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "practice2",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Thi theo phần · Desktop"
+  },
+  "PartTipsDesktop.dc.html": {
+   "x": 6080,
+   "y": 1444,
+   "w": 1440,
+   "h": 1000,
+   "page": "practice2",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Mẹo từng Part · Desktop"
+  },
+  "AudioShowcase.dc.html": {
+   "x": 5170,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "practice2",
+   "radius": 28,
+   "is_interactive": true,
+   "title": "Trình phát âm thanh · các kiểu"
+  },
+  "AudioBar.dc.html": {
+   "x": 5640,
+   "y": 0,
+   "w": 390,
+   "h": 200,
+   "page": "practice2",
+   "is_interactive": true,
+   "title": "AudioBar · component"
   }
  },
  "order": [
+  "OnboardWelcome.dc.html",
+  "OnboardGoal.dc.html",
+  "OnboardLevel.dc.html",
+  "OnboardDate.dc.html",
+  "OnboardReady.dc.html",
+  "OnboardWelcomeDark.dc.html",
+  "OnboardGoalDark.dc.html",
+  "OnboardLevelDark.dc.html",
+  "OnboardDateDark.dc.html",
+  "OnboardReadyDark.dc.html",
   "Welcome.dc.html",
   "SignUp.dc.html",
   "SignIn.dc.html",
@@ -289,15 +1428,115 @@
   "ExamPart7.dc.html",
   "ExamResult.dc.html",
   "AnswerReview.dc.html",
-  "ExamPart7Desktop.dc.html"
+  "ExamPart7Desktop.dc.html",
+  "GoalSetup.dc.html",
+  "GoalSetupDesktop.dc.html",
+  "HomeDesktop.dc.html",
+  "PracticeHubDesktop.dc.html",
+  "PracticePart5Desktop.dc.html",
+  "DictationDesktop.dc.html",
+  "Vocab.dc.html",
+  "VocabLearn.dc.html",
+  "WordDetail.dc.html",
+  "Notebook.dc.html",
+  "MatchPairs.dc.html",
+  "VocabDesktop.dc.html",
+  "VocabLearnDesktop.dc.html",
+  "VocabReviewDesktop.dc.html",
+  "WordDetailDesktop.dc.html",
+  "NotebookDesktop.dc.html",
+  "MatchPairsDesktop.dc.html",
+  "ExamListDesktop.dc.html",
+  "ExamIntroDesktop.dc.html",
+  "ExamListeningDesktop.dc.html",
+  "ExamReadingDesktop.dc.html",
+  "ExamResultDesktop.dc.html",
+  "AnswerReviewDesktop.dc.html",
+  "Account.dc.html",
+  "Settings.dc.html",
+  "Stats.dc.html",
+  "Paywall.dc.html",
+  "AccountDesktop.dc.html",
+  "StatsDesktop.dc.html",
+  "PaywallDesktop.dc.html",
+  "Landing.dc.html",
+  "Pricing.dc.html",
+  "Download.dc.html",
+  "Blog.dc.html",
+  "BlogPost.dc.html",
+  "Help.dc.html",
+  "Legal.dc.html",
+  "ErrorPage.dc.html",
+  "LandingMobile.dc.html",
+  "PricingMobile.dc.html",
+  "WebNav.dc.html",
+  "WebFooter.dc.html",
+  "VocabSearch.dc.html",
+  "Dictionary.dc.html",
+  "VocabSearchDesktop.dc.html",
+  "DictionaryDesktop.dc.html",
+  "Grammar.dc.html",
+  "GrammarDetail.dc.html",
+  "GrammarDesktop.dc.html",
+  "GrammarDetailDesktop.dc.html",
+  "Roadmap.dc.html",
+  "RoadmapDark.dc.html",
+  "RoadmapLanHuong.dc.html",
+  "RoadmapQuocBao.dc.html",
+  "RoadmapDesktop.dc.html",
+  "Notifications.dc.html",
+  "NotificationsDesktop.dc.html",
+  "LessonComplete.dc.html",
+  "LessonCompleteDesktop.dc.html",
+  "PlacementTest.dc.html",
+  "PlacementResult.dc.html",
+  "PlacementTestDesktop.dc.html",
+  "PlacementResultDesktop.dc.html",
+  "Achievements.dc.html",
+  "Downloads.dc.html",
+  "Subscription.dc.html",
+  "DeleteAccount.dc.html",
+  "AchievementsDesktop.dc.html",
+  "SubscriptionDesktop.dc.html",
+  "DeleteAccountDesktop.dc.html",
+  "OnboardReminder.dc.html",
+  "OnboardReminderDark.dc.html",
+  "ReportQuestion.dc.html",
+  "LockIOSWidgets.dc.html",
+  "LockIOSLive.dc.html",
+  "LockIOSNotif.dc.html",
+  "LockAndroidNotif.dc.html",
+  "LockAndroidWidgets.dc.html",
+  "LockScreenSetup.dc.html",
+  "LockScreenSetupAndroid.dc.html",
+  "LockScreenGuide.dc.html",
+  "LockScreenGuideAndroid.dc.html",
+  "PracticePart1.dc.html",
+  "PracticePart2.dc.html",
+  "PracticeListening.dc.html",
+  "PracticePart4.dc.html",
+  "MistakeBank.dc.html",
+  "PracticeListeningDesktop.dc.html",
+  "MistakeBankDesktop.dc.html",
+  "PracticePart6.dc.html",
+  "PracticeReading.dc.html",
+  "PracticeReadingDesktop.dc.html",
+  "SectionTest.dc.html",
+  "PartTips.dc.html",
+  "Paraphrase.dc.html",
+  "AskQuestion.dc.html",
+  "SectionTestDesktop.dc.html",
+  "PartTipsDesktop.dc.html",
+  "AudioShowcase.dc.html",
+  "AudioBar.dc.html"
  ],
  "notes": {
   "home_m": {
    "x": 0,
    "y": -300,
-   "text": "Trang chủ, luyện theo Part, chép chính tả, từ vựng · Mobile",
+   "text": "Trang chủ, luyện theo Part, chép chính tả · Mobile",
    "kind": "title1",
-   "maxW": 2270,
+   "maxW": 2740,
    "page": "home"
   },
   "exam_m": {
@@ -305,23 +1544,23 @@
    "y": -300,
    "text": "Chọn đề → Part 1–7 → kết quả → xem lại · Mobile",
    "kind": "title1",
-   "maxW": 4620,
+   "maxW": 5090,
    "page": "exam"
   },
   "exam_d": {
    "x": 0,
    "y": 1144,
-   "text": "Part 7 trên màn rộng · Desktop",
+   "text": "Thi thử · Desktop",
    "kind": "title1",
-   "maxW": 4620,
+   "maxW": 10560,
    "page": "exam"
   },
   "start_m": {
    "x": 0,
    "y": -300,
-   "text": "Chào mừng, đăng ký, đăng nhập, xác minh email, quên mật khẩu · Mobile",
+   "text": "Chào mừng, đăng ký, đăng nhập, xác minh email, quên mật khẩu, thiết lập mục tiêu · Mobile",
    "kind": "title1",
-   "maxW": 3210,
+   "maxW": 3680,
    "page": "start"
   },
   "start_d": {
@@ -331,6 +1570,158 @@
    "kind": "title1",
    "maxW": 3210,
    "page": "start"
+  },
+  "home_d": {
+   "x": 0,
+   "y": 1144,
+   "text": "Trang chủ & luyện tập · Desktop",
+   "kind": "title1",
+   "maxW": 9040,
+   "page": "home"
+  },
+  "vocab_m": {
+   "x": 0,
+   "y": -300,
+   "text": "Từ vựng, tìm từ & từ điển · Mobile",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "vocab"
+  },
+  "vocab_d": {
+   "x": 0,
+   "y": 1144,
+   "text": "Từ vựng, tìm từ & từ điển · Desktop",
+   "kind": "title1",
+   "maxW": 12080,
+   "page": "vocab"
+  },
+  "acc_m": {
+   "x": 0,
+   "y": -300,
+   "text": "Tài khoản, cài đặt, thống kê, gói Plus · Mobile",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "account"
+  },
+  "acc_d": {
+   "x": 0,
+   "y": 1144,
+   "text": "Tài khoản, thống kê, gói Plus · Desktop",
+   "kind": "title1",
+   "maxW": 9040,
+   "page": "account"
+  },
+  "web": {
+   "x": 0,
+   "y": -300,
+   "text": "Website · Desktop",
+   "kind": "title1",
+   "maxW": 12080,
+   "page": "web"
+  },
+  "web_m": {
+   "x": 12160,
+   "y": -300,
+   "text": "Website · Mobile",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "web"
+  },
+  "web_parts": {
+   "x": 0,
+   "y": 4700,
+   "text": "Website · thành phần dùng chung",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "web"
+  },
+  "gr_m": {
+   "x": 0,
+   "y": -300,
+   "text": "Ngữ pháp · Mobile",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "grammar"
+  },
+  "gr_d": {
+   "x": 0,
+   "y": 1144,
+   "text": "Ngữ pháp · Desktop",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "grammar"
+  },
+  "ob_l": {
+   "x": 0,
+   "y": -300,
+   "text": "Onboarding lần đầu mở app · Giao diện sáng",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "onboard"
+  },
+  "ob_d": {
+   "x": 0,
+   "y": 944,
+   "text": "Onboarding lần đầu mở app · Giao diện tối",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "onboard"
+  },
+  "rm_m": {
+   "x": 0,
+   "y": -300,
+   "text": "Lộ trình học & kiểm tra đầu vào · Mobile",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "roadmap"
+  },
+  "rm_d": {
+   "x": 0,
+   "y": 1144,
+   "text": "Lộ trình học & kiểm tra đầu vào · Desktop",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "roadmap"
+  },
+  "lk_ios": {
+   "x": 0,
+   "y": -300,
+   "text": "Học từ trên màn hình khoá · iOS (iOS 17 trở lên)",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "lockscreen"
+  },
+  "lk_and": {
+   "x": 0,
+   "y": 944,
+   "text": "Học từ trên màn hình khoá · Android",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "lockscreen"
+  },
+  "lk_app": {
+   "x": 0,
+   "y": 2188,
+   "text": "Trong app · cài đặt và hướng dẫn (đổi iOS/Android ở Tweaks)",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "lockscreen"
+  },
+  "p2_m": {
+   "x": 0,
+   "y": -300,
+   "text": "Luyện theo Part, ôn câu sai, thi theo phần · Mobile",
+   "kind": "title1",
+   "maxW": 6030,
+   "page": "practice2"
+  },
+  "p2_d": {
+   "x": 0,
+   "y": 1144,
+   "text": "Luyện theo Part & ôn tập · Desktop",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "practice2"
   }
  },
  "designSystems": [

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trình phát âm thanh TOEIC</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.ab{box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:10px;padding:14px 16px 12px;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge);color:var(--ink);font-family:var(--font-sans)}
+.ab-head{display:flex;align-items:center;gap:8px;min-width:0}
+.ab-title{flex-grow:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:20px;font-weight:700}
+.ab-badge{flex:none;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:9999px;background:var(--ai-soft);color:var(--ai);font-size:12px;font-weight:800}
+.ab-once{background:var(--surface-sunken);color:var(--ink-muted)}
+/* thanh tua */
+.ab-seek{position:relative;height:28px;display:flex;align-items:center}
+.ab-rail{position:absolute;left:0;right:0;height:6px;border-radius:9999px;background:var(--surface-sunken);overflow:hidden;pointer-events:none}
+.ab-fill{display:block;height:100%;border-radius:9999px;background:var(--ai)}
+.ab-range{position:relative;z-index:1;width:100%;height:28px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ab-range:focus-visible{outline:none}
+.ab-range::-webkit-slider-runnable-track{height:28px;background:transparent}
+.ab-range::-moz-range-track{height:28px;background:transparent}
+.ab-range::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:5px;border-radius:9999px;background:var(--surface-raised);border:4px solid var(--ai);box-shadow:0 1px 4px #0003}
+.ab-range::-moz-range-thumb{width:12px;height:12px;border-radius:9999px;background:var(--surface-raised);border:4px solid var(--ai)}
+.ab-range:focus-visible::-webkit-slider-thumb{box-shadow:var(--focus-ring)}
+.ab-times{display:flex;justify-content:space-between;margin-top:-4px;font-size:12px;line-height:16px;font-weight:700;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+/* nút điều khiển */
+.ab-ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;gap:10px}
+.ab-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:9999px;background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.ab-btn:hover{background:var(--surface-sunken)}
+.ab-btn:focus-visible,.ab-play:focus-visible,.ab-chip:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ab-btn[aria-pressed="true"]{background:var(--ai-soft);color:var(--ai)}
+.ab-skip{position:relative}
+.ab-skip b{position:absolute;inset:0;display:grid;place-items:center;padding-top:3px;font-size:9px;font-weight:800}
+.ab-play{display:grid;place-items:center;width:56px;height:56px;border:0;border-radius:9999px;background:var(--brand);color:var(--on-brand);box-shadow:0 4px 0 var(--brand-ledge);cursor:pointer}
+.ab-play:active{transform:translateY(2px);box-shadow:0 2px 0 var(--brand-ledge)}
+.ab-chip{justify-self:start;flex:none;box-sizing:border-box;width:64px;height:36px;padding:0;text-align:center;white-space:nowrap;border:2px solid var(--line);border-radius:9999px;background:var(--surface-raised);color:var(--ink);font:inherit;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer}
+.ab-chip.on{border-color:var(--ai);color:var(--ai)}
+.ab-end{justify-self:end}
+/* bản gọn */
+.ab-compact{flex-direction:row;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:9999px}
+.ab-compact .ab-play{width:44px;height:44px;box-shadow:0 3px 0 var(--brand-ledge)}
+.ab-compact .ab-mid{flex-grow:1;min-width:0;display:flex;flex-direction:column}
+.ab-compact .ab-times{margin-top:-6px}
+/* chế độ thi */
+.ab-eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.ab-eq i{width:3px;border-radius:2px;background:currentColor;height:45%}.ab-eq i:nth-child(2){height:100%}.ab-eq i:nth-child(3){height:65%}
+.ab-eq.on i{animation:ab-eq 900ms ease-in-out infinite}
+.ab-eq.on i:nth-child(2){animation-delay:-300ms}.ab-eq.on i:nth-child(3){animation-delay:-600ms}
+@keyframes ab-eq{0%,100%{height:35%}50%{height:100%}}
+@media (prefers-reduced-motion: reduce){.ab-eq.on i{animation:none}}
+.ab-examrow{display:flex;align-items:center;gap:12px}
+.ab-state{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:9999px;background:var(--ai-soft);color:var(--ai)}
+.ab-note{margin:0;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.ab-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div class="ab ab-{{mode}}" role="group" aria-label="Trình phát: {{title}}">
+
+<sc-if value="{{isPractice}}" hint-placeholder-val="{{ true }}">
+<div class="ab-head"><span class="ab-title">{{title}}</span><sc-if value="{{hasBadge}}" hint-placeholder-val="{{ false }}"><span class="ab-badge">{{badge}}</span></sc-if></div>
+<div class="ab-seek"><span class="ab-rail" aria-hidden="true"><span class="ab-fill" style="width: {{pct}};"></span></span><input class="ab-range" type="range" min="0" max="{{dur}}" step="0.5" value="{{pos}}" aria-label="Tua âm thanh" aria-valuetext="{{posText}} trên {{durText}}" onChange="{{seek}}"></div>
+<div class="ab-times" aria-hidden="true"><span>{{posText}}</span><span>-{{leftText}}</span></div>
+<div class="ab-ctrl">
+<button type="button" class="ab-chip {{speedCls}}" aria-label="Tốc độ {{speedText}}, chạm để đổi" onClick="{{nextSpeed}}">{{speedText}}</button>
+<button type="button" class="ab-btn ab-skip" aria-label="Lùi 5 giây" onClick="{{back}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg><b aria-hidden="true">5</b></button>
+<button type="button" class="ab-play" aria-label="{{playLabel}}" onClick="{{toggle}}"><x-import component-from-global-scope="PassJlpt.Icon" name="{{playIcon}}" weight="bold" size="{{ 26 }}"></x-import></button>
+<button type="button" class="ab-btn ab-skip" aria-label="Tới 5 giây" onClick="{{fwd}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/></svg><b aria-hidden="true">5</b></button>
+<button type="button" class="ab-btn ab-end" aria-label="Lặp lại đoạn này" aria-pressed="{{loopAria}}" onClick="{{toggleLoop}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isCompact}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="ab-play" aria-label="{{playLabel}}" onClick="{{toggle}}"><x-import component-from-global-scope="PassJlpt.Icon" name="{{playIcon}}" weight="bold" size="{{ 20 }}"></x-import></button>
+<div class="ab-mid">
+<div class="ab-seek"><span class="ab-rail" aria-hidden="true"><span class="ab-fill" style="width: {{pct}};"></span></span><input class="ab-range" type="range" min="0" max="{{dur}}" step="0.5" value="{{pos}}" aria-label="Tua âm thanh {{title}}" aria-valuetext="{{posText}} trên {{durText}}" onChange="{{seek}}"></div>
+<div class="ab-times" aria-hidden="true"><span>{{posText}}</span><span>{{durText}}</span></div>
+</div>
+<button type="button" class="ab-chip {{speedCls}}" aria-label="Tốc độ {{speedText}}, chạm để đổi" onClick="{{nextSpeed}}" style="justify-self: auto;">{{speedText}}</button>
+</sc-if>
+
+<sc-if value="{{isExam}}" hint-placeholder-val="{{ false }}">
+<div class="ab-head"><span class="ab-title">{{title}}</span><span class="ab-badge ab-once"><x-import component-from-global-scope="PassJlpt.Icon" name="lock" size="{{ 12 }}"></x-import>Phát 1 lần</span></div>
+<div class="ab-examrow">
+<span class="ab-state" aria-hidden="true"><span class="ab-eq {{eqCls}}"><i></i><i></i><i></i></span></span>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; justify-content: space-between; font-size: 13px; line-height: 18px; font-weight: 700;"><span>{{examState}}</span><span class="t-num" style="color: var(--ink-muted);">{{posText}} / {{durText}}</span></div>
+<span role="progressbar" aria-label="Tiến độ đoạn nghe" aria-valuemin="0" aria-valuemax="{{dur}}" aria-valuenow="{{pos}}" aria-valuetext="{{posText}} trên {{durText}}" style="display: block; height: 6px; border-radius: 9999px; background: var(--surface-sunken); overflow: hidden;"><span class="ab-fill" style="width: {{pct}};"></span></span>
+</div>
+</div>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ true }}"><p class="ab-note">{{note}}</p></sc-if>
+</sc-if>
+<span class="ab-sr" aria-live="polite">{{live}}</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["practice","exam","compact"],"default":"practice"},"title":{"editor":"text","default":"Part 3 · Câu 47–49"},"badge":{"editor":"text","default":""},"note":{"editor":"text","default":""},"duration":{"editor":"float","default":38},"position":{"editor":"float","default":0},"playing":{"editor":"boolean","default":false},"speed":{"editor":"float","default":1},"$preview":{"width":390,"height":200}}'>
+const SPEEDS = [0.75, 1, 1.25];
+const fmt = (t) => { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+const num = (v, d) => { const n = Number(v); return isFinite(n) ? n : d; };
+const bool = (v) => v === true || v === 'true';
+class Component extends DCLogic {
+componentDidMount() {
+  this._t = setInterval(() => {
+    const s = this.state || {};
+    const mode = this.props.mode || 'practice';
+    const playing = s.playing !== undefined ? s.playing : bool(this.props.playing);
+    if (!playing) return;
+    const dur = num(this.props.duration, 38);
+    const speed = mode === 'exam' ? 1 : (s.speed !== undefined ? s.speed : num(this.props.speed, 1));
+    let pos = (s.pos !== undefined ? s.pos : num(this.props.position, 0)) + 0.25 * speed;
+    if (pos >= dur) {
+      if (s.loop && mode !== 'exam') pos = Math.max(0, dur - 8);
+      else { this.setState({ pos: dur, playing: false, live: 'Đã phát xong' }); return; }
+    }
+    this.setState({ pos });
+  }, 250);
+}
+componentWillUnmount() { clearInterval(this._t); }
+renderVals() {
+  const s = this.state || {};
+  const mode = ['practice', 'exam', 'compact'].indexOf(this.props.mode) >= 0 ? this.props.mode : 'practice';
+  const dur = num(this.props.duration, 38);
+  const pos = Math.min(dur, s.pos !== undefined ? s.pos : num(this.props.position, 0));
+  const playing = s.playing !== undefined ? s.playing : bool(this.props.playing);
+  const speed = s.speed !== undefined ? s.speed : num(this.props.speed, 1);
+  const done = pos >= dur;
+  const set = (o) => this.setState(o);
+  return {
+    mode, title: this.props.title || 'Âm thanh', badge: this.props.badge || '', hasBadge: !!this.props.badge,
+    note: this.props.note || '', hasNote: !!this.props.note,
+    isPractice: mode === 'practice', isCompact: mode === 'compact', isExam: mode === 'exam',
+    dur, pos, pct: (dur ? Math.round(pos / dur * 1000) / 10 : 0) + '%',
+    posText: fmt(pos), durText: fmt(dur), leftText: fmt(dur - pos),
+    playIcon: playing ? 'pause' : 'play', playLabel: playing ? 'Tạm dừng' : (done ? 'Nghe lại từ đầu' : 'Phát'),
+    toggle: () => set(done && !playing ? { pos: 0, playing: true } : { playing: !playing }),
+    seek: (e) => set({ pos: num(e && e.target ? e.target.value : e, pos) }),
+    back: () => set({ pos: Math.max(0, pos - 5) }),
+    fwd: () => set({ pos: Math.min(dur, pos + 5) }),
+    speedText: (speed === 1 ? '1' : String(speed).replace('.', ',')) + '×', speedCls: speed !== 1 ? 'on' : '',
+    nextSpeed: () => { const i = SPEEDS.indexOf(speed); const n = SPEEDS[(i + 1) % SPEEDS.length]; set({ speed: n, live: 'Tốc độ ' + n + '×' }); },
+    loopAria: s.loop ? 'true' : 'false', toggleLoop: () => set({ loop: !s.loop, live: s.loop ? 'Tắt lặp lại' : 'Bật lặp lại' }),
+    eqCls: playing ? 'on' : '', examState: done ? 'Đã phát xong' : (playing ? 'Đang phát' : 'Sắp phát'),
+    live: s.live || ''
+  };
+}
+}
+</script>
+</body>
+</html>

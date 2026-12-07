@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đề thi · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.el-box{overflow-x:auto;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge)}
+.el-tbl{width:100%;min-width:720px;border-collapse:collapse;font-size:15px;line-height:21px}
+.el-tbl th,.el-tbl td{padding:14px 18px;border-top:2px solid var(--line);text-align:left;vertical-align:middle}
+.el-tbl thead th{border-top:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.el-tbl td:last-child{text-align:right}
+</style>
+</helmet>
+<div class="d-shell" data-theme="{{theme}}">
+<div class="d-side"><x-import component-from-global-scope="PassJlpt.Sidebar" active="exam" brand="Pass TOEIC" sections="{{nav}}" user="{{user}}" style="height: 100%;"></x-import></div>
+<main class="d-main"><div class="d-wrap">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;">
+<h1 class="t-h1" style="flex-grow: 1;">Đề thi thử</h1>
+<a href="SectionTestDesktop.dc.html" class="jp-btn jp-btn-secondary" style="text-decoration: none; box-sizing: border-box;"><x-import component-from-global-scope="PassJlpt.Icon" name="clock" size="{{ 18 }}"></x-import>Thi theo phần</a>
+<div class="t-chips" role="group" aria-label="Loại đề">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="4"><button type="button" class="t-chip" aria-pressed="{{k.on}}" onClick="{{k.pick}}">{{k.label}}</button></sc-for>
+</div>
+</header>
+
+<div class="d-grid3">
+<div class="t-card" style="background: var(--brand-soft); box-shadow: none;"><span class="t-over" style="color: var(--brand-ink);">3 đề gần nhất</span><strong class="t-num" style="font-size: 28px; line-height: 36px;">640 → 685 → 710</strong><span class="t-sub">Còn 40 điểm nữa là chạm mục tiêu 750</span></div>
+<div class="t-card"><span class="t-over">Đề đã làm</span><strong class="t-num" style="font-size: 28px; line-height: 36px;">4/12</strong><span class="t-sub">1 đề đang làm dở</span></div>
+<div class="t-card"><span class="t-over">Thời gian trung bình</span><strong class="t-num" style="font-size: 28px; line-height: 36px;">1:58</strong><span class="t-sub">Reading thường hết giờ ở Part 7</span></div>
+</div>
+
+<section aria-labelledby="el-h" style="display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="el-h" class="t-h2">{{listTitle}}</h2><span class="t-sub">{{listMeta}}</span></div>
+<div class="el-box">
+<table class="el-tbl">
+<thead><tr><th scope="col">Đề</th><th scope="col">Cấu trúc</th><th scope="col">Trạng thái</th><th scope="col">Ngày làm</th><th scope="col"><span class="sr">Thao tác</span></th></tr></thead>
+<tbody>
+<sc-for list="{{tests}}" as="t" hint-placeholder-count="6">
+<tr>
+<td><strong>{{t.name}}</strong></td>
+<td class="t-sub" style="font-size: 14px;">{{t.size}}</td>
+<td><span class="t-tag {{t.cls}}">{{t.status}}</span></td>
+<td class="t-sub" style="font-size: 14px;">{{t.when}}</td>
+<td><a href="{{t.href}}" class="jp-btn {{t.btn}}" style="text-decoration: none; box-sizing: border-box;">{{t.action}}</a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1000}}'>
+const NAV = [
+  { items: [
+    { id: 'home', label: 'Trang chủ', icon: 'home', href: 'HomeDesktop.dc.html' },
+    { id: 'path', label: 'Lộ trình', icon: 'flag', href: 'RoadmapDesktop.dc.html' },
+    { id: 'exam', label: 'Đề thi thử', icon: 'exam', href: 'ExamListDesktop.dc.html' },
+    { id: 'bank', label: 'Luyện theo Part', icon: 'bank', href: 'PracticeHubDesktop.dc.html' },
+    { id: 'vocab', label: 'Từ vựng', icon: 'vocab', href: 'VocabDesktop.dc.html', badge: 24 },
+    { id: 'grammar', label: 'Ngữ pháp', icon: 'grammar', href: 'GrammarDesktop.dc.html' }
+  ] },
+  { title: 'Cá nhân', items: [
+    { id: 'chart', label: 'Thống kê', icon: 'chart', href: 'StatsDesktop.dc.html' },
+    { id: 'user', label: 'Tài khoản', icon: 'user', href: 'AccountDesktop.dc.html' }
+  ] }
+];
+const KINDS = [
+  { id: 'full', label: 'Full test', title: 'Full test · 200 câu', meta: '12 đề', size: '200 câu · 120 phút', pre: 'Đề ' },
+  { id: 'mini', label: 'Mini test', title: 'Mini test · 100 câu', meta: '8 đề', size: '100 câu · 60 phút', pre: 'Mini test ' },
+  { id: 'listening', label: 'Chỉ Listening', title: 'Listening · Part 1–4', meta: '12 đề', size: '100 câu · 45 phút', pre: 'Listening ' },
+  { id: 'reading', label: 'Chỉ Reading', title: 'Reading · Part 5–7', meta: '12 đề', size: '100 câu · 75 phút', pre: 'Reading ' }
+];
+const TESTS = [
+  { n: '01', status: '640 điểm', cls: 't-tag-ok', when: '14/11/2026', href: 'ExamResultDesktop.dc.html', action: 'Xem kết quả', btn: 'jp-btn-ghost' },
+  { n: '02', status: '685 điểm', cls: 't-tag-ok', when: '22/11/2026', href: 'ExamResultDesktop.dc.html', action: 'Xem kết quả', btn: 'jp-btn-ghost' },
+  { n: '03', status: '710 điểm', cls: 't-tag-ok', when: '30/11/2026', href: 'ExamResultDesktop.dc.html', action: 'Xem kết quả', btn: 'jp-btn-ghost' },
+  { n: '04', status: 'Đang làm · 82/200', cls: 't-tag-ai', when: 'Hôm nay', href: 'ExamReadingDesktop.dc.html', action: 'Làm tiếp', btn: 'jp-btn-secondary' },
+  { n: '05', status: 'Chưa làm', cls: '', when: '—', href: 'ExamIntroDesktop.dc.html', action: 'Bắt đầu', btn: 'jp-btn-secondary' },
+  { n: '06', status: 'Gói Plus', cls: 't-tag-yuzu', when: '—', href: 'PaywallDesktop.dc.html', action: 'Mở khoá', btn: 'jp-btn-ghost' }
+];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const kind = KINDS.find((k) => k.id === (s.kind || 'full')) || KINDS[0];
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    nav: NAV, user: { initials: 'MA', name: 'Minh Anh', meta: 'Mục tiêu 750 · chuỗi 12 ngày' },
+    kinds: KINDS.map((k) => ({ label: k.label, on: k.id === kind.id ? 'true' : 'false', pick: () => this.setState({ kind: k.id }) })),
+    listTitle: kind.title, listMeta: kind.meta,
+    tests: TESTS.map((t) => Object.assign({}, t, { name: kind.pre + t.n, size: kind.size }))
+  };
+}
+}
+</script>
+</body>
+</html>

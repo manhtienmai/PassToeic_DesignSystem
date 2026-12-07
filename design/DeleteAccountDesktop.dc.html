@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xoá tài khoản · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.da-warn{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:var(--wrong-soft);color:var(--ink)}
+.da-warn h2{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;line-height:24px;color:var(--wrong)}
+.da-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.da-list li{display:flex;gap:10px;font-size:15px;line-height:22px}
+.da-list li b{flex:none;min-width:64px;font-variant-numeric:tabular-nums}
+.da-reasons{display:flex;flex-direction:column;gap:8px}
+</style>
+</helmet>
+<div class="d-focus" data-theme="{{theme}}">
+<header class="m-head">
+<a href="AccountDesktop.dc.html" class="m-icon-btn" aria-label="Quay lại Cài đặt" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<h1 class="t-h2" style="flex-grow: 1;">Xoá tài khoản</h1>
+</header>
+
+<sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+<main class="m-main" style="gap: 18px;">
+<section class="da-warn" aria-labelledby="da-w">
+<h2 id="da-w"><x-import component-from-global-scope="PassJlpt.Icon" name="alert" size="{{ 20 }}"></x-import>Những gì sẽ bị xoá</h2>
+<ul class="da-list">
+<li><b>86 từ</b><span>trong sổ từ, cùng lịch ôn đã xếp</span></li>
+<li><b>4 đề</b><span>thi thử đã làm, điểm và câu sai</span></li>
+<li><b>Tuần 9</b><span>lộ trình 750+ và chuỗi 12 ngày</span></li>
+</ul>
+<p class="t-body" style="font-size: 14px; line-height: 20px;">Sau 30 ngày dữ liệu bị xoá hẳn, không khôi phục được. Trong 30 ngày đó, đăng nhập lại là huỷ yêu cầu.</p>
+</section>
+
+<section class="t-soft" aria-label="Gói Plus" style="flex-direction: row; align-items: flex-start; gap: 12px;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="card" size="{{ 22 }}"></x-import>
+<span class="t-row-main"><strong style="font-size: 15px;">Gói Plus không tự huỷ</strong><span class="t-sub">Gói mua qua App Store hoặc Google Play cần được tắt gia hạn trong cửa hàng, nếu không vẫn bị trừ tiền.</span><a href="SubscriptionDesktop.dc.html" class="t-link" style="align-self: flex-start; font-size: 14px; min-height: 36px;">Xem gói của tôi</a></span>
+</section>
+
+<section aria-labelledby="da-r" style="display: flex; flex-direction: column; gap: 10px;">
+<h2 id="da-r" class="t-h3">Vì sao bạn rời đi? <span class="t-sub" style="font-weight: 500;">Không bắt buộc</span></h2>
+<div class="da-reasons" role="radiogroup" aria-labelledby="da-r">
+<sc-for list="{{reasons}}" as="r" hint-placeholder-count="4"><button type="button" role="radio" class="ob-opt" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="padding: 12px 14px; --hero: var(--brand); --hero-ledge: var(--brand-ledge);"><span class="ob-opt-main"><strong style="font-size: 15px;">{{r.label}}</strong></span></button></sc-for>
+</div>
+</section>
+
+<section class="ob-card" aria-label="Xác nhận" style="gap: 10px;">
+<x-import component-from-global-scope="PassJlpt.TextField" label="Gõ XOÁ để xác nhận" value="{{typed}}" on-change="{{onType}}" auto-complete="off" hint="Viết hoa, có hoặc không dấu đều được."></x-import>
+</section>
+</main>
+<footer class="m-foot">
+<button type="button" class="jp-btn jp-btn-danger jp-btn-lg jp-btn-block" disabled="{{cannot}}" onClick="{{submit}}">Xoá tài khoản</button>
+<a href="AccountDesktop.dc.html" class="jp-btn jp-btn-ghost jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Giữ tài khoản</a>
+</footer>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<main class="m-main" style="align-items: center; justify-content: center; text-align: center; gap: 12px;">
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="wave" mood="sad" size="{{ 140 }}" decorative="{{ true }}"></x-import>
+<h2 class="t-h2">Đã nhận yêu cầu xoá</h2>
+<p class="t-body" style="color: var(--ink-muted);">Tài khoản của bạn sẽ bị xoá hẳn vào ngày 6/1/2027. Đổi ý thì chỉ cần đăng nhập lại trước ngày đó.</p>
+</main>
+<footer class="m-foot"><a href="AuthDesktop.dc.html" class="jp-btn jp-btn-secondary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Về màn hình chào</a></footer>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"step":{"editor":"enum","options":["form","done"],"default":"form"},"$preview":{"width":1440,"height":900}}'>
+const REASONS = ['Đã thi xong TOEIC', 'Không có thời gian học', 'Chuyển sang app khác', 'Lo ngại về dữ liệu cá nhân', 'Lý do khác'];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.step !== this.props.step) this.setState({ done: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const done = s.done !== undefined ? s.done : this.props.step === 'done';
+  const typed = s.typed || '';
+  return {
+    theme: dark ? 'dark' : 'light',
+    isForm: !done, isDone: done,
+    reasons: REASONS.map((label, i) => ({ label, on: s.r === i ? 'true' : 'false', pick: () => this.setState({ r: i }) })),
+    typed, onType: (v) => this.setState({ typed: typeof v === 'string' ? v : (v && v.target ? v.target.value : '') }),
+    cannot: ['XOÁ', 'XÓA', 'XOA'].indexOf(typed.trim().toUpperCase()) < 0,
+    submit: () => this.setState({ done: true })
+  };
+}
+}
+</script>
+</body>
+</html>

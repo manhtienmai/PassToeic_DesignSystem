@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chân trang website</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<footer class="w-foot" style="font-family: var(--font-sans); color: var(--ink);">
+<div class="w-wrap" style="display: flex; flex-direction: column; gap: 32px;">
+<div class="w-foot-cols">
+<div style="display: flex; flex-direction: column; gap: 12px; grid-column: span 1;">
+<a href="Landing.dc.html" class="w-brand"><span class="w-mark" aria-hidden="true"><x-import component-from-global-scope="PassJlpt.Icon" name="target" size="{{ 18 }}"></x-import></span>Pass TOEIC</a>
+<p style="margin: 0; line-height: 22px; color: var(--ink-muted);">Luyện thi TOEIC Listening &amp; Reading cho người Việt, trên app và web.</p>
+<div class="t-chips-wrap"><a class="t-chip" href="#facebook" style="height: 36px;">Facebook</a><a class="t-chip" href="#tiktok" style="height: 36px;">TikTok</a><a class="t-chip" href="#youtube" style="height: 36px;">YouTube</a></div>
+</div>
+<nav aria-labelledby="wf-p"><strong id="wf-p" class="t-over" style="margin-bottom: 6px;">Sản phẩm</strong><a href="Landing.dc.html">Tính năng</a><a href="Pricing.dc.html">Bảng giá</a><a href="Download.dc.html">Tải app</a></nav>
+<nav aria-labelledby="wf-r"><strong id="wf-r" class="t-over" style="margin-bottom: 6px;">Tài nguyên</strong><a href="Blog.dc.html">Blog</a><a href="BlogPost.dc.html">Cấu trúc đề TOEIC</a><a href="Help.dc.html">Trợ giúp</a></nav>
+<nav aria-labelledby="wf-c"><strong id="wf-c" class="t-over" style="margin-bottom: 6px;">Pháp lý</strong><a href="Legal.dc.html">Điều khoản sử dụng</a><a href="Legal.dc.html">Quyền riêng tư</a><a href="Help.dc.html">Liên hệ</a></nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 2px solid var(--line); color: var(--ink-muted);">
+<span>© 2026 Pass TOEIC · [TÊN CÔNG TY / CHỦ SỞ HỮU]</span>
+<span>TOEIC là nhãn hiệu đã đăng ký của ETS. Pass TOEIC không liên kết với ETS.</span>
+<button type="button" class="t-link" style="font-size: 14px;">Cài đặt cookie</button>
+</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":380}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

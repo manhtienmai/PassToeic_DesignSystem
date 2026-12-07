@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Báo lỗi câu hỏi</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.rq-scrim{position:absolute;inset:0;background:#0e0f1399}
+.rq-sheet{position:absolute;left:0;right:0;bottom:0;max-height:84%;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:10px 20px 20px;border-radius:28px 28px 0 0;background:var(--surface-raised);box-shadow:var(--shadow-float)}
+.rq-handle{align-self:center;width:44px;height:5px;border-radius:9999px;background:var(--line-strong)}
+.rq-chips{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+</helmet>
+<div class="m-frame" data-theme="{{theme}}">
+<header class="m-head" aria-hidden="true">
+<span class="m-icon-btn" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></span>
+<div style="flex-grow: 1;"><x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ" value="{{ 7 }}" max="{{ 20 }}" value-text="7/20"></x-import></div>
+</header>
+<main class="m-main" aria-hidden="true">
+<div class="t-chips-wrap"><span class="t-tag t-tag-ai">Part 5</span><span class="t-tag">Từ loại · Câu 107</span></div>
+<section class="t-card" style="gap: 16px;">
+<p lang="en" style="margin: 0; font-size: 20px; line-height: 32px; font-weight: 500;">The new accounting software allows staff to process invoices more <span class="to-blank"></span> than the previous system did.</p>
+<div style="display: flex; flex-direction: column; gap: 10px;"><span class="to-opt"><span class="to-letter">A</span>efficient</span><span class="to-opt to-ok"><span class="to-letter">B</span>efficiently</span><span class="to-opt"><span class="to-letter">C</span>efficiency</span></div>
+</section>
+</main>
+<div class="rq-scrim" aria-hidden="true"></div>
+
+<section class="rq-sheet" role="dialog" aria-modal="true" aria-labelledby="rq-title">
+<span class="rq-handle" aria-hidden="true"></span>
+<sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: flex-start; gap: 12px;">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;"><h2 id="rq-title" class="t-h2">Báo lỗi câu 107</h2><span class="t-sub">Part 5 · Từ loại · Đề luyện 12</span></div>
+<a href="PracticePart5.dc.html" class="m-icon-btn" aria-label="Đóng"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<span class="t-h3" id="rq-what">Lỗi gì vậy? <span class="t-sub" style="font-weight: 500;">Chọn một hoặc nhiều</span></span>
+<div class="rq-chips" role="group" aria-labelledby="rq-what"><sc-for list="{{reasons}}" as="r" hint-placeholder-count="6"><button type="button" class="t-chip" aria-pressed="{{r.on}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div>
+</div>
+<x-import component-from-global-scope="PassJlpt.TextField" label="Mô tả thêm" multiline="{{ true }}" rows="{{ 3 }}" placeholder="Ví dụ: đáp án C cũng đúng vì..." max-length="{{ 500 }}"></x-import>
+<x-import component-from-global-scope="PassJlpt.Checkbox" label="Gửi kèm câu trả lời của tôi" description="Giúp đội nội dung xem bạn đã chọn gì." default-checked="{{ true }}"></x-import>
+<button type="button" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" disabled="{{cannot}}" onClick="{{send}}">Gửi báo lỗi</button>
+</sc-if>
+<sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 0 4px; text-align: center;">
+<span style="display: grid; place-items: center; width: 64px; height: 64px; border-radius: 9999px; background: var(--ai-soft); color: var(--ai);"><x-import component-from-global-scope="PassJlpt.Icon" name="check" weight="bold" size="{{ 32 }}"></x-import></span>
+<h2 id="rq-title" class="t-h2">Cảm ơn bạn!</h2>
+<p class="t-body" style="color: var(--ink-muted);">Đội nội dung sẽ xem lại câu 107. Kết quả sẽ gửi về mục Thông báo.</p>
+</div>
+<a href="PracticePart5.dc.html" class="jp-btn jp-btn-secondary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Quay lại bài</a>
+</sc-if>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"state":{"editor":"enum","options":["form","sent"],"default":"form"},"$preview":{"width":390,"height":844}}'>
+const REASONS = ['Đáp án sai', 'Giải thích chưa đúng', 'Lỗi chính tả', 'Âm thanh lỗi', 'Hình không rõ', 'Lỗi khác'];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.state !== this.props.state) this.setState({ sent: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const sel = s.sel || { 0: true };
+  const sent = s.sent !== undefined ? s.sent : this.props.state === 'sent';
+  return {
+    theme: dark ? 'dark' : 'light',
+    isForm: !sent, isSent: sent,
+    reasons: REASONS.map((label, i) => ({ label, on: sel[i] ? 'true' : 'false', pick: () => this.setState({ sel: Object.assign({}, sel, { [i]: !sel[i] }) }) })),
+    cannot: !Object.keys(sel).some((k) => sel[k]),
+    send: () => this.setState({ sent: true })
+  };
+}
+}
+</script>
+</body>
+</html>

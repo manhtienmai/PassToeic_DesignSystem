@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Although hay Despite?</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.gd-pair{display:grid;grid-template-columns:1fr;gap:10px}
+.gd-rule{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:18px;background:var(--surface-raised);box-shadow:var(--ledge)}
+.gd-rule-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.04em}
+.gd-dot{width:10px;height:10px;border-radius:9999px}
+.gd-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:17px;line-height:26px;font-weight:700}
+.gd-k{display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:9px;font-size:15px;font-weight:800}
+.gd-ex{margin:0;padding-left:12px;border-left:3px solid var(--line);font-size:15px;line-height:22px}
+.gd-ex b{color:var(--ai)}
+.gd-trap{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:var(--ai-soft)}
+.gd-trap li{font-size:15px;line-height:22px}
+.gd-x{text-decoration:line-through;text-decoration-color:var(--wrong);text-decoration-thickness:2px}
+</style>
+</helmet>
+<div class="m-frame" data-theme="{{theme}}">
+<header class="m-head">
+<a href="Grammar.dc.html" class="m-icon-btn" aria-label="Quay lại Ngữ pháp" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<span style="flex-grow: 1; font-size: 15px; font-weight: 700;">Ngữ pháp · bài 1/2</span>
+<button type="button" class="m-icon-btn" aria-label="Lưu chủ điểm" aria-pressed="{{savedAria}}" onClick="{{toggleSave}}" style="color: {{saveColor}};"><x-import component-from-global-scope="PassJlpt.Icon" name="bookmark" variant="{{saveVariant}}" size="{{ 22 }}"></x-import></button>
+</header>
+
+<main class="m-main" style="gap: 18px;">
+<section style="display: flex; flex-direction: column; gap: 8px;">
+<div class="t-chips-wrap"><span class="t-tag t-tag-ai">Part 5 · Part 6</span><span class="t-tag t-tag-bad">Bạn sai 4/9 câu</span></div>
+<h1 class="t-h1">Liên từ hay giới từ?</h1>
+<p class="t-body" style="color: var(--ink-muted);">Cùng một nghĩa nhưng khác thứ đứng sau. Nhìn phía sau chỗ trống trước khi nhìn nghĩa.</p>
+</section>
+
+<div class="t-seg" role="group" aria-label="Cặp nghĩa"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+
+<section class="gd-pair" aria-label="Công thức">
+<div class="gd-rule">
+<span class="gd-rule-h"><span class="gd-dot" style="background: var(--ai);"></span>Liên từ · cần mệnh đề</span>
+<div class="gd-f" lang="en"><sc-for list="{{conj}}" as="w" hint-placeholder-count="3"><span class="gd-k" style="background: var(--ai); color: var(--on-ai);">{{w}}</span></sc-for><span>+ S + V</span></div>
+<p class="gd-ex" lang="en">{{exA}}</p>
+</div>
+<div class="gd-rule">
+<span class="gd-rule-h"><span class="gd-dot" style="background: var(--chart-4);"></span>Giới từ · cần danh từ</span>
+<div class="gd-f" lang="en"><sc-for list="{{prep}}" as="w" hint-placeholder-count="2"><span class="gd-k" style="background: var(--chart-4); color: var(--surface-raised);">{{w}}</span></sc-for><span>+ N / V-ing</span></div>
+<p class="gd-ex" lang="en">{{exB}}</p>
+</div>
+</section>
+
+<section class="gd-trap" aria-labelledby="gd-trap">
+<h2 id="gd-trap" class="t-h3" style="display: flex; align-items: center; gap: 8px; color: var(--ai);"><x-import component-from-global-scope="PassJlpt.Icon" name="alert" size="{{ 20 }}"></x-import>Bẫy hay gặp trong đề</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+<li>Không có <span lang="en" class="gd-x">despite of</span>, chỉ có <strong lang="en">despite</strong> hoặc <strong lang="en">in spite of</strong>.</li>
+<li><strong lang="en">Despite the fact that</strong> + S + V vẫn đúng, vì có <span lang="en">the fact</span> làm danh từ.</li>
+<li>Sau chỗ trống là <span lang="en">-ing</span>: thường chọn giới từ, trừ <strong lang="en">while</strong> rút gọn.</li>
+</ul>
+</section>
+
+<section class="t-card" aria-labelledby="gd-try" style="gap: 14px;">
+<div style="display: flex; align-items: center; justify-content: space-between;"><h2 id="gd-try" class="t-h3">Thử ngay</h2><span class="t-sub">1 câu · Part 5</span></div>
+<p lang="en" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 500;"><span class="to-blank" aria-label="chỗ trống"></span> the heavy rain, the outdoor product launch went ahead as planned.</p>
+<div class="to-opts" role="radiogroup" aria-label="Các lựa chọn" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{o.checked}}" class="to-opt {{o.cls}}" disabled="{{o.disabled}}" onClick="{{o.pick}}">
+<span class="to-letter" aria-hidden="true">{{o.letter}}</span><span lang="en">{{o.text}}</span>
+<sc-if value="{{o.showOk}}" hint-placeholder-val="{{ false }}"><span class="to-tag"><x-import component-from-global-scope="PassJlpt.Icon" name="check-circle" size="{{ 18 }}"></x-import>Đúng</span></sc-if>
+<sc-if value="{{o.showBad}}" hint-placeholder-val="{{ false }}"><span class="to-tag"><x-import component-from-global-scope="PassJlpt.Icon" name="x-circle" size="{{ 18 }}"></x-import>Sai</span></sc-if>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{revealed}}" hint-placeholder-val="{{ true }}">
+<p class="t-body" style="font-size: 15px; line-height: 22px;">Sau chỗ trống là cụm danh từ <span lang="en">the heavy rain</span>, không có động từ, nên cần giới từ <strong lang="en">Despite</strong>. <span lang="en">Although</span> và <span lang="en">Even though</span> phải đi với mệnh đề.</p>
+<button type="button" class="t-link" style="align-self: flex-start;" onClick="{{reset}}">Làm lại</button>
+</sc-if>
+</section>
+
+<a href="AnswerReview.dc.html" class="t-soft" style="flex-direction: row; align-items: center; gap: 12px; color: var(--ink); text-decoration: none;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="exam" size="{{ 22 }}"></x-import>
+<span class="t-row-main"><strong style="font-size: 15px;">Câu bạn từng sai</strong><span class="t-sub">Đề 05 · câu 109 · chọn <span lang="en">Although</span>, đáp án <span lang="en">Despite</span></span></span>
+<x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import>
+</a>
+</main>
+
+<footer class="m-foot">
+<a href="PracticePart5.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Luyện 10 câu chủ điểm này</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"quiz":{"editor":"enum","options":["idle","wrong","correct"],"default":"idle"},"$preview":{"width":390,"height":844}}'>
+const PAIRS = {
+  despite: { label: 'Mặc dù', conj: ['Although', 'Even though'], prep: ['Despite', 'In spite of'],
+    exA: 'Although the budget was cut, the team finished on time.', exB: 'Despite the budget cut, the team finished on time.' },
+  because: { label: 'Vì', conj: ['Because', 'Since'], prep: ['Because of', 'Due to'],
+    exA: 'The flight was delayed because the weather was bad.', exB: 'The flight was delayed due to bad weather.' },
+  while: { label: 'Trong khi', conj: ['While'], prep: ['During'],
+    exA: 'Please turn off your phone while the presentation is running.', exB: 'Please turn off your phone during the presentation.' }
+};
+const OPTS = ['Although', 'Despite', 'Because', 'Even though'];
+const ANSWER = 1;
+const LETTERS = ['A', 'B', 'C', 'D'];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if ((prev && prev.quiz) !== this.props.quiz) this.setState({ pick: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const tab = s.tab || 'despite';
+  const q = this.props.quiz || 'idle';
+  const pick = s.pick !== undefined ? s.pick : (q === 'wrong' ? 0 : q === 'correct' ? ANSWER : null);
+  const revealed = pick != null;
+  const p = PAIRS[tab];
+  const saved = !!s.saved;
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    savedAria: saved ? 'true' : 'false', saveVariant: saved ? 'duo' : 'line',
+    saveColor: saved ? 'var(--ai)' : 'var(--ink)', toggleSave: () => this.setState({ saved: !saved }),
+    tabs: Object.keys(PAIRS).map((k) => ({ label: PAIRS[k].label, on: k === tab ? 'true' : 'false', pick: () => this.setState({ tab: k }) })),
+    conj: p.conj, prep: p.prep, exA: p.exA, exB: p.exB,
+    revealed,
+    opts: OPTS.map((t, i) => ({
+      letter: LETTERS[i], text: t, disabled: revealed,
+      cls: revealed ? (i === ANSWER ? 'to-ok' : (i === pick ? 'to-bad' : 'to-mute')) : '',
+      checked: i === pick ? 'true' : 'false',
+      showOk: revealed && i === ANSWER, showBad: revealed && i === pick && i !== ANSWER,
+      pick: () => this.setState({ pick: i })
+    })),
+    reset: () => this.setState({ pick: null })
+  };
+}
+}
+</script>
+</body>
+</html>

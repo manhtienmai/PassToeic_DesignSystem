@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bảng giá Pass TOEIC</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.pr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:880px;margin:0 auto;width:100%}
+.pr-card{display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:28px;background:var(--surface-raised);border:2px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.pr-plus{border-color:var(--ai);box-shadow:0 6px 0 var(--ai)}
+.pr-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:22px}
+.pr-list li{display:flex;gap:10px;align-items:flex-start}
+.pr-tbl{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;line-height:22px}
+.pr-tbl th,.pr-tbl td{padding:14px 16px;border-top:2px solid var(--line);text-align:left}
+.pr-tbl thead th{border-top:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.pr-tbl td:not(:first-child),.pr-tbl th:not(:first-child){text-align:center;width:180px}
+</style>
+</helmet>
+<div class="w-page" data-theme="{{theme}}">
+<dc-import name="WebNav" active="pricing" hint-size="100%,73px"></dc-import>
+<main>
+<section class="w-sec" aria-labelledby="pr-h1" style="padding-bottom: 48px;">
+<div class="w-wrap" style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;">
+<h1 id="pr-h1" class="w-h1">Chọn cách học hợp với bạn</h1>
+<p class="w-lead" style="max-width: 620px;">Bắt đầu miễn phí. Nâng cấp Plus khi cần đủ đề và giải thích chi tiết cho mọi câu.</p>
+<div class="t-seg" role="group" aria-label="Chu kỳ thanh toán" style="width: 100%; max-width: 420px;"><sc-for list="{{periods}}" as="p" hint-placeholder-count="3"><button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
+</div>
+</section>
+
+<div class="w-wrap" style="padding-bottom: 72px;">
+<div class="pr-cards">
+<section class="pr-card" aria-labelledby="pr-free">
+<h2 id="pr-free" class="t-h2">Miễn phí</h2>
+<div><strong style="font-size: 40px; line-height: 48px; font-weight: 800;">0đ</strong><p class="t-sub" style="font-size: 14px;">Dùng mãi mãi</p></div>
+<ul class="pr-list">
+<li><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 20 }}"></x-import>2 đề thi thử full test</li>
+<li><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 20 }}"></x-import>20 câu luyện theo Part mỗi ngày</li>
+<li><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 20 }}"></x-import>Giải thích 5 câu mỗi ngày</li>
+<li><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 20 }}"></x-import>2 bộ từ vựng theo chủ đề</li>
+</ul>
+<a href="AuthDesktop.dc.html" class="jp-btn jp-btn-secondary jp-btn-lg jp-btn-block" style="margin-top: auto; text-decoration: none; box-sizing: border-box;">Bắt đầu miễn phí</a>
+</section>
+<section class="pr-card pr-plus" aria-labelledby="pr-plus">
+<div style="display: flex; align-items: center; justify-content: space-between;"><h2 id="pr-plus" class="t-h2">Plus</h2><sc-if value="{{isYear}}" hint-placeholder-val="{{ true }}"><span class="t-tag t-tag-yuzu">Tiết kiệm nhất</span></sc-if></div>
+<div><strong style="font-size: 40px; line-height: 48px; font-weight: 800;">{{price}}</strong><p class="t-sub" style="font-size: 14px;">{{priceNote}}</p></div>
+<ul class="pr-list">
+<li><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 20 }}"></x-import>12 đề thi thử full test và 8 mini test</li>
+<li><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 20 }}"></x-import>Luyện theo Part không giới hạn</li>
+<li><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 20 }}"></x-import>Giải thích, transcript, bản dịch mọi câu</li>
+<li><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 20 }}"></x-import>Đủ 8 bộ từ vựng theo chủ đề</li>
+<li><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 20 }}"></x-import>Tải đề học ngoại tuyến trên app</li>
+</ul>
+<a href="PaywallDesktop.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="margin-top: auto; text-decoration: none; box-sizing: border-box;">Nâng cấp Plus</a>
+</section>
+</div>
+</div>
+
+<section class="w-sec w-sec-alt" aria-labelledby="pr-cmp">
+<div class="w-wrap" style="display: flex; flex-direction: column; gap: 24px; max-width: 960px;">
+<h2 id="pr-cmp" class="w-h2">So sánh chi tiết</h2>
+<div style="overflow-x: auto; border-radius: 22px; background: var(--surface); border: 2px solid var(--line);">
+<table class="pr-tbl">
+<thead><tr><th scope="col">Tính năng</th><th scope="col">Miễn phí</th><th scope="col">Plus</th></tr></thead>
+<tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><tr><td>{{r.label}}</td><td>{{r.free}}</td><td><strong>{{r.plus}}</strong></td></tr></sc-for></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="w-sec" aria-label="Hỏi đáp về gói">
+<div class="w-wrap" style="max-width: 860px;"><x-import component-from-global-scope="PassJlpt.Faq" heading="Hỏi đáp về gói và thanh toán" items="{{faq}}" default-open="{{ 0 }}"></x-import></div>
+</section>
+</main>
+<dc-import name="WebFooter" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2600}}'>
+const PERIODS = [
+  { id: 'month', label: 'Theo tháng', price: '[GIÁ THÁNG]', note: 'Mỗi tháng, huỷ lúc nào cũng được' },
+  { id: 'half', label: '6 tháng', price: '[GIÁ 6 THÁNG]', note: 'Trả một lần cho 6 tháng' },
+  { id: 'year', label: 'Theo năm', price: '[GIÁ NĂM]', note: 'Tương đương [GIÁ/THÁNG] mỗi tháng' }
+];
+const ROWS = [
+  { label: 'Đề thi thử full test (200 câu)', free: '2 đề', plus: '12 đề' },
+  { label: 'Mini test (100 câu)', free: '1 đề', plus: '8 đề' },
+  { label: 'Luyện theo Part 1–7', free: '20 câu/ngày', plus: 'Không giới hạn' },
+  { label: 'Giải thích, transcript, bản dịch', free: '5 câu/ngày', plus: 'Tất cả' },
+  { label: 'Chép chính tả', free: '10 câu/ngày', plus: 'Không giới hạn' },
+  { label: 'Bộ từ vựng theo chủ đề', free: '2 bộ', plus: '8 bộ' },
+  { label: 'Thống kê theo Part và dạng câu', free: 'Có', plus: 'Có' },
+  { label: 'Học ngoại tuyến trên app', free: '—', plus: 'Có' }
+];
+const FAQ = [
+  { q: 'Huỷ gói Plus thì sao?', a: 'Bạn vẫn dùng Plus đến hết kỳ đã trả, sau đó tài khoản trở về gói Miễn phí. Tiến độ và sổ từ được giữ nguyên.' },
+  { q: 'Mua trên web có dùng được trên app không?', a: 'Được. Gói Plus gắn với tài khoản, đăng nhập ở đâu cũng dùng được.' },
+  { q: 'Thanh toán bằng gì?', a: '[CÁC PHƯƠNG THỨC THANH TOÁN]. Trên app, thanh toán qua App Store hoặc Google Play.' },
+  { q: 'Có hoàn tiền không?', a: '[CHÍNH SÁCH HOÀN TIỀN]' }
+];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const per = s.per || 'year';
+  const p = PERIODS.find((x) => x.id === per);
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    periods: PERIODS.map((x) => ({ label: x.label, on: x.id === per ? 'true' : 'false', pick: () => this.setState({ per: x.id }) })),
+    price: p.price, priceNote: p.note, isYear: per === 'year',
+    rows: ROWS, faq: FAQ
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@
 <title>Part 2 Question-Response</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
 <script src="ds/passjlpt/components/bundle.js"></script>
 </head>
@@ -55,7 +56,7 @@ a{color:var(--ai)}a:hover{color:var(--ai)}
 </ol>
 </section>
 
-<x-import component-from-global-scope="PassJlpt.AudioPlayer" title="Part 2 · Câu 13" title-lang="vi" mode="exam" exam-note="Một câu hỏi hoặc câu nói, rồi ba câu đáp (A)–(C). Không in trên đề." duration="{{ 14 }}" default-position="{{ 6 }}" default-playing="{{ true }}"></x-import>
+<dc-import name="AudioBar" mode="exam" title="Part 2 · Câu 13" note="Một câu hỏi hoặc câu nói, rồi ba câu đáp (A)–(C). Không in trên đề." duration="{{ 14 }}" position="{{ 6 }}" playing="{{ true }}" hint-size="100%,150px"></dc-import>
 
 <section aria-labelledby="xp-mark" style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 22px; background: var(--surface-raised); box-shadow: var(--ledge);">
 <div style="display: flex; flex-direction: column; gap: 2px;">

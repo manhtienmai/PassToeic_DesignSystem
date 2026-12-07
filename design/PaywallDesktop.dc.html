@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Gói Plus · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.pw-tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.pw-tbl th,.pw-tbl td{padding:9px 0;border-top:2px solid var(--line);text-align:left;vertical-align:middle}
+.pw-tbl thead th{border-top:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.pw-tbl td:nth-child(2),.pw-tbl td:nth-child(3),.pw-tbl th:nth-child(2),.pw-tbl th:nth-child(3){text-align:center;width:64px}
+.pw-plan{box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--surface-raised);box-shadow:0 4px 0 var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pw-plan[aria-checked="true"]{border-color:var(--ai);background:var(--ai-soft);box-shadow:0 4px 0 var(--ai)}
+.pw-dot{flex:none;width:22px;height:22px;box-sizing:border-box;border-radius:9999px;border:2px solid var(--line-strong)}
+.pw-plan[aria-checked="true"] .pw-dot{border:7px solid var(--ai)}
+</style>
+</helmet>
+<div class="d-focus" data-theme="{{theme}}">
+<header class="m-head"><a href="AccountDesktop.dc.html" class="m-icon-btn" aria-label="Đóng" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a></header>
+
+<main class="m-main" style="padding-top: 0;">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+<span aria-hidden="true" style="display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: var(--yuzu); color: var(--on-yuzu); box-shadow: 0 5px 0 var(--yuzu-ledge);"><x-import component-from-global-scope="PassJlpt.Icon" name="crown" size="{{ 36 }}"></x-import></span>
+<h1 class="t-h1">Pass TOEIC Plus</h1>
+<p class="t-body" style="color: var(--ink-muted);">Luyện đủ đề, hiểu vì sao sai, học cả khi không có mạng.</p>
+</div>
+
+<section class="t-card" aria-label="So sánh gói">
+<table class="pw-tbl">
+<thead><tr><th scope="col">Tính năng</th><th scope="col">Miễn phí</th><th scope="col">Plus</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<tr><td>{{r.label}}</td><td>{{r.free}}</td><td><strong>{{r.plus}}</strong></td></tr>
+</sc-for>
+</tbody>
+</table>
+</section>
+
+<div role="radiogroup" aria-label="Chọn gói" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+<button type="button" role="radio" class="pw-plan" aria-checked="{{p.checked}}" onClick="{{p.pick}}">
+<span class="pw-dot" aria-hidden="true"></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column;"><strong style="font-size: 16px; line-height: 22px;">{{p.name}}</strong><span class="t-sub">{{p.note}}</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end;"><strong class="t-num" style="font-size: 16px;">{{p.price}}</strong><sc-if value="{{p.best}}" hint-placeholder-val="{{ false }}"><span class="t-tag t-tag-yuzu">Tiết kiệm nhất</span></sc-if></span>
+</button>
+</sc-for>
+</div>
+</main>
+
+<footer class="m-foot">
+<a href="SubscriptionDesktop.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">{{cta}}</a>
+<p class="t-sub" style="text-align: center;">Tự gia hạn theo kỳ. Huỷ bất cứ lúc nào trong Tài khoản › Gói của tôi. Thanh toán qua [CỔNG THANH TOÁN].</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+const ROWS = [
+  { label: 'Đề thi thử full test', free: '2 đề', plus: '12 đề' },
+  { label: 'Giải thích, transcript, bản dịch', free: '5 câu/ngày', plus: 'Tất cả' },
+  { label: 'Luyện theo Part', free: '20 câu/ngày', plus: 'Không giới hạn' },
+  { label: 'Từ vựng theo chủ đề', free: '2 bộ', plus: '8 bộ' },
+  { label: 'Học ngoại tuyến', free: '—', plus: 'Có' }
+];
+const PLANS = [
+  { id: 'year', name: 'Gói năm', note: '[GIÁ/THÁNG] mỗi tháng, trả một lần', price: '[GIÁ NĂM]', best: true },
+  { id: 'half', name: 'Gói 6 tháng', note: 'Vừa đủ một kỳ ôn thi', price: '[GIÁ 6 THÁNG]', best: false },
+  { id: 'month', name: 'Gói tháng', note: 'Linh hoạt, huỷ lúc nào cũng được', price: '[GIÁ THÁNG]', best: false }
+];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const plan = s.plan || 'year';
+  const pObj = PLANS.find((p) => p.id === plan);
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    rows: ROWS,
+    plans: PLANS.map((p) => Object.assign({}, p, { checked: p.id === plan ? 'true' : 'false', pick: () => this.setState({ plan: p.id }) })),
+    cta: 'Tiếp tục với ' + pObj.name.toLowerCase()
+  };
+}
+}
+</script>
+</body>
+</html>

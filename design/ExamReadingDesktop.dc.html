@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Reading · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.xr-body{flex-grow:1;display:flex;flex-wrap:wrap;gap:24px;width:100%;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:28px 24px 48px}
+.xr-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.xr-side{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.p6-text{margin:0;font-size:17px;line-height:32px}
+.p6-blank{display:inline-flex;align-items:center;height:30px;padding:0 10px;margin:0 2px;border-radius:9999px;border:2px dashed var(--line-strong);background:var(--surface-sunken);color:var(--ink);font:inherit;font-size:14px;font-weight:800;vertical-align:1px;cursor:pointer}
+.p6-filled{border-style:solid;border-color:var(--ai);background:var(--ai-soft);color:var(--ai)}
+.p6-active{border:3px solid var(--ai);background:var(--surface-raised);color:var(--ai);box-shadow:0 0 0 3px var(--ai-soft)}
+.p6-sent{display:block;width:100%;height:auto;min-height:40px;margin:6px 0;padding:6px 12px;border-radius:14px;text-align:left}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="display: flex; flex-direction: column; min-height: 100vh; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+<div class="d-topbar">
+<a href="ExamListDesktop.dc.html" class="m-icon-btn" aria-label="Thoát bài thi"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="display: flex; flex-direction: column;"><strong style="font-size: 16px; line-height: 22px;">Đề 05 · Reading</strong><span class="t-sub">{{partLabel}}</span></div>
+<div style="flex: 1 1 240px; max-width: 420px;"><x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ" value="{{answeredCount}}" max="{{ 200 }}" value-text="{{progressText}}"></x-import></div>
+<div class="t-seg" role="group" aria-label="Xem Part (bản mẫu)" style="margin-left: auto;">
+<sc-for list="{{partBtns}}" as="b" hint-placeholder-count="2"><button type="button" aria-pressed="{{b.on}}" onClick="{{b.pick}}">{{b.label}}</button></sc-for>
+</div>
+<x-import component-from-global-scope="PassJlpt.ExamTimer" seconds="{{secs}}"></x-import>
+<a href="ExamResultDesktop.dc.html" class="jp-btn jp-btn-secondary" style="text-decoration: none; box-sizing: border-box;">Nộp bài</a>
+</div>
+
+<div class="xr-body">
+<main class="xr-main">
+<sc-if value="{{isP5}}" hint-placeholder-val="{{ false }}">
+<div class="t-soft" style="flex-direction: row; align-items: center; gap: 10px; padding: 12px 16px;"><x-import component-from-global-scope="PassJlpt.Icon" name="speed" size="{{ 20 }}"></x-import><p class="t-body" style="font-size: 14px;"><strong>Nhịp ổn:</strong> 21 giây/câu. Giữ dưới 30 giây để còn đủ giờ cho Part 7.</p></div>
+<section class="t-card" aria-label="Câu {{q5.n}}" style="padding: 28px; gap: 22px;">
+<span class="t-tag t-tag-ai" style="align-self: flex-start;">Câu {{q5.n}}</span>
+<p lang="en" style="margin: 0; font-size: 22px; line-height: 34px; font-weight: 500;">{{q5.before}}<span class="to-blank" aria-label="chỗ trống"></span>{{q5.after}}</p>
+<div role="radiogroup" aria-label="Các lựa chọn" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{opts5}}" as="o" hint-placeholder-count="4"><button type="button" role="radio" class="to-opt" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="to-letter" aria-hidden="true">{{o.l}}</span><span lang="en">{{o.text}}</span></button></sc-for>
+</div>
+</section>
+<div style="display: flex; gap: 12px; justify-content: flex-end;">
+<x-import component-from-global-scope="PassJlpt.Button" variant="secondary" on-click="{{prev5}}" disabled="{{atFirst5}}">Câu trước</x-import>
+<x-import component-from-global-scope="PassJlpt.Button" variant="primary" on-click="{{next5}}">Câu tiếp</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{isP6}}" hint-placeholder-val="{{ true }}">
+<article lang="en" aria-label="Đoạn văn Part 6" class="t-card" style="padding: 28px; gap: 14px;">
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 15px; line-height: 22px; padding-bottom: 12px; border-bottom: 2px solid var(--line);">
+<dt style="font-weight: 700;">To:</dt><dd style="margin: 0;">All staff</dd><dt style="font-weight: 700;">From:</dt><dd style="margin: 0;">Facilities Management</dd><dt style="font-weight: 700;">Subject:</dt><dd style="margin: 0;">North parking lot closure</dd>
+</dl>
+<p class="p6-text">Please be aware that the north parking lot will be closed from June 3 to June 7 while the surface is <button type="button" class="p6-blank {{b131.cls}}" aria-label="Chỗ trống 131{{b131.aria}}" onClick="{{b131.go}}">131{{b131.mark}}</button>. During this time, employees may park in the lot on Elm Street, a five-minute walk from the main entrance. <button type="button" class="p6-blank {{b132.cls}}" aria-label="Chỗ trống 132{{b132.aria}}" onClick="{{b132.go}}">132{{b132.mark}}</button>, a shuttle bus will run every fifteen minutes between the two locations. <button type="button" class="p6-blank p6-sent {{b133.cls}}" aria-label="Chỗ trống 133, điền một câu{{b133.aria}}" onClick="{{b133.go}}">133{{b133.mark}} · điền cả câu</button> We apologize for any inconvenience and appreciate your <button type="button" class="p6-blank {{b134.cls}}" aria-label="Chỗ trống 134{{b134.aria}}" onClick="{{b134.go}}">134{{b134.mark}}</button> while this work is completed.</p>
+</article>
+</sc-if>
+</main>
+
+<aside class="xr-side">
+<sc-if value="{{isP6}}" hint-placeholder-val="{{ true }}">
+<section class="t-card" aria-labelledby="xr-q">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="xr-q" class="t-h3">Câu {{cur.n}}</h2><span class="t-sub">{{cur.hint}}</span></div>
+<div role="radiogroup" aria-labelledby="xr-q" style="display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{opts6}}" as="o" hint-placeholder-count="4"><button type="button" role="radio" class="to-opt" style="min-height: 46px; font-size: 15px; box-shadow: none;" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="to-letter" aria-hidden="true">{{o.l}}</span><span lang="en">{{o.text}}</span></button></sc-for>
+</div>
+<div style="display: flex; gap: 8px;">
+<x-import component-from-global-scope="PassJlpt.Button" variant="secondary" block="{{ true }}" style="flex: 1 1 0;" on-click="{{prev6}}" disabled="{{atFirst6}}">Chỗ trước</x-import>
+<x-import component-from-global-scope="PassJlpt.Button" variant="primary" block="{{ true }}" style="flex: 1 1 0;" on-click="{{next6}}">Chỗ tiếp</x-import>
+</div>
+</section>
+</sc-if>
+<section class="t-card">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 class="t-h3">Reading · câu 101–200</h2><span class="t-sub t-num">{{doneText}}</span></div>
+<x-import component-from-global-scope="PassJlpt.QuestionNavigator" count="{{ 100 }}" current="{{navCur}}" answered="{{navAnswered}}" flagged="{{navFlagged}}"></x-import>
+<p class="t-sub">Ô số 1 là câu 101. Reading tự chia giờ: làm câu nào trước cũng được.</p>
+</section>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"part":{"editor":"enum","options":["5","6"],"default":"6"},"$preview":{"width":1440,"height":900}}'>
+const L = ['A', 'B', 'C', 'D'];
+const Q5 = [
+  { n: 107, before: 'Ms. Tanaka has asked that all expense reports ', after: ' by the end of the month.', opts: ['submit', 'be submitted', 'submitting', 'to submit'] },
+  { n: 108, before: 'The marketing team will meet ', after: ' the conference room on the third floor.', opts: ['at', 'on', 'in', 'to'] },
+  { n: 109, before: '', after: ' the heavy rain, the outdoor concert was held as scheduled.', opts: ['Although', 'Despite', 'Because', 'However'] }
+];
+const BL = [
+  { n: 131, hint: 'Chọn từ phù hợp', opts: ['repaved', 'repaving', 'repave', 'repaves'] },
+  { n: 132, hint: 'Chọn từ nối', opts: ['In addition', 'Instead', 'Otherwise', 'Nevertheless'] },
+  { n: 133, hint: 'Chọn câu phù hợp nhất', opts: ['The shuttle will stop in front of Building B.', 'Parking fees will increase next month.', 'The cafeteria menu has also been updated.', 'Thank you for attending the safety training.'] },
+  { n: 134, hint: 'Chọn từ phù hợp', opts: ['patient', 'patience', 'patiently', 'patients'] }
+];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.part !== this.props.part) this.setState({ part: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const pk = s.part || this.props.part || '6';
+  const picks = s.picks || { 107: 1, 131: 0, 132: 0 };
+  const qi = s.qi || 0;
+  const q5 = Q5[qi];
+  const ci = s.ci !== undefined ? s.ci : 2;
+  const cur = BL[ci];
+  const setPick = (n, i) => this.setState({ picks: Object.assign({}, picks, { [n]: i }) });
+  const blank = (i) => {
+    const b = BL[i]; const p = picks[b.n]; const filled = p !== undefined;
+    return { cls: i === ci ? 'p6-active' : (filled ? 'p6-filled' : ''), mark: filled ? ' (' + L[p] + ')' : '', aria: filled ? ', đã chọn ' + L[p] : ', chưa chọn', go: () => this.setState({ ci: i }) };
+  };
+  const base = Array.from({ length: pk === '6' ? 30 : 6 }, (_, i) => i + 1);
+  const extra = Object.keys(picks).map((n) => Number(n) - 100).filter((n) => base.indexOf(n) < 0);
+  const navAnswered = base.concat(extra);
+  const total = 97 + navAnswered.length;
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    partBtns: ['5', '6'].map((k) => ({ label: 'Part ' + k, on: k === pk ? 'true' : 'false', pick: () => this.setState({ part: k }) })),
+    isP5: pk === '5', isP6: pk === '6',
+    partLabel: pk === '5' ? 'Part 5 · Incomplete Sentences' : 'Part 6 · Text Completion · câu 131–134',
+    secs: pk === '5' ? 4280 : 3365,
+    q5, opts5: q5.opts.map((t, i) => ({ l: L[i], text: t, checked: picks[q5.n] === i ? 'true' : 'false', pick: () => setPick(q5.n, i) })),
+    atFirst5: qi === 0, prev5: () => this.setState({ qi: Math.max(0, qi - 1) }), next5: () => this.setState({ qi: Math.min(Q5.length - 1, qi + 1) }),
+    b131: blank(0), b132: blank(1), b133: blank(2), b134: blank(3), cur,
+    opts6: cur.opts.map((t, i) => ({ l: L[i], text: t, checked: picks[cur.n] === i ? 'true' : 'false', pick: () => setPick(cur.n, i) })),
+    atFirst6: ci === 0, prev6: () => this.setState({ ci: Math.max(0, ci - 1) }), next6: () => this.setState({ ci: Math.min(BL.length - 1, ci + 1) }),
+    navCur: (pk === '5' ? q5.n : cur.n) - 100, navAnswered, navFlagged: [12],
+    answeredCount: total, progressText: total + '/200 đã làm', doneText: navAnswered.length + '/100 đã làm'
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* Pass TOEIC: nền trung tính, không dùng vàng nhạt.
+   Ghi đè token sáng của Pass JLPT; giao diện tối giữ nguyên. */
+:root, [data-theme="light"] {
+  --surface: #f5f7fa;
+  --surface-sunken: #eceff4;
+  --line: #dfe3ea;
+  --line-strong: #8a909c;
+  --yuzu-soft: #ffe6d5;
+  --level-n3-soft: #ffe6d5;
+  --chart-grid: #dfe3ea;
+  --ledge: 0 4px 0 #dfe3ea;
+  --focus-ring: 0 0 0 3px #f5f7fa, 0 0 0 6px #2253d6;
+}

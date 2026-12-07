@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Từ điển · account</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+<link rel="stylesheet" href="say.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.dc-sense{display:flex;gap:12px;padding:14px 0;border-top:2px solid var(--line)}
+.dc-sense:first-of-type{border-top:0}
+.dc-no{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:9999px;background:var(--ai-soft);color:var(--ai);font-size:13px;font-weight:800}
+.dc-ex{margin:6px 0 0;padding-left:12px;border-left:3px solid var(--line);font-size:15px;line-height:22px}
+</style>
+</helmet>
+<div class="m-frame" data-theme="{{theme}}">
+<header class="m-head">
+<a href="VocabSearch.dc.html" class="m-icon-btn" aria-label="Quay lại kết quả tìm" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<span style="flex-grow: 1; font-size: 15px; font-weight: 700;">Từ điển</span>
+<a href="VocabSearch.dc.html" class="m-icon-btn" aria-label="Tìm từ khác"><x-import component-from-global-scope="PassJlpt.Icon" name="search" size="{{ 22 }}"></x-import></a>
+</header>
+
+<main class="m-main" style="gap: 16px;">
+<section style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;"><h1 lang="en" style="margin: 0; font-size: 38px; line-height: 46px; font-weight: 800; letter-spacing: -0.02em;">account</h1><span class="t-sub" style="font-size: 15px;">danh từ, động từ</span></div>
+<div style="display: flex; gap: 10px 20px; flex-wrap: wrap;">
+<span class="say-ipa"><button type="button" class="say" aria-label="Nghe giọng Anh (UK)"><x-import component-from-global-scope="PassJlpt.Icon" name="volume" size="{{ 20 }}"></x-import><b>UK</b></button><span lang="en">/əˈkaʊnt/</span></span>
+<span class="say-ipa"><button type="button" class="say" aria-label="Nghe giọng Mỹ (US)"><x-import component-from-global-scope="PassJlpt.Icon" name="volume" size="{{ 20 }}"></x-import><b>US</b></button><span lang="en">/əˈkaʊnt/</span></span>
+</div>
+<div class="t-chips-wrap"><span class="t-tag t-tag-ai">Hay gặp trong TOEIC</span><span class="t-tag">Part 5 · Part 7</span></div>
+</section>
+
+<div class="t-seg" role="group" aria-label="Loại từ"><sc-for list="{{posTabs}}" as="t" hint-placeholder-count="2"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+
+<section class="t-card" aria-label="Các nghĩa" style="gap: 0; padding: 6px 18px;">
+<sc-for list="{{senses}}" as="x" hint-placeholder-count="3">
+<div class="dc-sense"><span class="dc-no">{{x.n}}</span><div style="min-width: 0;"><strong style="font-size: 16px; line-height: 22px;">{{x.vi}}</strong><p class="dc-ex"><span lang="en">{{x.en}}</span><br><span class="t-sub">{{x.tr}}</span></p></div></div>
+</sc-for>
+</section>
+
+<section class="t-card" aria-labelledby="dc-phr">
+<h2 id="dc-phr" class="t-h3">Cụm hay gặp</h2>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<div><strong lang="en">account for</strong> <span class="t-sub">· chiếm (tỉ lệ); giải thích cho</span></div>
+<div><strong lang="en">take into account</strong> <span class="t-sub">· tính đến, cân nhắc</span></div>
+<div><strong lang="en">on account of</strong> <span class="t-sub">· vì, do</span></div>
+<div><strong lang="en">bank account</strong> <span class="t-sub">· tài khoản ngân hàng</span></div>
+</div>
+</section>
+
+<section class="t-card" aria-labelledby="dc-fam">
+<h2 id="dc-fam" class="t-h3">Họ từ</h2>
+<div class="t-chips-wrap" lang="en"><a class="t-chip" href="Dictionary.dc.html">accountant (n)</a><a class="t-chip" href="Dictionary.dc.html">accounting (n)</a><a class="t-chip" href="Dictionary.dc.html">accountable (adj)</a></div>
+</section>
+
+<section class="t-soft" aria-label="Trong đề của bạn" style="flex-direction: row; align-items: center; gap: 12px;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="exam" size="{{ 22 }}"></x-import>
+<span class="t-row-main"><strong style="font-size: 15px;">Gặp 3 lần trong đề bạn đã làm</strong><span class="t-sub">Đề 05 câu 147 · Đề 03 câu 158, 189</span></span>
+</section>
+</main>
+
+<footer class="m-foot" style="flex-direction: row;">
+<button type="button" class="jp-btn jp-btn-secondary jp-btn-block" style="flex: 1 1 0;" aria-pressed="{{savedAria}}" onClick="{{toggleSave}}">{{saveLabel}}</button>
+<a href="VocabLearn.dc.html" class="jp-btn jp-btn-primary jp-btn-block" style="flex: 1 1 0; text-decoration: none; box-sizing: border-box;">Học từ này</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const SENSES = {
+  n: [
+    { vi: 'tài khoản (ngân hàng, đăng nhập)', en: 'Please enter your account number to continue.', tr: 'Vui lòng nhập số tài khoản để tiếp tục.' },
+    { vi: 'khách hàng (doanh nghiệp)', en: 'She manages our largest accounts in Asia.', tr: 'Cô ấy quản lý các khách hàng lớn nhất của chúng tôi ở châu Á.' },
+    { vi: 'sổ sách kế toán (thường số nhiều)', en: 'The company accounts are reviewed every year.', tr: 'Sổ sách kế toán của công ty được rà soát hằng năm.' }
+  ],
+  v: [
+    { vi: 'account for: chiếm (một tỉ lệ)', en: 'Online sales account for 40% of our revenue.', tr: 'Doanh số trực tuyến chiếm 40% doanh thu của chúng tôi.' },
+    { vi: 'account for: giải thích cho', en: 'Bad weather accounts for the delay.', tr: 'Thời tiết xấu là lý do của sự chậm trễ.' }
+  ]
+};
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const pos = s.pos || 'n';
+  const saved = !!s.saved;
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    posTabs: [{ id: 'n', label: 'Danh từ · 3' }, { id: 'v', label: 'Động từ · 2' }].map((t) => ({ label: t.label, on: t.id === pos ? 'true' : 'false', pick: () => this.setState({ pos: t.id }) })),
+    senses: SENSES[pos].map((x, i) => Object.assign({ n: i + 1 }, x)),
+    savedAria: saved ? 'true' : 'false', saveLabel: saved ? 'Đã lưu vào sổ' : 'Lưu vào sổ',
+    toggleSave: () => this.setState({ saved: !saved })
+  };
+}
+}
+</script>
+</body>
+</html>

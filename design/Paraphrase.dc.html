@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Luyện bẫy đồng nghĩa</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.pp-src{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:24px;background:var(--hero);color:#1d1b26;box-shadow:0 5px 0 var(--hero-ledge)}
+.pp-src p{margin:0;font-size:21px;line-height:30px;font-weight:700}
+.pp-src mark{background:#ffffffb8;color:inherit;border-radius:6px;padding:0 3px}
+.pp-pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:2px solid var(--line);font-size:15px;line-height:22px}
+.pp-pair:first-of-type{border-top:0}
+.pp-pair b{padding:2px 8px;border-radius:8px;background:var(--surface-sunken)}
+.pp-pair b.to{background:var(--correct-soft);color:var(--correct)}
+.pp-streak{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9999px;background:var(--surface-raised);box-shadow:var(--ledge);font-size:13px;font-weight:800}
+</style>
+</helmet>
+<div class="m-frame ob ob-mint" data-theme="{{theme}}">
+<header class="m-head">
+<a href="PracticeHub.dc.html" class="m-icon-btn" aria-label="Thoát" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1;"><x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ" value="{{ 4 }}" max="{{ 10 }}" value-text="4/10"></x-import></div>
+<span class="pp-streak"><x-import component-from-global-scope="PassJlpt.Icon" name="fire" size="{{ 16 }}"></x-import>3 câu liền</span>
+</header>
+<main class="m-main" style="gap: 16px;">
+<div><span class="t-tag t-tag-ai">Bẫy đồng nghĩa · Part 3</span></div>
+<section class="pp-src" aria-label="Câu trong bài nghe">
+<span style="font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px;"><x-import component-from-global-scope="PassJlpt.Icon" name="headphones" size="{{ 16 }}"></x-import>Trong bài nghe</span>
+<p lang="en">The <mark>shipment</mark> has been <mark>delayed</mark> until next Monday.</p>
+</section>
+<h2 class="t-h3">Câu nào nói cùng ý?</h2>
+<div role="radiogroup" aria-label="Chọn câu cùng nghĩa" style="display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4"><button type="button" role="radio" class="to-opt {{o.cls}}" aria-checked="{{o.checked}}" disabled="{{o.disabled}}" onClick="{{o.pick}}"><span class="to-letter" aria-hidden="true">{{o.l}}</span><span lang="en">{{o.t}}</span></button></sc-for>
+</div>
+<sc-if value="{{checked}}" hint-placeholder-val="{{ true }}">
+<section class="ob-card" aria-labelledby="pp-pairs" style="gap: 2px;">
+<h2 id="pp-pairs" class="t-h3" style="padding-bottom: 6px;">Cách đề nói lại</h2>
+<div class="pp-pair" lang="en"><b>shipment</b><x-import component-from-global-scope="PassJlpt.Icon" name="arrow-right" size="{{ 16 }}"></x-import><b class="to">an order</b></div>
+<div class="pp-pair" lang="en"><b>delayed</b><x-import component-from-global-scope="PassJlpt.Icon" name="arrow-right" size="{{ 16 }}"></x-import><b class="to">arrive later than expected</b></div>
+<p class="t-sub" style="padding-top: 8px;">(D) dùng "ship" nghe giống "shipment", (C) lặp lại "Monday": cả hai là bẫy âm và bẫy lặp từ.</p>
+</section>
+</sc-if>
+</main>
+<footer class="m-foot">
+<sc-if value="{{answering}}" hint-placeholder-val="{{ false }}"><button type="button" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" disabled="{{cannot}}" onClick="{{check}}">Kiểm tra</button></sc-if>
+<sc-if value="{{checked}}" hint-placeholder-val="{{ true }}"><a href="LessonComplete.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Câu tiếp</a></sc-if>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"state":{"editor":"enum","options":["answer","checked"],"default":"checked"},"$preview":{"width":390,"height":844}}'>
+const OPTS = ['An order will arrive later than expected.', 'The shipping fee has increased.', 'A delivery was sent on Monday.', 'The ship has left the port.'];
+const ANS = 0;
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.state !== this.props.state) this.setState({ pick: undefined, checked: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const propChecked = (this.props.state || 'checked') === 'checked';
+  const checked = s.checked !== undefined ? s.checked : propChecked;
+  const pick = s.pick !== undefined ? s.pick : (propChecked ? 0 : null);
+  return {
+    theme: dark ? 'dark' : 'light',
+    opts: OPTS.map((t, i) => ({ l: 'ABCD'[i], t, checked: pick === i ? 'true' : 'false', disabled: checked,
+      cls: checked ? (i === ANS ? 'to-ok' : (pick === i ? 'to-bad' : 'to-mute')) : '', pick: () => this.setState({ pick: i }) })),
+    answering: !checked, checked, cannot: pick == null, check: () => this.setState({ checked: true, pick })
+  };
+}
+}
+</script>
+</body>
+</html>

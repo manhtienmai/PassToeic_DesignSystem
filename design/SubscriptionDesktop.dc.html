@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Gói của tôi · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.sb-plan{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:26px;background:var(--hero);color:#1d1b26;box-shadow:0 6px 0 var(--hero-ledge)}
+.sb-plan::after{content:"";position:absolute;width:180px;height:180px;right:-60px;top:-80px;border-radius:9999px;background:#ffffff38}
+.sb-plan>*{position:relative;z-index:1}
+.sb-chip{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;height:28px;padding:0 10px;border-radius:9999px;background:#ffffffc4;font-size:13px;font-weight:800}
+.sb-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sb-meta div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:#ffffffa6}
+.sb-meta small{font-size:12px;line-height:16px;font-weight:700}
+.sb-meta b{font-size:15px;line-height:21px}
+.sb-ben{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:15px;line-height:21px}
+.sb-ben i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9999px;background:var(--correct-soft);color:var(--correct);font-style:normal}
+</style>
+</helmet>
+<div class="d-focus ob ob-sky" data-theme="{{theme}}">
+<header class="m-head">
+<a href="AccountDesktop.dc.html" class="m-icon-btn" aria-label="Quay lại Tài khoản" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<h1 class="t-h2" style="flex-grow: 1;">Gói của tôi</h1>
+</header>
+<main class="m-main" style="gap: 18px;">
+<sc-if value="{{justBought}}" hint-placeholder-val="{{ false }}">
+<div class="t-soft" role="status" style="flex-direction: row; align-items: center; gap: 12px;"><x-import component-from-global-scope="PassJlpt.Icon" name="check-circle" size="{{ 22 }}"></x-import><span class="t-row-main"><strong style="font-size: 15px;">Đã nâng cấp lên Plus</strong><span class="t-sub">Mọi đề thi và tải về offline đã mở khoá.</span></span></div>
+</sc-if>
+
+<section class="sb-plan" aria-label="Gói hiện tại">
+<span class="sb-chip"><x-import component-from-global-scope="PassJlpt.Icon" name="{{chipIcon}}" size="{{ 16 }}"></x-import>{{chip}}</span>
+<div style="display: flex; align-items: center; gap: 12px;">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 24px; line-height: 30px; font-weight: 800;">Pass TOEIC Plus</strong><span style="font-size: 15px; font-weight: 600;">Gói năm · [GIÁ NĂM]/năm</span></div>
+<x-import component-from-global-scope="PassJlpt.Icon" name="crown" variant="duo" weight="bold" size="{{ 48 }}"></x-import>
+</div>
+<div class="sb-meta">
+<div><small>{{dateLabel}}</small><b>15/2/2027</b></div>
+<div><small>Thanh toán bằng</small><b>Thẻ [LOẠI THẺ] đuôi [4 SỐ]</b></div>
+</div>
+</section>
+
+<section class="ob-card" aria-labelledby="sb-ben" style="gap: 0;">
+<h2 id="sb-ben" class="t-h3" style="padding-bottom: 4px;">Plus đang mở cho bạn</h2>
+<div class="sb-ben"><i><x-import component-from-global-scope="PassJlpt.Icon" name="check" weight="bold" size="{{ 16 }}"></x-import></i>Tất cả đề thi thử, có giải thích từng câu</div>
+<div class="sb-ben"><i><x-import component-from-global-scope="PassJlpt.Icon" name="check" weight="bold" size="{{ 16 }}"></x-import></i>Tải đề và âm thanh để học offline</div>
+<div class="sb-ben"><i><x-import component-from-global-scope="PassJlpt.Icon" name="check" weight="bold" size="{{ 16 }}"></x-import></i>Lộ trình tự chỉnh theo điểm thi thử</div>
+<div class="sb-ben"><i><x-import component-from-global-scope="PassJlpt.Icon" name="check" weight="bold" size="{{ 16 }}"></x-import></i>Sổ từ và ôn câu sai không giới hạn</div>
+</section>
+
+<section class="ob-card" aria-label="Quản lý gói" style="gap: 0; padding: 4px 16px;">
+<a class="t-row" href="PaywallDesktop.dc.html"><span class="t-row-main"><strong>Đổi gói</strong><span class="t-sub">Chuyển sang gói tháng hoặc gói 3 tháng</span></span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a>
+<button type="button" class="t-row" style="width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer;"><span class="t-row-main"><strong>Hoá đơn và thẻ thanh toán</strong><span class="t-sub">Tải hoá đơn, đổi thẻ</span></span><x-import component-from-global-scope="PassJlpt.Icon" name="receipt" size="{{ 18 }}"></x-import></button>
+<button type="button" class="t-row" style="width: 100%; border: 0; background: transparent; font: inherit; color: var(--wrong); text-align: left; cursor: pointer;"><span class="t-row-main"><strong>Huỷ gia hạn</strong><span class="t-sub">Vẫn dùng Plus đến 15/2/2027</span></span><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 18 }}"></x-import></button>
+</section>
+<p class="t-sub">{{note}}</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"state":{"editor":"enum","options":["active","justBought","cancelled"],"default":"active"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const st = this.props.state || 'active';
+  const cancelled = st === 'cancelled';
+  return {
+    theme: dark ? 'dark' : 'light',
+    justBought: st === 'justBought',
+    chip: cancelled ? 'Đã huỷ gia hạn' : 'Đang dùng', chipIcon: cancelled ? 'clock' : 'check-circle',
+    dateLabel: cancelled ? 'Dùng Plus đến hết' : 'Tự gia hạn ngày',
+    restoreSub: s.restored ? 'Đã kiểm tra, gói của bạn đang được nhận đúng' : 'Dùng khi đổi máy hoặc cài lại app',
+    restore: () => this.setState({ restored: true }),
+    note: cancelled
+      ? 'Bạn vẫn dùng Plus đến hết ngày 15/2/2027. Sau đó tài khoản về gói Miễn phí, tiến độ và sổ từ vẫn giữ nguyên.'
+      : 'Gói thanh toán trên web. Huỷ gia hạn bất cứ lúc nào ở đây; bạn vẫn dùng Plus đến hết kỳ đã trả. Gói mua trong app iOS hoặc Android thì quản lý trong cửa hàng tương ứng.'
+  };
+}
+}
+</script>
+</body>
+</html>

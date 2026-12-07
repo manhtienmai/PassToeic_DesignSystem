@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Android · Trang widget trên màn hình khoá</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+<link rel="stylesheet" href="lock.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.aw-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.aw{border-radius:28px;color:#13202a;padding:16px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box}
+.aw-wide{grid-column:1 / -1}
+.aw-lab{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:700;opacity:.8}
+.aw-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:0;border-radius:9999px;background:#13202a;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.aw-btn.ghost{background:#ffffff8c;color:#13202a}
+.aw-gauge{position:relative;width:76px;height:76px;margin:4px auto 0;border-radius:9999px;background:conic-gradient(#13202a 60%,#13202a2e 0);display:grid;place-items:center}
+.aw-gauge::before{content:"";position:absolute;inset:9px;border-radius:9999px;background:#5cbcff}
+.aw-gauge b{position:relative;font-size:24px;font-weight:700}
+.aw-days{display:flex;gap:4px;margin-top:auto}
+.aw-days i{flex:1 1 0;height:20px;border-radius:6px;background:#13202a;opacity:.85}
+.aw-days i.off{opacity:.2}
+.aw-dots{display:flex;justify-content:center;gap:6px;padding:16px 0 0}
+.aw-dots i{width:7px;height:7px;border-radius:9999px;background:#ffffff66}
+.aw-dots i.on{background:#fff}
+</style>
+</helmet>
+<div class="lk lk-and" style="width: 390px; height: 844px;">
+<div class="an-status"><span>07:42</span><span class="lk-sys"><span class="lk-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>78%<span class="lk-batt" aria-hidden="true"><i></i></span></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 18px;"><span style="font-size: 22px; font-weight: 500;">Widget</span><span style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 9999px; background: #ffffff2e; font-size: 14px; font-weight: 600;"><x-import component-from-global-scope="PassJlpt.Icon" name="edit" size="{{ 16 }}"></x-import>Sửa</span></div>
+
+<div class="aw-grid">
+<section class="aw aw-wide" aria-label="Từ của giờ này" style="background: #45d0b6;">
+<span class="aw-lab"><x-import component-from-global-scope="PassJlpt.Icon" name="target" weight="bold" size="{{ 16 }}"></x-import>Pass TOEIC · Từ của giờ này</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;"><b lang="en" style="font-size: 28px; line-height: 34px; font-weight: 700;">{{w.word}}</b><span lang="en" style="font-size: 14px; opacity: .8;">{{w.ipa}}</span></div>
+<strong style="font-size: 18px; line-height: 24px;">{{w.vi}}</strong>
+<div style="display: flex; gap: 8px; margin-top: 6px;"><button type="button" class="aw-btn" onClick="{{play}}"><x-import component-from-global-scope="PassJlpt.Icon" name="{{playIcon}}" size="{{ 16 }}"></x-import>{{playLabel}}</button><button type="button" class="aw-btn ghost" onClick="{{next}}"><x-import component-from-global-scope="PassJlpt.Icon" name="refresh" size="{{ 16 }}"></x-import>Từ tiếp</button></div>
+</section>
+<section class="aw" aria-label="24 từ cần ôn" style="background: #5cbcff; min-height: 168px;">
+<span class="aw-lab"><x-import component-from-global-scope="PassJlpt.Icon" name="layers" size="{{ 16 }}"></x-import>Cần ôn</span>
+<div class="aw-gauge" aria-hidden="true"><b>24</b></div>
+<span style="font-size: 13px; text-align: center; font-weight: 600;">trên 40 từ hôm nay</span>
+</section>
+<section class="aw" aria-label="Chuỗi 12 ngày" style="background: #ff8a6c; min-height: 168px;">
+<span class="aw-lab"><x-import component-from-global-scope="PassJlpt.Icon" name="fire" size="{{ 16 }}"></x-import>Chuỗi</span>
+<b style="font-size: 40px; line-height: 44px; font-weight: 700;">12</b>
+<span style="font-size: 13px; font-weight: 600;">ngày liên tiếp</span>
+<div class="aw-days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+</section>
+<a href="VocabReview.dc.html" class="aw aw-wide" style="background: #b9a7ff; flex-direction: row; align-items: center; gap: 12px; text-decoration: none;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="play" size="{{ 24 }}"></x-import>
+<span style="flex-grow: 1; display: flex; flex-direction: column;"><strong style="font-size: 16px;">Ôn nhanh 5 từ</strong><span style="font-size: 13px; opacity: .8;">Mở khoá để vào app</span></span>
+<x-import component-from-global-scope="PassJlpt.Icon" name="lock" size="{{ 20 }}"></x-import>
+</a>
+</div>
+<div class="aw-dots" aria-hidden="true"><i></i><i class="on"></i></div>
+<div class="an-lockbar" style="padding-bottom: 30px;">
+<span class="an-sc" aria-hidden="true" style="visibility: hidden;"></span>
+<span class="an-fp" aria-hidden="true"><i></i></span>
+<span class="an-sc" aria-hidden="true" style="visibility: hidden;"></span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const WORDS = [
+  { word: 'accommodation', ipa: '/əˌkɑː.məˈdeɪ.ʃən/', vi: 'chỗ ở' },
+  { word: 'shipment', ipa: '/ˈʃɪp.mənt/', vi: 'lô hàng, chuyến hàng' },
+  { word: 'quarterly', ipa: '/ˈkwɔːr.t̬ɚ.li/', vi: 'hằng quý' },
+  { word: 'attendee', ipa: '/əˌtenˈdiː/', vi: 'người tham dự' }
+];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const k = s.k || 0;
+  const playing = !!s.playing;
+  return {
+    w: WORDS[k % WORDS.length],
+    playLabel: playing ? 'Đang phát' : 'Nghe', playIcon: playing ? 'pause' : 'volume',
+    play: () => this.setState({ playing: !playing }),
+    next: () => this.setState({ k: k + 1, playing: false })
+  };
+}
+}
+</script>
+</body>
+</html>

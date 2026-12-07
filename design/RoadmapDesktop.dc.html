@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lộ trình học TOEIC · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.jp-lp-banner{display:none}
+.rm-wk{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:22px;background:var(--brand);color:var(--on-brand);box-shadow:0 5px 0 var(--brand-ledge)}
+.rm-wk small{font-size:12px;line-height:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.rm-wk strong{font-size:20px;line-height:26px;font-weight:800}
+.rm-wk > span{font-size:14px;line-height:20px;font-weight:600}
+.rm-wk-bar{display:flex;align-items:center;gap:10px;margin-top:4px}
+.rm-wk-bar i{flex-grow:1;height:8px;border-radius:9999px;background:#1d1b2633;overflow:hidden}
+.rm-wk-bar i b{display:block;height:100%;border-radius:9999px;background:#1d1b26}
+
+.rd-phases{display:flex;gap:12px}
+.rd-ph{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px;border:0;border-radius:24px;background:var(--c);color:#1d1b26;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 68%,#000);font:inherit;text-align:left;cursor:pointer}
+.rd-ph::after{content:"";position:absolute;width:140px;height:140px;right:-50px;top:-60px;border-radius:9999px;background:#ffffff38}
+.rd-ph>*{position:relative;z-index:1}
+.rd-ph[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:3px}
+.rd-ph small{font-size:12px;line-height:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.rd-ph strong{font-size:22px;line-height:28px;font-weight:800}
+.rd-ph span{font-size:14px;line-height:20px;font-weight:600}
+.rd-seg{display:flex;gap:4px;margin-top:auto}
+.rd-seg i{flex:1 1 0;height:10px;border-radius:4px;background:#1d1b262e}
+.rd-seg i.done{background:#1d1b26}
+.rd-seg i.now{background:#ffffff;box-shadow:inset 0 0 0 2px #1d1b26}
+.rd-state{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;height:28px;padding:0 10px;border-radius:9999px;background:#ffffffb3;font-size:13px;font-weight:800}
+.rm-week{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:2px solid var(--line)}
+.rm-week:first-child{border-top:0}
+.rm-node{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:9999px;font-size:14px;font-weight:800;color:#1d1b26;background:var(--c);box-shadow:inset 0 -3px 0 #00000026}
+.rm-node.lock{background:var(--surface-sunken);color:var(--ink-muted);box-shadow:none}
+.rm-node.now{box-shadow:0 0 0 3px var(--surface-raised),0 0 0 6px var(--c)}
+.rd-task{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:2px solid var(--line);color:var(--ink);text-decoration:none}
+.rd-task:first-of-type{border-top:0}
+.rd-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:#1d1b26}
+</style>
+</helmet>
+<div class="d-shell ob" data-theme="{{theme}}">
+<div class="d-side"><x-import component-from-global-scope="PassJlpt.Sidebar" active="path" brand="Pass TOEIC" sections="{{nav}}" user="{{user}}" style="height: 100%;"></x-import></div>
+<main class="d-main"><div class="d-wrap">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;">
+<div style="flex-grow: 1; display: flex; flex-direction: column;">
+<h1 class="t-h1">Lộ trình {{target}}+ · {{name}}</h1>
+<p class="t-sub" style="font-size: 14px;">Tuần {{week}}/{{total}} · {{examFull}}</p>
+</div>
+<a href="GoalSetupDesktop.dc.html" class="jp-btn jp-btn-secondary" style="text-decoration: none; box-sizing: border-box;"><x-import component-from-global-scope="PassJlpt.Icon" name="sliders" size="{{ 18 }}"></x-import>Sửa mục tiêu</a>
+<a href="ExamPart7Desktop.dc.html" class="jp-btn jp-btn-primary" style="text-decoration: none; box-sizing: border-box;">{{nextLabel}}</a>
+</header>
+
+<div class="rd-phases" role="group" aria-label="Ba chặng của lộ trình">
+<sc-for list="{{phases}}" as="p" hint-placeholder-count="3">
+<button type="button" class="rd-ph" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="--c: {{p.c}}; flex: {{p.flex}} 1 0;">
+<small>Chặng {{p.k}} · {{p.when}}</small>
+<strong>{{p.label}}</strong>
+<span>{{p.focus}}</span>
+<span class="rd-state">{{p.state}}</span>
+<span class="rd-seg" aria-hidden="true"><sc-for list="{{p.seg}}" as="g" hint-placeholder-count="4"><i class="{{g}}"></i></sc-for></span>
+</button>
+</sc-for>
+</div>
+
+<div class="d-cols">
+<div class="d-col-main" style="display: flex; flex-direction: column; gap: 24px;">
+<section class="ob-card" aria-labelledby="rd-this" style="gap: 8px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="rd-this" class="t-h2">Tuần này</h2><span class="t-sub">{{weekMeta}}</span></div>
+<div class="rm-wk" aria-label="Tuần {{wk.n}}: {{wk.title}}"><small>Tuần {{wk.n}}</small><strong>{{wk.title}}</strong><span>{{wk.subtitle}}</span><div class="rm-wk-bar" aria-hidden="true"><i><b style="width: {{wk.pct}};"></b></i><span style="font-weight: 800;">{{wk.done}}/{{wk.total}}</span></div></div>
+<x-import component-from-global-scope="PassJlpt.LearningPath" units="{{thisWeek}}" scroll-to-current="{{ false }}" callout-label="Học tiếp"></x-import>
+</section>
+
+<section class="ob-card" aria-labelledby="rd-weeks" style="gap: 10px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;"><h2 id="rd-weeks" class="t-h2">Chặng {{cur.k}} · {{cur.label}}</h2><span class="t-sub">Qua chặng khi {{cur.exit}}</span></div>
+<div>
+<sc-for list="{{weeks}}" as="w" hint-placeholder-count="6">
+<div class="rm-week" style="--c: {{cur.c}};">
+<span class="rm-node {{w.cls}}" aria-hidden="true"><sc-if value="{{w.done}}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="PassJlpt.Icon" name="check" weight="bold" size="{{ 18 }}"></x-import></sc-if><sc-if value="{{w.lock}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="PassJlpt.Icon" name="lock" size="{{ 16 }}"></x-import></sc-if><sc-if value="{{w.now}}" hint-placeholder-val="{{ false }}">{{w.n}}</sc-if></span>
+<span class="t-row-main"><strong style="font-size: 16px; line-height: 22px;">Tuần {{w.n}} · {{w.title}}</strong><span class="t-sub">{{w.sub}}</span></span>
+<sc-if value="{{w.hasScore}}" hint-placeholder-val="{{ false }}"><span class="t-tag t-tag-ai t-num">Thi thử {{w.score}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+
+<aside class="d-col-side" aria-label="Tiến độ và hôm nay">
+<section class="ob-card" aria-labelledby="rd-score" style="gap: 10px;">
+<h2 id="rd-score" class="t-h3">Điểm theo tuần</h2>
+<div style="display: flex; align-items: center; gap: 16px;">
+<x-import component-from-global-scope="PassJlpt.ProgressRing" value="{{ringValue}}" max="{{target}}" size="{{ 92 }}" stroke="{{ 10 }}" value-text="{{ringText}}" label="{{ringLabel}}"></x-import>
+<div style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 16px;">{{gapLine}}</strong><span class="t-sub">{{trendLine}}</span></div>
+</div>
+<x-import component-from-global-scope="PassJlpt.LineChart" label="{{chartLabel}}" labels="{{chartLabels}}" series="{{chartSeries}}" target="{{chartTarget}}" height="{{ 200 }}"></x-import>
+</section>
+
+<section class="ob-card" aria-labelledby="rd-today" style="gap: 4px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="rd-today" class="t-h3">Hôm nay</h2><span class="t-sub">{{todayMeta}}</span></div>
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="3"><a class="rd-task" href="{{t.href}}"><span class="rd-ic" style="background: {{t.bg}};"><x-import component-from-global-scope="PassJlpt.Icon" name="{{t.icon}}" variant="duo" weight="bold" size="{{ 20 }}"></x-import></span><span class="t-row-main"><strong style="{{t.style}}">{{t.title}}</strong><span class="t-sub">{{t.sub}}</span></span></a></sc-for>
+</section>
+
+<section class="t-soft" aria-label="Điều chỉnh nhịp học" style="flex-direction: row; align-items: center; gap: 12px;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="clock" size="{{ 22 }}"></x-import>
+<span class="t-row-main"><strong style="font-size: 15px;">Bận tuần này?</strong><span class="t-sub">Giảm còn 20 phút/ngày, Kumo dời bài sang cuối tuần.</span></span>
+</section>
+</aside>
+</div>
+</div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"profile":{"editor":"enum","options":["minhanh","lanhuong","quocbao"],"default":"minhanh"},"$preview":{"width":1440,"height":1400}}'>
+const NAV = [
+  { items: [
+    { id: 'home', label: 'Trang chủ', icon: 'home', href: 'HomeDesktop.dc.html' },
+    { id: 'path', label: 'Lộ trình', icon: 'flag', href: 'RoadmapDesktop.dc.html' },
+    { id: 'exam', label: 'Đề thi thử', icon: 'exam', href: 'ExamListDesktop.dc.html' },
+    { id: 'bank', label: 'Luyện theo Part', icon: 'bank', href: 'PracticeHubDesktop.dc.html' },
+    { id: 'vocab', label: 'Từ vựng', icon: 'vocab', href: 'VocabDesktop.dc.html', badge: 24 },
+    { id: 'grammar', label: 'Ngữ pháp', icon: 'grammar', href: 'GrammarDesktop.dc.html' }
+  ] },
+  { title: 'Cá nhân', items: [
+    { id: 'chart', label: 'Thống kê', icon: 'chart', href: 'StatsDesktop.dc.html' },
+    { id: 'user', label: 'Tài khoản', icon: 'user', href: 'AccountDesktop.dc.html' }
+  ] }
+];
+/* Dữ liệu lấy từ roadmap-sample.json (3 người học mẫu) */
+const SAMPLE = {"minhanh":{"name":"Minh Anh","target":750,"now":665,"base":500,"week":9,"total":14,"phaseIdx":1,"phaseLine":"Chặng 2 · Tăng tốc","exam":"Thi Chủ nhật 14/3 · còn 42 ngày","examFull":"thi Chủ nhật 14/3/2027 · còn 42 ngày","weekMeta":"4/7 bài · còn 3 ngày","thisWeek":{"id":"w9","unit":9,"title":"Part 7 nhiều đoạn","subtitle":"Nghe Part 3–4, đọc Part 7 có tính giờ","tone":"brand","nodes":[{"id":"932cd403","kind":"listening","state":"done","title":"Part 3 · hội thoại 3 người","description":"13 câu · đúng 11","stars":3},{"id":"0b246407","kind":"vocab","state":"done","title":"Từ vựng Đi công tác","description":"30 từ · đã thuộc 24","stars":2},{"id":"e1375e1a","kind":"reading","state":"done","title":"Part 7 · email và lịch","description":"10 câu · đúng 8","stars":2},{"id":"60588637","kind":"grammar","state":"done","title":"Mệnh đề quan hệ","description":"15 câu · đúng 14","stars":3},{"id":"cef2e882","kind":"reading","state":"current","title":"Part 7 · ba văn bản","description":"15 câu · khoảng 15 phút","startLabel":"Bắt đầu"},{"id":"a1392c05","kind":"review","state":"locked","title":"Ôn câu sai trong tuần","description":"18 câu · khoảng 10 phút","lockedText":"Xong bài trước để mở"},{"id":"ef537ace","kind":"chest","state":"locked","title":"Rương cuối tuần"}]},"phases":[{"label":"Xây nền","when":"Tuần 1–4","focus":"Cấu trúc đề, 1.000 từ cốt lõi, Part 5","exit":"đạt 550+ ở đề thi thử tuần 4","state":"Đã xong · thi thử 575","status":"done","weeks":[{"n":1,"title":"Làm quen đề, từ vựng Văn phòng","sub":"7/7 bài","st":"done","score":null},{"n":2,"title":"Từ loại và Part 5","sub":"8/8 bài","st":"done","score":520},{"n":3,"title":"Thì động từ, Part 2 hỏi đáp","sub":"7/7 bài","st":"done","score":null},{"n":4,"title":"Đề thi thử #1","sub":"8/8 bài","st":"done","score":575}]},{"label":"Tăng tốc","when":"Tuần 5–10","focus":"Nghe Part 3–4, đọc Part 7 có tính giờ","exit":"đạt 700+ ở đề thi thử tuần 10","state":"Đang học · tuần 9","status":"current","weeks":[{"n":5,"title":"Part 3 hội thoại, bẫy đồng nghĩa","sub":"7/7 bài","st":"done","score":null},{"n":6,"title":"Part 4 bài nói, đề thi thử #2","sub":"8/8 bài","st":"done","score":600},{"n":7,"title":"Part 6 điền đoạn, liên từ","sub":"7/7 bài","st":"done","score":null},{"n":8,"title":"Đề thi thử #3","sub":"8/8 bài","st":"done","score":640},{"n":9,"title":"Part 7 nhiều đoạn","sub":"Đang học · 4/7 bài","st":"now","score":null},{"n":10,"title":"Đề thi thử #4, ôn câu sai","sub":"Mở sau khi xong tuần 9","st":"lock","score":null}]},{"label":"Về đích","when":"Tuần 11–14","focus":"Thi thử như thật, sửa lỗi lặp lại","exit":"ổn định 750+ hai đề liền","state":"Mở từ tuần 11","status":"upcoming","weeks":[{"n":11,"title":"Tốc độ Part 7, dưới 1 phút/câu","sub":"Đã khoá","st":"lock","score":null},{"n":12,"title":"Đề thi thử #5 và chữa chi tiết","sub":"Đã khoá","st":"lock","score":null},{"n":13,"title":"Đề thi thử #6, đúng giờ thi thật","sub":"Đã khoá","st":"lock","score":null},{"n":14,"title":"Ôn nhẹ, giữ sức · tuần thi","sub":"Đã khoá","st":"lock","score":null}]}],"chart":{"labels":["T2","T4","T6","T8","T9","T10","T12","T14"],"hist":[520,575,600,640,665,null,null,null],"proj":[null,null,null,null,665,690,720,755]},"projText":"Giữ nhịp hiện tại, tuần 14 dự kiến đạt khoảng 755.","today":{"tasks":[{"title":"Part 5 · 20 câu từ loại","min":10,"done":true,"type":"reading","detail":"Đúng 16/20"},{"title":"Ôn 24 từ đến hạn","min":6,"done":false,"type":"vocab","detail":"Văn phòng, Tài chính"},{"title":"Chép chính tả Part 2 · 10 câu","min":8,"done":false,"type":"listening","detail":"Luyện bắt từ nối âm"}],"meta":"1/3 xong · 24 phút"},"minutes":40,"streak":12},"lanhuong":{"name":"Lan Hương","target":550,"now":null,"base":250,"week":1,"total":20,"phaseIdx":0,"phaseLine":"Chặng 1 · Xây nền","exam":"Chưa chốt ngày thi · dự kiến xong 25/4","examFull":"chưa chốt ngày thi · lộ trình đến 25/4/2027","weekMeta":"0/8 bài · còn 6 ngày","thisWeek":{"id":"w1","unit":1,"title":"Làm quen đề và 300 từ đầu tiên","subtitle":"Từ vựng nền, ngữ pháp cơ bản, Part 1–2","tone":"brand","nodes":[{"id":"b79b373e","kind":"exam","state":"current","title":"Bài kiểm tra đầu vào","description":"40 câu · khoảng 15 phút","startLabel":"Bắt đầu"},{"id":"03ccb5f9","kind":"vocab","state":"locked","title":"Từ vựng Văn phòng","description":"30 từ · khoảng 10 phút","lockedText":"Xong bài trước để mở"},{"id":"da7f1cef","kind":"grammar","state":"locked","title":"Từ loại","description":"15 câu · khoảng 12 phút","lockedText":"Xong bài trước để mở"},{"id":"b55a6645","kind":"reading","state":"locked","title":"Part 5 · 20 câu","description":"20 câu · khoảng 10 phút","lockedText":"Xong bài trước để mở"},{"id":"bea6b6f1","kind":"listening","state":"locked","title":"Part 2 · hỏi đáp","description":"25 câu · khoảng 8 phút","lockedText":"Xong bài trước để mở"},{"id":"d2c399ec","kind":"listening","state":"locked","title":"Chép chính tả Part 2","description":"10 câu · khoảng 8 phút","lockedText":"Xong bài trước để mở"},{"id":"e3745de7","kind":"review","state":"locked","title":"Ôn câu sai trong tuần","description":"18 câu · khoảng 10 phút","lockedText":"Xong bài trước để mở"},{"id":"180025f0","kind":"chest","state":"locked","title":"Rương cuối tuần"}]},"phases":[{"label":"Xây nền","when":"Tuần 1–6","focus":"Từ vựng nền, ngữ pháp cơ bản, Part 1–2","exit":"đạt 325+ ở đề thi thử tuần 6","state":"Đang học · tuần 1","status":"current","weeks":[{"n":1,"title":"Làm quen đề và 300 từ đầu tiên","sub":"Đang học · 0/8 bài","st":"now","score":null},{"n":2,"title":"Danh từ, động từ, tính từ","sub":"Mở sau khi xong tuần 1","st":"lock","score":null},{"n":3,"title":"Part 1 mô tả tranh","sub":"Đã khoá","st":"lock","score":null},{"n":4,"title":"Thì hiện tại và quá khứ","sub":"Đã khoá","st":"lock","score":null},{"n":5,"title":"Part 2 câu hỏi Wh-","sub":"Đã khoá","st":"lock","score":null},{"n":6,"title":"Mini test #1","sub":"Đã khoá","st":"lock","score":null}]},{"label":"Tăng tốc","when":"Tuần 7–15","focus":"Nghe Part 3–4, đọc thông báo và email","exit":"đạt 475+ ở đề thi thử tuần 15","state":"Mở từ tuần 7","status":"upcoming","weeks":[{"n":7,"title":"Part 3 hội thoại ngắn","sub":"Đã khoá","st":"lock","score":null},{"n":8,"title":"Giới từ chỉ thời gian, nơi chốn","sub":"Đã khoá","st":"lock","score":null},{"n":9,"title":"Part 7 thông báo, email","sub":"Đã khoá","st":"lock","score":null},{"n":10,"title":"Đề thi thử #1","sub":"Đã khoá","st":"lock","score":null},{"n":11,"title":"Part 4 thông báo, quảng cáo","sub":"Đã khoá","st":"lock","score":null},{"n":12,"title":"Câu bị động","sub":"Đã khoá","st":"lock","score":null},{"n":13,"title":"Part 6 điền đoạn","sub":"Đã khoá","st":"lock","score":null},{"n":14,"title":"Đề thi thử #2","sub":"Đã khoá","st":"lock","score":null},{"n":15,"title":"Ôn từ vựng 1.000 từ","sub":"Đã khoá","st":"lock","score":null}]},{"label":"Về đích","when":"Tuần 16–20","focus":"Làm đủ đề, quản lý thời gian","exit":"ổn định 550+ hai đề liền","state":"Mở từ tuần 16","status":"upcoming","weeks":[{"n":16,"title":"Part 7 tính giờ","sub":"Đã khoá","st":"lock","score":null},{"n":17,"title":"Đề thi thử #3","sub":"Đã khoá","st":"lock","score":null},{"n":18,"title":"Sửa lỗi hay gặp","sub":"Đã khoá","st":"lock","score":null},{"n":19,"title":"Đề thi thử #4","sub":"Đã khoá","st":"lock","score":null},{"n":20,"title":"Ôn nhẹ · tuần thi","sub":"Đã khoá","st":"lock","score":null}]}],"chart":{"labels":["T1","T6","T10","T15","T20"],"hist":[null,null,null,null,null],"proj":[250,330,400,480,555]},"projText":"Làm bài kiểm tra đầu vào để có điểm thật. Theo lộ trình, tuần 20 dự kiến đạt khoảng 555.","today":{"tasks":[{"title":"Bài kiểm tra đầu vào","min":15,"done":false,"type":"exam","detail":"40 câu, Kumo chỉnh lộ trình theo kết quả"},{"title":"Học 10 từ đầu tiên · Văn phòng","min":5,"done":false,"type":"vocab","detail":null}],"meta":"0/2 xong · 20 phút"},"minutes":20,"streak":1},"quocbao":{"name":"Quốc Bảo","target":900,"now":820,"base":785,"week":3,"total":9,"phaseIdx":1,"phaseLine":"Chặng 2 · Tăng tốc","exam":"Thi Chủ nhật 24/1 · còn 48 ngày","examFull":"thi Chủ nhật 24/1/2027 · còn 48 ngày","weekMeta":"0/7 bài · còn 6 ngày","thisWeek":{"id":"w3","unit":3,"title":"Part 7 ba văn bản, suy luận","subtitle":"Part 7 suy luận, Part 3–4 có đồ hoạ","tone":"brand","nodes":[{"id":"9c22bf02","kind":"listening","state":"current","title":"Part 3 · hội thoại","description":"13 câu · khoảng 12 phút","startLabel":"Bắt đầu"},{"id":"437f3baa","kind":"vocab","state":"locked","title":"Từ vựng Tài chính & ngân sách","description":"30 từ · khoảng 10 phút","lockedText":"Xong bài trước để mở"},{"id":"e6efefe4","kind":"reading","state":"locked","title":"Part 7 · một văn bản","description":"10 câu · khoảng 12 phút","lockedText":"Xong bài trước để mở"},{"id":"a911f0ce","kind":"grammar","state":"locked","title":"Lượng từ & mạo từ","description":"15 câu · khoảng 12 phút","lockedText":"Xong bài trước để mở"},{"id":"0c9c64a7","kind":"listening","state":"locked","title":"Part 4 · bài nói","description":"12 câu · khoảng 12 phút","lockedText":"Xong bài trước để mở"},{"id":"fdc99150","kind":"review","state":"locked","title":"Ôn câu sai trong tuần","description":"18 câu · khoảng 10 phút","lockedText":"Xong bài trước để mở"},{"id":"f68db53c","kind":"chest","state":"locked","title":"Rương cuối tuần"}]},"phases":[{"label":"Xây nền","when":"Tuần 1–2","focus":"Rà điểm yếu từng Part","exit":"đạt 800+ ở đề thi thử tuần 2","state":"Đã xong · thi thử 805","status":"done","weeks":[{"n":1,"title":"Rà lỗ hổng 7 Part","sub":"7/7 bài","st":"done","score":null},{"n":2,"title":"Đề thi thử #1","sub":"8/8 bài","st":"done","score":805}]},{"label":"Tăng tốc","when":"Tuần 3–6","focus":"Part 7 suy luận, Part 3–4 có đồ hoạ","exit":"đạt 875+ ở đề thi thử tuần 6","state":"Đang học · tuần 3","status":"current","weeks":[{"n":3,"title":"Part 7 ba văn bản, suy luận","sub":"Đang học · 0/7 bài","st":"now","score":null},{"n":4,"title":"Part 3–4 đồ hoạ, ý định người nói","sub":"Mở sau khi xong tuần 3","st":"lock","score":null},{"n":5,"title":"Đề thi thử #2, từ vựng Hợp đồng","sub":"Đã khoá","st":"lock","score":null},{"n":6,"title":"Bẫy Part 5 mức cao","sub":"Đã khoá","st":"lock","score":null}]},{"label":"Về đích","when":"Tuần 7–9","focus":"Đề sát giờ thật, giữ phong độ","exit":"ổn định 900+ hai đề liền","state":"Mở từ tuần 7","status":"upcoming","weeks":[{"n":7,"title":"Đề thi thử #3","sub":"Đã khoá","st":"lock","score":null},{"n":8,"title":"Đề thi thử #4, chữa chi tiết","sub":"Đã khoá","st":"lock","score":null},{"n":9,"title":"Ôn nhẹ · tuần thi","sub":"Đã khoá","st":"lock","score":null}]}],"chart":{"labels":["T2","T3","T5","T7","T9"],"hist":[805,820,null,null,null],"proj":[null,820,845,870,895]},"projText":"Giữ nhịp hiện tại, tuần 9 dự kiến đạt khoảng 895.","today":{"tasks":[{"title":"Part 7 · ba văn bản · 15 câu","min":15,"done":false,"type":"reading","detail":null},{"title":"Ôn 40 từ đến hạn","min":10,"done":false,"type":"vocab","detail":"Hợp đồng, Sản xuất"},{"title":"Part 3–4 tốc độ 1.2x · 13 câu","min":15,"done":false,"type":"listening","detail":null},{"title":"Bẫy Part 5 mức cao · 20 câu","min":15,"done":false,"type":"grammar","detail":null}],"meta":"0/4 xong · 55 phút"},"minutes":60,"streak":30}};
+const C = ['var(--ob-violet)', 'var(--ob-coral)', 'var(--ob-mint)'];
+const TASK = {
+  done: { icon: 'check', bg: 'var(--ob-mint)' },
+  vocab: { icon: 'layers', bg: 'var(--ob-violet)', href: 'VocabReviewDesktop.dc.html' },
+  listening: { icon: 'headphones', bg: 'var(--ob-coral)', href: 'DictationDesktop.dc.html' },
+  reading: { icon: 'book', bg: 'var(--ob-sky)', href: 'PracticePart5Desktop.dc.html' },
+  grammar: { icon: 'grammar', bg: 'var(--ob-sun)', href: 'GrammarDetailDesktop.dc.html' },
+  exam: { icon: 'exam', bg: 'var(--ob-sky)', href: 'ExamIntroDesktop.dc.html' }
+};
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.profile !== this.props.profile) this.setState({ ph: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const D = SAMPLE[this.props.profile] || SAMPLE.minhanh;
+  const ph = s.ph != null ? s.ph : D.phaseIdx;
+  const P = D.phases[ph];
+  const cur = D.thisWeek.nodes.find((n) => n.state === 'current');
+  const hist = D.chart.hist.filter((v) => v != null);
+  const step = hist.length > 2 ? Math.round((hist[hist.length - 2] - hist[0]) / (hist.length - 2) / 5) * 5 : 0;
+  return {
+    theme: dark ? 'dark' : 'light',
+    nav: NAV, user: { initials: D.name.split(' ').map((x) => x[0]).join(''), name: D.name, meta: 'Mục tiêu ' + D.target + ' · chuỗi ' + D.streak + ' ngày' },
+    name: D.name, target: D.target, week: D.week, total: D.total, examFull: D.examFull, weekMeta: D.weekMeta,
+    nextLabel: cur ? 'Học tiếp: ' + cur.title : 'Xem tuần tới',
+    phases: D.phases.map((p, i) => ({
+      k: i + 1, label: p.label, when: p.when, focus: p.focus, state: p.state, c: C[i], flex: p.weeks.length,
+      on: i === ph ? 'true' : 'false', pick: () => this.setState({ ph: i }),
+      seg: p.weeks.map((w) => w.st === 'done' ? 'done' : (w.st === 'now' ? 'now' : ''))
+    })),
+    cur: { k: ph + 1, label: P.label, exit: P.exit, c: C[ph] },
+    weeks: P.weeks.map((w) => ({ n: w.n, title: w.title, sub: w.sub, done: w.st === 'done', now: w.st === 'now', lock: w.st === 'lock', cls: w.st === 'lock' ? 'lock' : (w.st === 'now' ? 'now' : ''), hasScore: !!w.score, score: w.score })),
+    thisWeek: [D.thisWeek], wk: (() => { const nodes = D.thisWeek.nodes; const done = nodes.filter((n) => n.state === 'done').length; return { n: D.thisWeek.unit, title: D.thisWeek.title, subtitle: D.thisWeek.subtitle, done, total: nodes.length, pct: Math.round(done / nodes.length * 100) + '%' }; })(),
+    ringValue: D.now != null ? D.now : D.base, ringText: D.now != null ? String(D.now) : '~' + D.base,
+    ringLabel: (D.now != null ? 'Điểm dự đoán ' + D.now : 'Ước tính khoảng ' + D.base) + ', mục tiêu ' + D.target,
+    gapLine: D.now != null ? (D.target > D.now ? 'Còn thiếu ' + (D.target - D.now) + ' điểm' : 'Đã chạm mục tiêu') : 'Chưa có điểm thật',
+    trendLine: D.now == null ? 'Làm bài kiểm tra đầu vào 15 phút để có điểm' : (step > 0 ? 'Mỗi đề thi thử tăng khoảng ' + step + ' điểm' : 'Mới có 1 đề thi thử, cần thêm dữ liệu'),
+    chartLabels: D.chart.labels,
+    chartSeries: [{ name: 'Đã đạt', data: D.chart.hist }, { name: 'Dự kiến', data: D.chart.proj }],
+    chartTarget: { value: D.target, label: 'Mục tiêu ' + D.target },
+    chartLabel: 'Điểm đã đạt và dự kiến theo tuần, mục tiêu ' + D.target,
+    todayMeta: D.today.meta,
+    tasks: D.today.tasks.map((t) => {
+      const m = t.done ? Object.assign({}, TASK[t.type] || TASK.reading, TASK.done) : (TASK[t.type] || TASK.reading);
+      return { title: t.title, sub: (t.detail ? t.detail + ' · ' : '') + t.min + ' phút', icon: m.icon, bg: m.bg, href: m.href || 'PracticePart5Desktop.dc.html', style: t.done ? 'text-decoration: line-through; color: var(--ink-muted);' : '' };
+    })
+  };
+}
+}
+</script>
+</body>
+</html>

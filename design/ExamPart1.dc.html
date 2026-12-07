@@ -5,6 +5,7 @@
 <title>Part 1 Photographs</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
 <script src="ds/passjlpt/components/bundle.js"></script>
 </head>
@@ -54,7 +55,7 @@ a{color:var(--ai)}a:hover{color:var(--ai)}
 </div>
 </figure>
 
-<x-import component-from-global-scope="PassJlpt.AudioPlayer" title="Part 1 · Câu 3" title-lang="vi" mode="exam" exam-note="Bốn câu mô tả (A)–(D) chỉ đọc, không in trên đề." duration="{{ 22 }}" default-position="{{ 9 }}" default-playing="{{ true }}"></x-import>
+<dc-import name="AudioBar" mode="exam" title="Part 1 · Câu 3" note="Bốn câu mô tả (A)–(D) chỉ đọc, không in trên đề." duration="{{ 22 }}" position="{{ 9 }}" playing="{{ true }}" hint-size="100%,150px"></dc-import>
 
 <section aria-labelledby="xp-mark" style="display: flex; flex-direction: column; gap: 10px;">
 <h2 id="xp-mark" style="margin: 0 4px; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ink-muted);">Chọn câu mô tả đúng nhất với bức ảnh</h2>

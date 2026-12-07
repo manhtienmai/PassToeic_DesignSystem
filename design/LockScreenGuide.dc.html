@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hướng dẫn thêm widget màn hình khoá</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+<link rel="stylesheet" href="lock.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.lg-step{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:24px;background:var(--surface-raised);box-shadow:var(--ledge)}
+.lg-no{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9999px;font-size:15px;font-weight:800;color:#1d1b26}
+.lg-txt{flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.lg-txt strong{font-size:16px;line-height:22px}
+.lg-txt > span{font-size:14px;line-height:20px;color:var(--ink-muted)}
+.lg-ph{position:relative;flex:none;width:96px;height:150px;border-radius:18px;border:3px solid #1d1b26;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:14px;box-sizing:border-box;font-family:-apple-system,"Roboto",system-ui,sans-serif}
+.lg-ph b{font-size:26px;line-height:28px;font-weight:700}
+.lg-tap{position:absolute;width:34px;height:34px;border-radius:9999px;background:#ffffff8c;box-shadow:0 0 0 6px #ffffff40}
+.lg-slot{margin-top:8px;width:72px;height:22px;border-radius:7px;border:2px dashed #fff}
+.lg-sheet{position:absolute;left:0;right:0;bottom:0;height:66%;border-radius:12px 12px 0 0;background:#f5f2ea;color:#1d1b26;padding:8px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px}
+.lg-sheet i{display:block;height:16px;border-radius:5px;background:#e4e0d6}
+.lg-sheet i.me{background:#4db3ff}
+.lg-pill{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:9999px;background:#ffffffd9;color:#1d1b26;font-size:9px;font-weight:800;white-space:nowrap}
+</style>
+</helmet>
+<div class="m-frame ob ob-sky" data-theme="{{theme}}">
+<header class="m-head">
+<a href="{{back}}" class="m-icon-btn" aria-label="Quay lại cài đặt" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<h1 class="t-h2" style="flex-grow: 1;">Thêm widget</h1>
+<span class="t-tag t-tag-ai">{{osLabel}}</span>
+</header>
+<main class="m-main" style="gap: 14px;">
+<p class="t-body" style="color: var(--ink-muted);">{{intro}}</p>
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="3">
+<section class="lg-step" aria-label="Bước {{st.n}}">
+<span class="lg-no" style="background: {{st.bg}};">{{st.n}}</span>
+<div class="lg-txt"><strong>{{st.title}}</strong><span>{{st.desc}}</span></div>
+<div class="lg-ph {{phCls}}" aria-hidden="true">
+<span style="font-size: 8px; font-weight: 600;">T2, 7 thg 12</span><b>7:42</b>
+<sc-if value="{{st.s1}}" hint-placeholder-val="{{ true }}"><span class="lg-tap" style="left: 30px; top: 70px;"></span><span class="lg-pill">{{st.pill}}</span></sc-if>
+<sc-if value="{{st.s2}}" hint-placeholder-val="{{ false }}"><span class="lg-slot"></span><span class="lg-tap" style="left: 40px; top: 42px; width: 22px; height: 22px;"></span></sc-if>
+<sc-if value="{{st.s3}}" hint-placeholder-val="{{ false }}"><span class="lg-sheet"><span style="font-size: 9px; font-weight: 800;">Chọn widget</span><i></i><i class="me"></i><i></i></span></sc-if>
+</div>
+</section>
+</sc-for>
+
+<sc-if value="{{isAndroid}}" hint-placeholder-val="{{ false }}">
+<section class="ob-card" aria-labelledby="lg-noti" style="gap: 8px;">
+<h2 id="lg-noti" class="t-h3">Để thẻ từ hiện đủ trong thông báo</h2>
+<p class="t-sub" style="font-size: 14px; line-height: 20px;">Cho phép Pass TOEIC gửi thông báo, rồi vào Cài đặt › Thông báo › Thông báo trên màn hình khoá, chọn hiện mọi nội dung. Nếu chọn ẩn nội dung nhạy cảm, thẻ từ chỉ hiện tên app.</p>
+</section>
+</sc-if>
+<p class="t-sub">{{note}}</p>
+</main>
+<footer class="m-foot">
+<a href="{{demo}}" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Xem demo màn hình khoá</a>
+<a href="{{back}}" class="jp-btn jp-btn-ghost jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Xong</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
+const G = {
+  ios: {
+    intro: 'Mất khoảng 30 giây, cần iPhone chạy iOS 17 trở lên để bấm được ngay trên widget.',
+    steps: [
+      { title: 'Chạm và giữ màn hình khoá', desc: 'Mở khoá bằng Face ID nhưng chưa vuốt lên, rồi chạm giữ đến khi hiện nút Tuỳ chỉnh.', pill: 'Tuỳ chỉnh' },
+      { title: 'Chọn Màn hình khoá, chạm khung widget', desc: 'Khung nằm ngay dưới đồng hồ. Dòng trên đồng hồ cũng đặt được widget một dòng.' },
+      { title: 'Chọn Pass TOEIC', desc: 'Chạm "Từ đang học" (2 ô), "Cần ôn" hoặc "Chuỗi ngày", rồi bấm Xong.' }
+    ],
+    note: 'Tên nút có thể khác một chút tuỳ phiên bản iOS.',
+    demo: 'LockIOSWidgets.dc.html'
+  },
+  android: {
+    intro: 'Widget trên màn hình khoá có từ Android 16 (bản cập nhật QPR2), hiện có trên Pixel. Máy khác tuỳ hãng; nếu máy chưa có, thẻ từ trong thông báo vẫn dùng được.',
+    steps: [
+      { title: 'Bật widget trên màn hình khoá', desc: 'Cài đặt › Màn hình và thao tác chạm › Màn hình khoá › Widget trên màn hình khoá.', pill: 'Bật' },
+      { title: 'Mở trang widget', desc: 'Trên màn hình khoá, vuốt từ phải sang trái, rồi chạm Sửa để thêm widget.' },
+      { title: 'Chọn Pass TOEIC', desc: 'Kéo "Từ của giờ này", "Cần ôn" hoặc "Chuỗi" vào trang, rồi bấm Xong.' }
+    ],
+    note: 'Tên mục cài đặt có thể khác tuỳ hãng máy.',
+    demo: 'LockAndroidWidgets.dc.html'
+  }
+};
+const BG = ['var(--ob-coral)', 'var(--ob-violet)', 'var(--ob-mint)'];
+class Component extends DCLogic {
+renderVals() {
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const p = this.props.platform === 'android' ? 'android' : 'ios';
+  const g = G[p];
+  return {
+    theme: dark ? 'dark' : 'light',
+    osLabel: p === 'ios' ? 'iOS' : 'Android', isAndroid: p === 'android', phCls: p === 'ios' ? 'lk-ios' : 'lk-and',
+    intro: g.intro, note: g.note, demo: g.demo,
+    back: p === 'ios' ? 'LockScreenSetup.dc.html' : 'LockScreenSetupAndroid.dc.html',
+    steps: g.steps.map((st, i) => Object.assign({ n: i + 1, bg: BG[i], s1: i === 0, s2: i === 1, s3: i === 2, pill: '' }, st))
+  };
+}
+}
+</script>
+</body>
+</html>

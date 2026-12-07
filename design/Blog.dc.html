@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Blog Pass TOEIC</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.bl-card{display:flex;flex-direction:column;gap:12px;color:var(--ink);text-decoration:none}
+.bl-card:hover strong{color:var(--ai)}
+.bl-feat{display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding:24px;border-radius:28px;background:var(--surface-raised);box-shadow:var(--ledge);color:var(--ink);text-decoration:none}
+</style>
+</helmet>
+<div class="w-page" data-theme="{{theme}}">
+<dc-import name="WebNav" active="blog" hint-size="100%,73px"></dc-import>
+<main class="w-wrap" style="display: flex; flex-direction: column; gap: 40px; padding-top: 56px; padding-bottom: 80px;">
+<header style="display: flex; flex-direction: column; gap: 12px;">
+<h1 class="w-h1">Blog luyện thi TOEIC</h1>
+<p class="w-lead">Mẹo làm từng Part, cách chia giờ và lộ trình ôn cho người đi làm.</p>
+<div class="t-chips-wrap" role="group" aria-label="Chủ đề"><sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button type="button" class="t-chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+</header>
+
+<a class="bl-feat" href="BlogPost.dc.html">
+<div class="w-ph" style="flex: 1 1 420px; height: 280px;">[ẢNH BÌA BÀI VIẾT]</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px;">
+<span class="t-tag t-tag-ai" style="align-self: flex-start;">Cấu trúc đề · Nổi bật</span>
+<strong style="font-size: 30px; line-height: 38px; font-weight: 800;">Cấu trúc đề TOEIC Listening &amp; Reading: 7 Part, 200 câu, 2 giờ</strong>
+<p class="w-lead" style="font-size: 16px; line-height: 24px;">Mỗi Part hỏi gì, có bao nhiêu câu và nên chia thời gian ra sao để không bị hết giờ ở Part 7.</p>
+<span class="t-sub" style="font-size: 14px;">8 phút đọc · 02/12/2026</span>
+</div>
+</a>
+
+<section aria-label="Bài viết mới" class="w-grid3">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="6">
+<a class="bl-card" href="BlogPost.dc.html">
+<div class="w-ph" style="height: 180px;">[ẢNH]</div>
+<span class="t-tag" style="align-self: flex-start;">{{p.cat}}</span>
+<strong style="font-size: 18px; line-height: 26px;">{{p.title}}</strong>
+<span class="t-sub" style="font-size: 14px;">{{p.meta}}</span>
+</a>
+</sc-for>
+</section>
+<div style="display: flex; justify-content: center;"><x-import component-from-global-scope="PassJlpt.Button" variant="secondary">Xem thêm bài viết</x-import></div>
+</main>
+<dc-import name="WebFooter" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2000}}'>
+const CATS = ['Tất cả', 'Cấu trúc đề', 'Listening', 'Reading', 'Từ vựng', 'Lộ trình'];
+const POSTS = [
+  { cat: 'Reading', title: 'Chia 75 phút Reading thế nào để làm kịp Part 7', meta: '6 phút đọc · 28/11/2026' },
+  { cat: 'Listening', title: 'Part 2: nhận ra câu trả lời gián tiếp', meta: '5 phút đọc · 24/11/2026' },
+  { cat: 'Từ vựng', title: 'Họ từ: cách đoán nhanh loại từ trong Part 5', meta: '7 phút đọc · 20/11/2026' },
+  { cat: 'Listening', title: 'Đọc trước câu hỏi Part 3–4 trong lúc chờ', meta: '4 phút đọc · 16/11/2026' },
+  { cat: 'Reading', title: 'Part 6: mẹo chọn câu chèn vào đoạn văn', meta: '6 phút đọc · 12/11/2026' },
+  { cat: 'Lộ trình', title: 'Ôn TOEIC 30 phút mỗi ngày cho người đi làm', meta: '9 phút đọc · 08/11/2026' }
+];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const c = s.c || 'Tất cả';
+  const list = POSTS.filter((p) => c === 'Tất cả' || p.cat === c);
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    cats: CATS.map((x) => ({ label: x, on: x === c ? 'true' : 'false', pick: () => this.setState({ c: x }) })),
+    posts: list
+  };
+}
+}
+</script>
+</body>
+</html>

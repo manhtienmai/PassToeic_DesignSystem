@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Onboarding · Ngày thi dự định</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.od-left{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:var(--hero);color:var(--hero-on);box-shadow:0 4px 0 var(--hero-ledge)}
+.od-left b{font-size:40px;line-height:44px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div class="m-frame ob ob-mint" data-theme="{{theme}}">
+<section class="ob-hero" aria-label="Bước 3 trên 3">
+<div class="ob-top">
+<a href="{{back}}" class="ob-round" aria-label="Quay lại"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<div class="ob-steps" role="img" aria-label="Bước 3 trên 3"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<a href="Main.dc.html" class="ob-skip">Bỏ qua</a>
+</div>
+<div class="ob-head">
+<div class="ob-head-txt"><span class="ob-step">Bước 3/3 · Ngày thi</span><h1 class="ob-title">Bạn dự định thi khi nào?</h1></div>
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="clock" mood="happy" size="{{ 118 }}" decorative="{{ true }}" shadow="{{ false }}"></x-import>
+</div>
+</section>
+
+<main class="m-main" style="gap: 16px; padding-top: 22px;">
+<div class="t-seg" role="group" aria-label="Đã có ngày thi chưa"><sc-for list="{{modes}}" as="m" hint-placeholder-count="2"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div>
+
+<sc-if value="{{hasDate}}" hint-placeholder-val="{{ true }}">
+<div class="od-left" aria-live="polite">
+<b>{{days}}</b>
+<span style="display: flex; flex-direction: column;"><strong style="font-size: 16px; line-height: 22px;">ngày nữa là thi</strong><span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{dateText}} · khoảng {{weeks}} tuần</span></span>
+</div>
+<section class="ob-card" style="padding: 12px;">
+<x-import component-from-global-scope="PassJlpt.DatePicker" bare="{{ true }}" value="{{date}}" on-change="{{onDate}}" today="2026-12-07" min="2026-12-08" max="2027-12-31" default-month="2027-03"></x-import>
+</section>
+<p class="t-sub" style="display: flex; gap: 8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="info" size="{{ 18 }}"></x-import><span>Lịch thi và hạn đăng ký chính thức, bạn xem trên trang của đơn vị tổ chức thi nơi bạn ở.</span></p>
+</sc-if>
+
+<sc-if value="{{noDate}}" hint-placeholder-val="{{ false }}">
+<div role="radiogroup" aria-label="Khoảng thời gian dự định" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{spans}}" as="o" hint-placeholder-count="4">
+<button type="button" role="radio" class="ob-opt" aria-checked="{{o.on}}" onClick="{{o.pick}}">
+<span class="ob-opt-main"><strong>{{o.label}}</strong><span>{{o.desc}}</span></span>
+<span class="ob-radio" aria-hidden="true"><sc-if value="{{o.sel}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="PassJlpt.Icon" name="check" weight="bold" size="{{ 16 }}"></x-import></sc-if></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</main>
+
+<footer class="m-foot">
+<a href="{{next}}" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Xem lộ trình của tôi</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"mode":{"editor":"enum","options":["date","none"],"default":"date"},"$preview":{"width":390,"height":844}}'>
+const SPANS = [
+  { label: 'Khoảng 1 tháng nữa', desc: 'Dồn vào đề thi thử và câu hay sai' },
+  { label: '2–3 tháng nữa', desc: 'Cân bằng luyện theo Part và từ vựng' },
+  { label: '4–6 tháng nữa', desc: 'Xây nền từ vựng, ngữ pháp trước rồi tăng tốc' },
+  { label: 'Chưa biết', desc: 'Học theo tuần, thêm ngày thi khi bạn chốt' }
+];
+const TODAY = Date.UTC(2026, 11, 7);
+const WD = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.mode !== this.props.mode) this.setState({ mode: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const mode = s.mode || this.props.mode || 'date';
+  const date = s.date || '2027-03-14';
+  const p = date.split('-').map(Number);
+  const t = Date.UTC(p[0], p[1] - 1, p[2]);
+  const days = Math.max(1, Math.round((t - TODAY) / 86400000));
+  const span = s.span != null ? s.span : 1;
+  return {
+    theme: dark ? 'dark' : 'light',
+    back: dark ? 'OnboardLevelDark.dc.html' : 'OnboardLevel.dc.html',
+    next: dark ? 'OnboardReadyDark.dc.html' : 'OnboardReady.dc.html',
+    modes: [{ id: 'date', label: 'Đã có ngày thi' }, { id: 'none', label: 'Chưa chốt ngày' }].map((m) => ({ label: m.label, on: m.id === mode ? 'true' : 'false', pick: () => this.setState({ mode: m.id }) })),
+    hasDate: mode === 'date', noDate: mode === 'none',
+    date, onDate: (v) => { if (v) this.setState({ date: String(v).slice(0, 10) }); },
+    days, weeks: Math.max(1, Math.round(days / 7)),
+    dateText: WD[new Date(t).getUTCDay()] + ', ' + p[2] + '/' + p[1] + '/' + p[0],
+    spans: SPANS.map((o, i) => ({ label: o.label, desc: o.desc, sel: i === span, on: i === span ? 'true' : 'false', pick: () => this.setState({ span: i }) }))
+  };
+}
+}
+</script>
+</body>
+</html>

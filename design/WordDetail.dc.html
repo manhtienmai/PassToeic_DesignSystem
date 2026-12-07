@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chi tiết từ</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+<link rel="stylesheet" href="say.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.wd-fam{width:100%;border-collapse:collapse;font-size:15px;line-height:21px}
+.wd-fam td{padding:9px 0;border-top:2px solid var(--line);vertical-align:top}
+.wd-fam tr:first-child td{border-top:0}
+.wd-fam td:first-child{width:96px}
+</style>
+</helmet>
+<div class="m-frame" data-theme="{{theme}}">
+<header class="m-head">
+<a href="Vocab.dc.html" class="m-icon-btn" aria-label="Quay lại Từ vựng" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<span style="flex-grow: 1; font-size: 15px; font-weight: 700;">Chi tiết từ</span>
+<button type="button" class="m-icon-btn" aria-pressed="{{savedAria}}" aria-label="{{savedLabel}}" onClick="{{toggleSave}}" style="color: {{savedColor}};"><x-import component-from-global-scope="PassJlpt.Icon" name="bookmark" variant="{{savedVariant}}" size="{{ 22 }}"></x-import></button>
+</header>
+
+<main class="m-main">
+<section style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; overflow-wrap: anywhere;"><span lang="en" style="font-size: 38px; line-height: 46px; font-weight: 800; letter-spacing: -0.02em;">comply</span><span style="font-size: 16px; color: var(--ink-muted);">động từ</span></div>
+<div class="say-row"><div class="say-pair" role="group" aria-label="Nghe phát âm"><button type="button" class="say {{ukCls}}" aria-label="Nghe giọng Anh (UK)" onClick="{{sayUK}}"><x-import component-from-global-scope="PassJlpt.Icon" name="volume" size="{{ 20 }}"></x-import><b>UK</b></button><button type="button" class="say {{usCls}}" aria-label="Nghe giọng Mỹ (US)" onClick="{{sayUS}}"><x-import component-from-global-scope="PassJlpt.Icon" name="volume" size="{{ 20 }}"></x-import><b>US</b></button></div><span lang="en" style="font-size: 16px; line-height: 22px; color: var(--ink-muted);">/kəmˈplaɪ/</span></div>
+</div>
+<p style="margin: 0; font-size: 21px; line-height: 28px; font-weight: 700;">tuân thủ, làm theo (quy định, yêu cầu)</p>
+<div class="t-chips-wrap"><span class="t-tag t-tag-bad">Sai 2 lần · gần nhất Đề 05 câu 118</span><span class="t-tag">Part 5 · Part 7</span></div>
+</section>
+
+<div class="t-seg" role="tablist" aria-label="Nội dung của từ">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.on}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{tUse}}" hint-placeholder-val="{{ true }}">
+<section class="t-card" aria-label="Cách dùng">
+<span class="t-over">Cụm hay gặp</span>
+<div class="t-chips-wrap" lang="en"><span class="t-tag t-tag-ai" style="height: 30px; font-size: 13px;">comply with + regulations</span><span class="t-tag t-tag-ai" style="height: 30px; font-size: 13px;">in compliance with</span><span class="t-tag t-tag-ai" style="height: 30px; font-size: 13px;">fully compliant</span></div>
+<span class="t-over" style="margin-top: 4px;">Ví dụ</span>
+<p lang="en" class="t-body">All visitors must <strong>comply with</strong> the safety regulations while on the factory floor.</p>
+<p class="t-sub" style="font-size: 14px; line-height: 20px;">Mọi khách tham quan phải tuân thủ quy định an toàn khi ở trong xưởng.</p>
+<div class="t-soft" style="padding: 12px 14px; background: var(--ai-soft);"><p class="t-body" style="font-size: 14px; line-height: 20px;"><strong>Bẫy hay gặp:</strong> <span lang="en">comply</span> luôn đi với <span lang="en">with</span>. Đề hay cho chọn giữa <span lang="en">with / to / for</span>.</p></div>
+</section>
+</sc-if>
+
+<sc-if value="{{tFam}}" hint-placeholder-val="{{ false }}">
+<section class="t-card" aria-label="Họ từ">
+<table class="wd-fam">
+<tr><td><span class="t-tag t-tag-ai">Động từ</span></td><td><strong lang="en">comply</strong> · tuân thủ</td></tr>
+<tr><td><span class="t-tag t-tag-ai">Danh từ</span></td><td><strong lang="en">compliance</strong> · sự tuân thủ<br><span lang="en" class="t-sub">in compliance with the law</span></td></tr>
+<tr><td><span class="t-tag t-tag-ai">Tính từ</span></td><td><strong lang="en">compliant</strong> · đáp ứng, tuân thủ<br><span lang="en" class="t-sub">a fully compliant system</span></td></tr>
+</table>
+<p class="t-sub" style="font-size: 14px; line-height: 20px;">Part 5 hay hỏi vị trí: sau giới từ <span lang="en">in</span> cần danh từ <span lang="en">compliance</span>.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{tSyn}}" hint-placeholder-val="{{ false }}">
+<section class="t-card" aria-label="Từ đồng nghĩa">
+<span class="t-over">Đề hay diễn đạt lại bằng</span>
+<div class="t-chips-wrap" lang="en"><span class="t-tag t-tag-ok" style="height: 30px; font-size: 13px;">follow</span><span class="t-tag t-tag-ok" style="height: 30px; font-size: 13px;">adhere to</span><span class="t-tag t-tag-ok" style="height: 30px; font-size: 13px;">abide by</span><span class="t-tag t-tag-ok" style="height: 30px; font-size: 13px;">obey</span></div>
+<div class="t-soft" style="padding: 12px 14px;">
+<span class="t-over">Bài đọc</span>
+<p lang="en" class="t-body" style="font-size: 14px; line-height: 20px;">Staff must comply with the new dress code.</p>
+<span class="t-over" style="margin-top: 4px;">Đáp án</span>
+<p lang="en" class="t-body" style="font-size: 14px; line-height: 20px;">Employees are required to follow updated clothing guidelines.</p>
+</div>
+</section>
+</sc-if>
+</main>
+
+<footer class="m-foot" style="flex-direction: row;">
+<a href="MatchPairs.dc.html" class="jp-btn jp-btn-secondary jp-btn-block" style="flex: 1 1 0; text-decoration: none; box-sizing: border-box;">Chơi ghép cặp</a>
+<a href="VocabLearn.dc.html" class="jp-btn jp-btn-primary jp-btn-block" style="flex: 1 1 0; text-decoration: none; box-sizing: border-box;">Luyện từ này</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"tab":{"editor":"enum","options":["use","family","synonyms"],"default":"use"},"$preview":{"width":390,"height":844}}'>
+const TABS = [{ id: 'use', label: 'Cách dùng' }, { id: 'family', label: 'Họ từ' }, { id: 'synonyms', label: 'Đồng nghĩa' }];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.tab !== this.props.tab) this.setState({ tab: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const tab = s.tab || this.props.tab || 'use';
+  const saved = s.saved !== undefined ? s.saved : true;
+  const acc = s.acc || 'us';
+  return {
+    ukCls: acc === 'uk' ? 'on' : '', usCls: acc === 'uk' ? '' : 'on', sayUK: () => this.setState({ acc: 'uk' }), sayUS: () => this.setState({ acc: 'us' }),
+    theme: this.props.dark ? 'dark' : 'light',
+    tabs: TABS.map((t) => ({ label: t.label, on: t.id === tab ? 'true' : 'false', pick: () => this.setState({ tab: t.id }) })),
+    tUse: tab === 'use', tFam: tab === 'family', tSyn: tab === 'synonyms',
+    savedAria: saved ? 'true' : 'false', savedLabel: saved ? 'Bỏ khỏi sổ từ' : 'Lưu vào sổ từ',
+    savedColor: saved ? 'var(--yuzu-ink)' : 'var(--ink)', savedVariant: saved ? 'duo' : 'line',
+    toggleSave: () => this.setState({ saved: !saved })
+  };
+}
+}
+</script>
+</body>
+</html>

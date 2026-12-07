@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chuỗi ngày & huy hiệu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.ac-streak{display:flex;align-items:center;gap:14px}
+.ac-streak b{font-size:56px;line-height:58px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.ac-pills{display:flex;gap:8px}
+.ac-pill{flex:1 1 0;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:16px;background:var(--surface-raised);color:var(--ink);box-shadow:0 4px 0 #1d1b2626}
+.ac-pill small{font-size:12px;line-height:16px;font-weight:700;color:var(--ink-muted)}
+.ac-pill b{font-size:18px;line-height:24px;font-weight:800}
+.ac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+</style>
+</helmet>
+<div class="m-frame ob ob-coral" data-theme="{{theme}}">
+<main class="m-main" style="padding: 0 0 24px; gap: 20px;">
+<section class="ob-hero" aria-label="Chuỗi ngày học" style="gap: 14px;">
+<div class="ob-top"><a href="Account.dc.html" class="ob-round" aria-label="Quay lại Tài khoản"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a><span style="flex-grow: 1; font-size: 15px; font-weight: 800;">Chuỗi ngày & huy hiệu</span></div>
+<div class="ac-streak">
+<x-import component-from-global-scope="PassJlpt.Icon" name="fire" variant="duo" weight="bold" size="{{ 56 }}"></x-import>
+<div style="display: flex; flex-direction: column;"><b>12</b><span style="font-size: 15px; font-weight: 700;">ngày học liên tiếp</span></div>
+<span style="flex-grow: 1;"></span>
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="none" mood="cheer" size="{{ 96 }}" decorative="{{ true }}" shadow="{{ false }}"></x-import>
+</div>
+<div class="ac-pills">
+<div class="ac-pill"><small>Kỷ lục</small><b>21 ngày</b></div>
+<div class="ac-pill"><small>Lượt giữ chuỗi</small><b>2 còn lại</b></div>
+<div class="ac-pill"><small>XP tuần</small><b>1.240</b></div>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 0 16px;">
+<section class="ob-card" aria-label="Lịch học tháng 1" style="padding: 14px;">
+<x-import component-from-global-scope="PassJlpt.StreakCalendar" year="{{ 2027 }}" month="{{ 0 }}" today="{{ 31 }}" streak="{{ 12 }}" studied-days="{{studied}}" freeze-days="{{freeze}}" values="{{minutes}}" title="Tháng 1/2027"></x-import>
+</section>
+
+<section aria-labelledby="ac-badges" style="display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="ac-badges" class="t-h2">Huy hiệu</h2><span class="t-sub">7/24 đã mở</span></div>
+<div class="ac-grid">
+<sc-for list="{{badges}}" as="b" hint-placeholder-count="9">
+<x-import component-from-global-scope="PassJlpt.AchievementBadge" badge="{{b.badge}}" tier="{{b.tier}}" state="{{b.state}}" value="{{b.value}}" max="{{b.max}}" size="{{ 84 }}" show-name="{{ true }}" name="{{b.name}}" caption="{{b.caption}}"></x-import>
+</sc-for>
+</div>
+</section>
+
+<section class="t-soft" aria-label="Lượt giữ chuỗi" style="flex-direction: row; align-items: center; gap: 12px;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="shield" size="{{ 22 }}"></x-import>
+<span class="t-row-main"><strong style="font-size: 15px;">Lượt giữ chuỗi</strong><span class="t-sub">Bận một ngày thì chuỗi không mất. Mỗi tuần học đủ 5 ngày được thêm 1 lượt.</span></span>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const BADGES = [
+  { badge: 'streak', tier: 'silver', state: 'earned', name: 'Lửa bền bỉ', caption: '7 ngày' },
+  { badge: 'listening', tier: 'silver', state: 'earned', name: 'Tai thính', caption: '50 bài nghe' },
+  { badge: 'exam', tier: 'bronze', state: 'earned', name: 'Chiến binh đề', caption: '1 đề đầy đủ' },
+  { badge: 'vocab', tier: 'silver', state: 'progress', value: 412, max: 500, name: 'Kho từ vựng', caption: '412/500 từ' },
+  { badge: 'grammar', tier: 'bronze', state: 'earned', name: 'Thợ ngữ pháp', caption: '100 câu' },
+  { badge: 'reading', tier: 'silver', state: 'progress', value: 38, max: 50, name: 'Mọt sách', caption: '38/50 bài đọc' },
+  { badge: 'early', tier: 'bronze', state: 'earned', name: 'Chim sớm', caption: '5 buổi trước 7h' },
+  { badge: 'perfect', tier: 'bronze', state: 'earned', name: 'Điểm tuyệt đối', caption: '1 bài 100%' },
+  { badge: 'streak', tier: 'gold', state: 'locked', name: 'Lửa bền bỉ', caption: '30 ngày' }
+];
+const STUDIED = [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
+class Component extends DCLogic {
+renderVals() {
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const minutes = {};
+  STUDIED.forEach((d, i) => { minutes[d] = [18, 26, 42, 31, 22, 47, 35][i % 7]; });
+  return {
+    theme: dark ? 'dark' : 'light',
+    studied: STUDIED, freeze: [14], minutes,
+    badges: BADGES.map((b) => Object.assign({ value: 0, max: 0 }, b))
+  };
+}
+}
+</script>
+</body>
+</html>

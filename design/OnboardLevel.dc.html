@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Onboarding · Trình độ hiện tại</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.ol-bars{flex:none;display:flex;align-items:flex-end;gap:3px;width:40px;height:40px;padding:8px;box-sizing:border-box;border-radius:14px;background:var(--surface-sunken)}
+.ol-bars i{flex:1 1 0;border-radius:3px;background:var(--line)}
+.ol-bars i:nth-child(1){height:30%}.ol-bars i:nth-child(2){height:55%}.ol-bars i:nth-child(3){height:78%}.ol-bars i:nth-child(4){height:100%}
+.ol-bars i.on{background:var(--hero-ledge)}
+.ob-opt[aria-checked="true"] .ol-bars{background:var(--surface-raised)}
+.ol-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</helmet>
+<div class="m-frame ob ob-violet" data-theme="{{theme}}">
+<section class="ob-hero" aria-label="Bước 2 trên 3">
+<div class="ob-top">
+<a href="{{back}}" class="ob-round" aria-label="Quay lại"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<div class="ob-steps" role="img" aria-label="Bước 2 trên 3"><i class="on"></i><i class="on"></i><i></i></div>
+<a href="Main.dc.html" class="ob-skip">Bỏ qua</a>
+</div>
+<div class="ob-head">
+<div class="ob-head-txt"><span class="ob-step">Bước 2/3 · Trình độ</span><h1 class="ob-title">Hiện tại bạn đang ở mức nào?</h1></div>
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="magnify" mood="think" size="{{ 118 }}" decorative="{{ true }}" shadow="{{ false }}"></x-import>
+</div>
+</section>
+
+<main class="m-main" style="gap: 16px; padding-top: 22px;">
+<div class="t-seg" role="group" aria-label="Cách cho biết trình độ"><sc-for list="{{modes}}" as="m" hint-placeholder-count="2"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div>
+
+<sc-if value="{{isSelf}}" hint-placeholder-val="{{ true }}">
+<div role="radiogroup" aria-label="Trình độ hiện tại" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="4">
+<button type="button" role="radio" class="ob-opt" aria-checked="{{l.on}}" onClick="{{l.pick}}">
+<span class="ol-bars" aria-hidden="true"><i class="{{l.b1}}"></i><i class="{{l.b2}}"></i><i class="{{l.b3}}"></i><i class="{{l.b4}}"></i></span>
+<span class="ob-opt-main"><strong>{{l.name}}</strong><span>{{l.desc}}</span></span>
+<span class="ob-radio" aria-hidden="true"><sc-if value="{{l.sel}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="PassJlpt.Icon" name="check" weight="bold" size="{{ 16 }}"></x-import></sc-if></span>
+</button>
+</sc-for>
+</div>
+<section class="ob-card" style="flex-direction: row; align-items: center; gap: 12px; padding: 14px 16px;">
+<x-import component-from-global-scope="PassJlpt.Sticker" name="exam" size="{{ 44 }}"></x-import>
+<div style="flex-grow: 1;"><x-import component-from-global-scope="PassJlpt.Switch" label="Chưa chắc? Làm bài kiểm tra 15 phút" description="Kumo sẽ chỉnh lộ trình theo kết quả, ngay ngày đầu." checked="{{placement}}" on-change="{{onPlacement}}"></x-import></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isScore}}" hint-placeholder-val="{{ false }}">
+<section class="ob-card" aria-label="Điểm TOEIC gần nhất">
+<x-import component-from-global-scope="PassJlpt.TextField" label="Tổng điểm gần nhất" type="number" input-mode="numeric" placeholder="10–990" default-value="585"></x-import>
+<div class="ol-two">
+<x-import component-from-global-scope="PassJlpt.TextField" label="Listening" type="number" input-mode="numeric" placeholder="5–495" default-value="320"></x-import>
+<x-import component-from-global-scope="PassJlpt.TextField" label="Reading" type="number" input-mode="numeric" placeholder="5–495" default-value="265"></x-import>
+</div>
+<x-import component-from-global-scope="PassJlpt.TextField" label="Thi vào tháng" type="month" default-value="2026-06" hint="Không bắt buộc. Điểm cũ hơn 1 năm, Kumo sẽ gợi ý làm bài kiểm tra lại."></x-import>
+</section>
+</sc-if>
+</main>
+
+<footer class="m-foot">
+<a href="{{next}}" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Tiếp tục</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"mode":{"editor":"enum","options":["self","score"],"default":"self"},"$preview":{"width":390,"height":844}}'>
+const LEVELS = [
+  { name: 'Mới bắt đầu', desc: 'Dưới 300 · biết từ cơ bản, nghe còn rất khó' },
+  { name: 'Cơ bản', desc: '300–450 · hiểu câu ngắn, đọc còn chậm' },
+  { name: 'Trung cấp', desc: '450–650 · làm ổn Part 5, đuối Part 3–4 và Part 7' },
+  { name: 'Khá', desc: '650–800 · cần tăng tốc độ và tránh bẫy' }
+];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.mode !== this.props.mode) this.setState({ mode: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const mode = s.mode || this.props.mode || 'self';
+  const lv = s.lv != null ? s.lv : 2;
+  const placement = s.placement !== undefined ? s.placement : false;
+  return {
+    theme: dark ? 'dark' : 'light',
+    back: dark ? 'OnboardGoalDark.dc.html' : 'OnboardGoal.dc.html',
+    next: dark ? 'OnboardDateDark.dc.html' : 'OnboardDate.dc.html',
+    modes: [{ id: 'self', label: 'Tự đánh giá' }, { id: 'score', label: 'Đã có điểm TOEIC' }].map((m) => ({ label: m.label, on: m.id === mode ? 'true' : 'false', pick: () => this.setState({ mode: m.id }) })),
+    isSelf: mode === 'self', isScore: mode === 'score',
+    levels: LEVELS.map((l, i) => ({
+      name: l.name, desc: l.desc, sel: i === lv, on: i === lv ? 'true' : 'false',
+      b1: 'on', b2: i >= 1 ? 'on' : '', b3: i >= 2 ? 'on' : '', b4: i >= 3 ? 'on' : '',
+      pick: () => this.setState({ lv: i })
+    })),
+    placement, onPlacement: (v) => this.setState({ placement: typeof v === 'boolean' ? v : !placement })
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cài đặt</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.st-box{display:flex;flex-direction:column;padding:4px 16px;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge)}
+.st-box > *{padding:8px 0;border-top:2px solid var(--line)}
+.st-box > *:first-child{border-top:0}
+.st-line{display:flex;flex-direction:column;gap:8px;padding:12px 0}
+.st-line strong{font-size:16px;line-height:22px}
+</style>
+</helmet>
+<div class="m-frame" data-theme="{{theme}}">
+<header class="m-head">
+<a href="Account.dc.html" class="m-icon-btn" aria-label="Quay lại Tài khoản" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<h1 class="t-h2" style="flex-grow: 1;">Cài đặt</h1>
+</header>
+
+<main class="m-main">
+<section aria-labelledby="st-learn" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="st-learn" class="t-over">Học tập</h2>
+<div class="st-box">
+<div class="st-line"><strong>Giọng đọc mặc định</strong><div class="t-seg" role="group" aria-label="Giọng đọc mặc định"><sc-for list="{{accents}}" as="a" hint-placeholder-count="4"><button type="button" aria-pressed="{{a.on}}" onClick="{{a.pick}}">{{a.label}}</button></sc-for></div><span class="t-sub">Dùng cho phát âm từ vựng và bài chép chính tả.</span></div>
+<x-import component-from-global-scope="PassJlpt.Switch" label="Hiện bản dịch khi xem lại" description="Transcript Part 3–4 và đoạn đọc Part 7 có dòng tiếng Việt." default-checked="{{ true }}"></x-import>
+<x-import component-from-global-scope="PassJlpt.Switch" label="Tự phát âm khi lật thẻ từ" default-checked="{{ true }}"></x-import>
+<x-import component-from-global-scope="PassJlpt.Switch" label="Âm thanh và rung khi trả lời" description="Luôn tắt trong lúc làm đề thi thử." default-checked="{{ true }}"></x-import>
+</div>
+</section>
+
+<section aria-labelledby="st-noti" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="st-noti" class="t-over">Thông báo</h2>
+<div class="st-box">
+<x-import component-from-global-scope="PassJlpt.Switch" label="Nhắc học mỗi ngày" description="Lúc 20:00 nếu hôm đó bạn chưa học." default-checked="{{ true }}"></x-import>
+<x-import component-from-global-scope="PassJlpt.Switch" label="Nhắc từ đến hạn ôn" default-checked="{{ true }}"></x-import>
+<x-import component-from-global-scope="PassJlpt.Switch" label="Đếm ngược ngày thi" description="Nhắc khi còn 30, 7 và 1 ngày." default-checked="{{ false }}"></x-import>
+</div>
+</section>
+
+<section aria-labelledby="st-ui" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="st-ui" class="t-over">Giao diện</h2>
+<div class="st-box">
+<div class="st-line"><strong>Chế độ màu</strong><div class="t-seg" role="group" aria-label="Chế độ màu"><sc-for list="{{themes}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></div>
+<a class="t-row" href="Settings.dc.html"><span class="t-row-main"><strong>Ngôn ngữ giao diện</strong><span class="t-sub">Đề thi luôn bằng tiếng Anh</span></span><span class="t-sub">Tiếng Việt</span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a>
+</div>
+</section>
+
+<section aria-labelledby="st-data" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="st-data" class="t-over">Dữ liệu</h2>
+<div class="st-box">
+<x-import component-from-global-scope="PassJlpt.Switch" label="Chỉ tải âm thanh khi có Wi-Fi" default-checked="{{ true }}"></x-import>
+<a class="t-row" href="LockScreenSetup.dc.html"><span class="t-row-main"><strong>Học trên màn hình khoá</strong><span class="t-sub">Widget, Live Activity, thẻ từ trong thông báo</span></span><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a>
+<a class="t-row" href="Downloads.dc.html"><span class="t-row-main"><strong>Dữ liệu đã tải về</strong><span class="t-sub">3 đề · âm thanh 214 MB</span></span><span class="t-link">Quản lý</span></a>
+</div>
+</section>
+
+<a href="DeleteAccount.dc.html" class="t-link" style="align-self: center;">Xoá tài khoản</a>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const ACCENTS = ['Mỹ (US)', 'Anh (UK)'];
+const THEMES = ['Sáng', 'Tối', 'Theo máy'];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const acc = s.acc || 0;
+  const th = s.th != null ? s.th : (this.props.dark ? 1 : 2);
+  return {
+    theme: th === 1 || (th === 2 && this.props.dark) ? 'dark' : 'light',
+    accents: ACCENTS.map((l, i) => ({ label: l, on: i === acc ? 'true' : 'false', pick: () => this.setState({ acc: i }) })),
+    themes: THEMES.map((l, i) => ({ label: l, on: i === th ? 'true' : 'false', pick: () => this.setState({ th: i }) }))
+  };
+}
+}
+</script>
+</body>
+</html>

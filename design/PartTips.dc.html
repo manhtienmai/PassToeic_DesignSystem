@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mẹo làm từng Part</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.tp-chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px}
+.tp-hero{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:24px;background:var(--hero);color:#1d1b26;box-shadow:0 5px 0 var(--hero-ledge)}
+.tp-facts{display:flex;gap:8px;flex-wrap:wrap}
+.tp-facts > span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:9999px;background:#ffffffb8;font-size:13px;font-weight:800}
+.tp-tip{display:flex;gap:12px;padding:12px 0;border-top:2px solid var(--line);font-size:15px;line-height:22px}
+.tp-tip:first-of-type{border-top:0}
+.tp-n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9999px;background:var(--ai-soft);color:var(--ai);font-size:13px;font-weight:800}
+.tp-trap{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:20px;background:var(--wrong-soft)}
+.tp-trap li{font-size:15px;line-height:22px}
+</style>
+</helmet>
+<div class="m-frame ob {{heroCls}}" data-theme="{{theme}}">
+<header class="m-head">
+<a href="PracticeHub.dc.html" class="m-icon-btn" aria-label="Quay lại Luyện tập" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<h1 class="t-h2" style="flex-grow: 1;">Mẹo từng Part</h1>
+</header>
+<main class="m-main" style="gap: 16px;">
+<div class="tp-chips" role="group" aria-label="Chọn Part"><sc-for list="{{parts}}" as="p" hint-placeholder-count="7"><button type="button" class="ob-chip" aria-pressed="{{p.on}}" onClick="{{p.pick}}">Part {{p.n}}</button></sc-for></div>
+
+<section class="tp-hero" aria-label="Tổng quan Part {{n}}">
+<div style="display: flex; align-items: center; gap: 12px;">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;">{{section}}</span><strong style="font-size: 24px; line-height: 30px; font-weight: 800;">Part {{n}} · {{name}}</strong></div>
+<x-import component-from-global-scope="PassJlpt.Icon" name="{{icon}}" variant="duo" weight="bold" size="{{ 40 }}"></x-import>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 500;">{{what}}</p>
+<div class="tp-facts"><span><x-import component-from-global-scope="PassJlpt.Icon" name="list" size="{{ 14 }}"></x-import>{{count}} câu</span><span><x-import component-from-global-scope="PassJlpt.Icon" name="clock" size="{{ 14 }}"></x-import>{{time}}</span><span>Bạn đúng {{acc}}%</span></div>
+</section>
+
+<section class="ob-card" aria-labelledby="tp-tips" style="gap: 0;">
+<h2 id="tp-tips" class="t-h3" style="padding-bottom: 4px;">Cách làm</h2>
+<sc-for list="{{tips}}" as="t" hint-placeholder-count="3"><div class="tp-tip"><span class="tp-n">{{t.i}}</span><span>{{t.text}}</span></div></sc-for>
+</section>
+
+<section class="tp-trap" aria-labelledby="tp-trap">
+<h2 id="tp-trap" class="t-h3" style="display: flex; align-items: center; gap: 8px; color: var(--wrong);"><x-import component-from-global-scope="PassJlpt.Icon" name="alert" size="{{ 20 }}"></x-import>Bẫy hay gặp</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;"><sc-for list="{{traps}}" as="t" hint-placeholder-count="2"><li>{{t}}</li></sc-for></ul>
+</section>
+</main>
+<footer class="m-foot">
+<a href="{{href}}" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Luyện Part {{n}} với mẹo này</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"part":{"editor":"enum","options":["1","2","3","4","5","6","7"],"default":"7"},"$preview":{"width":390,"height":844}}'>
+const T = {
+  1: { section: 'Nghe', name: 'Mô tả tranh', icon: 'image', hero: 'ob-coral', count: 6, time: 'Đọc ảnh trong lúc chờ', acc: 92, href: 'PracticePart1.dc.html',
+    what: 'Nhìn một bức ảnh, nghe 4 câu mô tả (không in trên đề), chọn câu đúng nhất.',
+    tips: ['Trong lúc chờ, nhìn ảnh và tự hỏi: ai, đang làm gì, đồ vật ở đâu.', 'Loại ngay câu nhắc đến người hoặc vật không có trong ảnh.', 'Ảnh không có người thì đáp án thường tả vị trí đồ vật: "is placed", "has been stacked".'],
+    traps: ['"is being + V3" nghĩa là việc đang được làm. Trong ảnh không ai làm thì loại.', 'Từ nghe giống nhau, ví dụ "copy" và "coffee", "walk" và "work".'] },
+  2: { section: 'Nghe', name: 'Hỏi – đáp', icon: 'chat', hero: 'ob-coral', count: 25, time: 'Không có thời gian đọc trước', acc: 74, href: 'PracticePart2.dc.html',
+    what: 'Nghe một câu hỏi hoặc câu nói, rồi 3 câu đáp. Không có chữ nào in trên đề.',
+    tips: ['Tập trung vào từ đầu câu: When, Where, Who, Why, How. Nghe được từ này là loại được 1–2 đáp án.', 'Câu đáp gián tiếp thường đúng, ví dụ "Let me check the schedule" cho câu hỏi giờ.', 'Lỡ một câu thì chọn nhanh rồi tập trung câu sau, đừng nghĩ lại.'],
+    traps: ['Đáp án lặp lại đúng từ trong câu hỏi thường là bẫy.', 'Câu hỏi Wh- mà đáp Yes/No thì gần như chắc chắn sai.'] },
+  3: { section: 'Nghe', name: 'Hội thoại', icon: 'headphones', hero: 'ob-coral', count: 39, time: '13 đoạn × 3 câu', acc: 68, href: 'PracticeListening.dc.html',
+    what: 'Nghe hội thoại 2–3 người, trả lời 3 câu in sẵn trên đề.',
+    tips: ['Đọc trước 3 câu hỏi khi đang chờ, gạch từ khoá: ai, cái gì, vì sao, sẽ làm gì.', 'Thứ tự câu hỏi thường đi theo thứ tự lời thoại; câu "will do next" hay nằm ở cuối.', 'Chọn xong câu thứ 3 là chuyển sang đọc trước câu hỏi của đoạn sau.'],
+    traps: ['Đáp án đúng thường nói lại bằng từ khác: "call" thành "contact", "venue" thành "location".', 'Câu ý định người nói ("Why does the man say...") phải dựa vào câu ngay trước và sau.'] },
+  4: { section: 'Nghe', name: 'Bài nói ngắn', icon: 'volume', hero: 'ob-coral', count: 30, time: '10 bài × 3 câu', acc: 63, href: 'PracticePart4.dc.html',
+    what: 'Nghe một người nói: thông báo, quảng cáo, tin nhắn thoại, hướng dẫn.',
+    tips: ['Vài giây đầu cho biết loại bài và người nghe là ai, thường có 1 câu hỏi về điều này.', 'Câu "Look at the graphic": nhìn bảng trước. Bài nói thường chỉ nói vị trí hoặc thứ tự, không đọc thẳng con số.', 'Vẫn đọc trước 3 câu hỏi như Part 3.'],
+    traps: ['Đáp án có chữ giống hệt trong bài nói nhưng sai ý.', 'Thông tin bị đổi ở giữa bài ("thay vào đó", "đã dời sang").'] },
+  5: { section: 'Đọc', name: 'Điền câu', icon: 'text-size', hero: 'ob-violet', count: 30, time: 'Gợi ý 10 phút', acc: 71, href: 'PracticePart5.dc.html',
+    what: 'Một câu có một chỗ trống, chọn từ hoặc cụm từ phù hợp.',
+    tips: ['Nhìn 4 đáp án trước để biết đang hỏi gì: từ loại, thì, giới từ hay nghĩa.', 'Câu từ loại chỉ cần nhìn ngay trước và sau chỗ trống, không cần đọc hết câu.', 'Giữ khoảng 20 giây mỗi câu để dành thời gian cho Part 7.'],
+    traps: ['Although (cần mệnh đề) và Despite (cần danh từ).', 'Chủ ngữ ở xa động từ: "The list of new employees is..." chứ không phải "are".'] },
+  6: { section: 'Đọc', name: 'Điền đoạn văn', icon: 'edit', hero: 'ob-violet', count: 16, time: 'Gợi ý 8 phút', acc: 58, href: 'PracticePart6.dc.html',
+    what: '4 đoạn văn, mỗi đoạn 4 chỗ trống, trong đó có 1 chỗ điền cả câu.',
+    tips: ['Đọc cả đoạn, không chỉ câu có chỗ trống: thì và từ nối phụ thuộc câu trước, câu sau.', 'Câu điền câu: chọn câu nối được ý ngay trước và ngay sau.', 'Khoảng 2 phút mỗi đoạn.'],
+    traps: ['Chọn thì đúng ngữ pháp nhưng sai mốc thời gian của cả đoạn.', '"However" khi hai ý không đối lập.'] },
+  7: { section: 'Đọc', name: 'Đọc hiểu', icon: 'book', hero: 'ob-mint', count: 54, time: 'Gợi ý 57 phút', acc: 52, href: 'PracticeReading.dc.html',
+    what: 'Email, quảng cáo, tin nhắn, bài báo; có đoạn một văn bản và đoạn hai, ba văn bản.',
+    tips: ['Đọc câu hỏi trước, rồi đọc văn bản để tìm bằng chứng cho từng câu.', 'Đoạn nhiều văn bản: thường có 1–2 câu cần ghép thông tin từ hai văn bản.', 'Khoảng 1 phút mỗi câu. Kẹt quá 2 phút thì đánh dấu, làm tiếp, quay lại sau.'],
+    traps: ['Câu "NOT true": phải loại lần lượt 3 đáp án có trong bài.', 'Đáp án đúng ý trong bài nhưng không trả lời đúng câu hỏi.'] }
+};
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.part !== this.props.part) this.setState({ n: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const n = s.n || Number(this.props.part || 7);
+  const D = T[n];
+  return {
+    theme: dark ? 'dark' : 'light', heroCls: D.hero,
+    parts: [1, 2, 3, 4, 5, 6, 7].map((k) => ({ n: k, on: k === n ? 'true' : 'false', pick: () => this.setState({ n: k }) })),
+    n, section: D.section, name: D.name, icon: D.icon, what: D.what, count: D.count, time: D.time, acc: D.acc, href: D.href,
+    tips: D.tips.map((text, i) => ({ i: i + 1, text })), traps: D.traps
+  };
+}
+}
+</script>
+</body>
+</html>

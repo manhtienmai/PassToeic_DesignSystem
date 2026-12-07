@@ -5,6 +5,7 @@
 <title>Trang chủ Pass TOEIC</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
 <script src="ds/passjlpt/components/bundle.js"></script>
 </head>
@@ -29,8 +30,8 @@ a{color:var(--ai)}a:hover{color:var(--ai)}
 <span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Chào bạn</span>
 <span style="font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.01em;">Pass TOEIC</span>
 </div>
-<span style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 9999px; background: var(--yuzu-soft); color: var(--yuzu-ink); font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums;"><x-import component-from-global-scope="PassJlpt.Icon" name="fire" variant="duo" size="{{ 18 }}"></x-import>12 ngày</span>
-<a href="ExamList.dc.html" aria-label="Thông báo" style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="bell" size="{{ 22 }}"></x-import></a>
+<a href="Achievements.dc.html" aria-label="Chuỗi 12 ngày, xem huy hiệu" style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 9999px; background: color-mix(in srgb, var(--chart-4) 18%, var(--surface-raised)); color: var(--chart-4); text-decoration: none; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums;"><x-import component-from-global-scope="PassJlpt.Icon" name="fire" variant="duo" size="{{ 18 }}"></x-import>12 ngày</a>
+<a href="Notifications.dc.html" aria-label="Thông báo" style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px; color: var(--ink);"><x-import component-from-global-scope="PassJlpt.Icon" name="bell" size="{{ 22 }}"></x-import></a>
 </header>
 
 <main style="flex-grow: 1; overflow-y: auto; padding: 8px 16px 96px; display: flex; flex-direction: column; gap: 24px;">
@@ -44,7 +45,7 @@ a{color:var(--ai)}a:hover{color:var(--ai)}
 <span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">1/3 xong · khoảng 24 phút</span>
 </div>
 <div style="display: flex; flex-direction: column;">
-<a class="mn-task" href="PracticePart5.dc.html">
+<a class="mn-task" href="LessonComplete.dc.html">
 <span class="mn-tile" style="background: var(--correct-soft); color: var(--correct);"><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 22 }}"></x-import></span>
 <span style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0;"><strong style="font-size: 16px; line-height: 22px; text-decoration: line-through; color: var(--ink-muted);">Part 5 · 20 câu từ loại</strong><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Đúng 16/20 · xong lúc 07:42</span></span>
 </a>
@@ -106,7 +107,7 @@ renderVals() {
   return {
     theme: this.props.dark ? 'dark' : 'light',
     stats: [{ label: 'Nghe', value: '360' }, { label: 'Đọc', value: '305' }, { label: 'Mục tiêu', value: '750' }],
-    actions: [{ label: 'Làm mini test', href: 'ExamIntro.dc.html', icon: 'arrow-right' }],
+    actions: [{ label: 'Làm mini test', href: 'ExamIntro.dc.html', icon: 'arrow-right' }, { label: 'Xem lộ trình', href: 'Roadmap.dc.html' }],
     parts: PARTS.map((p) => ({ name: p.name, pct: p.v + '%', label: p.v + '%' + (p.v < 60 ? ' · yếu' : ''), cls: p.v < 60 ? 'mn-bar-weak' : '' }))
   };
 }

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ngữ pháp TOEIC · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.gr-ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;color:var(--surface-raised);box-shadow:inset 0 -4px 0 #00000029}
+.gr-card{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge);color:var(--ink);text-decoration:none;transition:transform .12s}
+.gr-card:hover{transform:translateY(-2px)}
+.gr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.gr-weak{display:flex;flex-direction:column;gap:6px}
+.gr-card .t-bar,.gr-weak .t-bar{flex:none}
+.gr-weak-row{display:flex;justify-content:space-between;font-size:14px;line-height:20px}
+</style>
+</helmet>
+<div class="d-shell" data-theme="{{theme}}">
+<div class="d-side"><x-import component-from-global-scope="PassJlpt.Sidebar" active="grammar" brand="Pass TOEIC" sections="{{nav}}" user="{{user}}" style="height: 100%;"></x-import></div>
+<main class="d-main"><div class="d-wrap">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;">
+<div style="flex-grow: 1; display: flex; flex-direction: column;">
+<h1 class="t-h1">Ngữ pháp TOEIC</h1>
+<p class="t-sub" style="font-size: 14px;">14 chủ điểm cho Part 5–6 · đã học 5 · 3 chủ điểm hay sai</p>
+</div>
+<a href="GrammarDetailDesktop.dc.html" class="jp-btn jp-btn-primary" style="text-decoration: none; box-sizing: border-box;">Ôn 3 chủ điểm hay sai</a>
+</header>
+
+<div class="t-chips-wrap" role="group" aria-label="Lọc chủ điểm"><sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button type="button" class="t-chip" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}} <span class="t-num" style="color: var(--ink-muted);">{{f.n}}</span></button></sc-for></div>
+
+<div class="d-cols">
+<div class="d-col-main" style="display: flex; flex-direction: column; gap: 28px;">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section aria-label="{{g.title}}" style="display: flex; flex-direction: column; gap: 12px;">
+<h2 class="t-over">{{g.title}}</h2>
+<div class="d-grid3">
+<sc-for list="{{g.items}}" as="t" hint-placeholder-count="4">
+<a class="gr-card" href="GrammarDetailDesktop.dc.html">
+<div class="gr-top">
+<span class="gr-ic" aria-hidden="true" style="background: {{t.bg}};"><x-import component-from-global-scope="PassJlpt.Icon" name="{{t.icon}}" variant="duo" weight="bold" size="{{ 24 }}"></x-import></span>
+<sc-if value="{{t.hard}}" hint-placeholder-val="{{ false }}"><span class="t-tag t-tag-bad">Hay sai</span></sc-if>
+<sc-if value="{{t.done}}" hint-placeholder-val="{{ false }}"><span class="t-tag t-tag-ok"><x-import component-from-global-scope="PassJlpt.Icon" name="check" size="{{ 14 }}"></x-import>Đã học</span></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 17px; line-height: 24px;">{{t.name}}</strong><span class="t-sub" lang="en">{{t.en}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: auto;">
+<div class="gr-weak-row"><span class="t-sub">{{t.lessons}} bài</span><span class="t-sub">{{t.accText}}</span></div>
+<span class="t-bar {{t.barCls}}" aria-hidden="true"><i style="width: {{t.w}};"></i></span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+
+<aside class="d-col-side" aria-label="Gợi ý">
+<section class="t-card" aria-labelledby="gr-weak" style="gap: 14px;">
+<h2 id="gr-weak" class="t-h3">Điểm yếu từ đề thi thử</h2>
+<p class="t-sub">Tính từ 3 đề gần nhất, Part 5 và Part 6</p>
+<sc-for list="{{weak}}" as="w" hint-placeholder-count="4">
+<div class="gr-weak">
+<div class="gr-weak-row"><span>{{w.name}}</span><strong class="t-num">{{w.acc}}%</strong></div>
+<span class="t-bar {{w.cls}}" aria-hidden="true"><i style="width: {{w.acc}}%;"></i></span>
+</div>
+</sc-for>
+</section>
+<section class="t-soft" aria-label="Gợi ý hôm nay" style="flex-direction: row; align-items: center; gap: 14px;">
+<x-import component-from-global-scope="PassJlpt.Sticker" name="grammar" size="{{ 56 }}"></x-import>
+<div style="display: flex; flex-direction: column; gap: 4px;"><strong style="font-size: 15px;">Mỗi ngày 1 chủ điểm</strong><span class="t-sub">10 phút lý thuyết, 10 câu Part 5. Hôm nay: <span lang="en">Although / Despite</span>.</span></div>
+</section>
+</aside>
+</div>
+</div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1100}}'>
+const NAV = [
+  { items: [
+    { id: 'home', label: 'Trang chủ', icon: 'home', href: 'HomeDesktop.dc.html' },
+    { id: 'path', label: 'Lộ trình', icon: 'flag', href: 'RoadmapDesktop.dc.html' },
+    { id: 'exam', label: 'Đề thi thử', icon: 'exam', href: 'ExamListDesktop.dc.html' },
+    { id: 'bank', label: 'Luyện theo Part', icon: 'bank', href: 'PracticeHubDesktop.dc.html' },
+    { id: 'vocab', label: 'Từ vựng', icon: 'vocab', href: 'VocabDesktop.dc.html', badge: 24 },
+    { id: 'grammar', label: 'Ngữ pháp', icon: 'grammar', href: 'GrammarDesktop.dc.html' }
+  ] },
+  { title: 'Cá nhân', items: [
+    { id: 'chart', label: 'Thống kê', icon: 'chart', href: 'StatsDesktop.dc.html' },
+    { id: 'user', label: 'Tài khoản', icon: 'user', href: 'AccountDesktop.dc.html' }
+  ] }
+];
+const GROUPS = [
+  { title: 'Từ loại & thành phần câu', items: [
+    { name: 'Từ loại', en: 'Word forms', icon: 'text-size', bg: 'var(--chart-1)', lessons: 6, state: 'hard', acc: 52 },
+    { name: 'Hoà hợp chủ ngữ – động từ', en: 'Subject–verb agreement', icon: 'link', bg: 'var(--chart-5)', lessons: 3, state: 'done', acc: 84 },
+    { name: 'Đại từ', en: 'Pronouns', icon: 'user', bg: 'var(--chart-3)', lessons: 3, state: 'done', acc: 90 },
+    { name: 'Lượng từ & mạo từ', en: 'Quantifiers & articles', icon: 'list', bg: 'var(--chart-6)', lessons: 4, state: 'todo' }
+  ] },
+  { title: 'Động từ', items: [
+    { name: 'Thì động từ', en: 'Verb tenses', icon: 'clock', bg: 'var(--chart-4)', lessons: 5, state: 'done', acc: 78 },
+    { name: 'Câu bị động', en: 'Passive voice', icon: 'refresh', bg: 'var(--ai)', lessons: 3, state: 'hard', acc: 48 },
+    { name: 'Danh động từ & to V', en: 'Gerunds & infinitives', icon: 'layers', bg: 'var(--chart-1)', lessons: 4, state: 'done', acc: 75 },
+    { name: 'Thể giả định', en: 'request that + V nguyên mẫu', icon: 'lightbulb', bg: 'var(--chart-5)', lessons: 2, state: 'todo' },
+    { name: 'Phân từ -ing / -ed', en: 'Participles', icon: 'edit', bg: 'var(--chart-3)', lessons: 3, state: 'todo' }
+  ] },
+  { title: 'Nối câu & mệnh đề', items: [
+    { name: 'Giới từ', en: 'Prepositions', icon: 'map', bg: 'var(--chart-6)', lessons: 5, state: 'done', acc: 72 },
+    { name: 'Although hay Despite?', en: 'Liên từ vs giới từ', icon: 'shuffle', bg: 'var(--chart-4)', lessons: 2, state: 'hard', acc: 56 },
+    { name: 'Mệnh đề quan hệ', en: 'Relative clauses', icon: 'grammar', bg: 'var(--ai)', lessons: 4, state: 'todo' },
+    { name: 'Câu điều kiện', en: 'Conditionals', icon: 'filter', bg: 'var(--chart-1)', lessons: 3, state: 'todo' },
+    { name: 'So sánh', en: 'Comparatives & superlatives', icon: 'chart', bg: 'var(--chart-5)', lessons: 3, state: 'todo' }
+  ] }
+];
+const FILTERS = [{ id: 'all', label: 'Tất cả' }, { id: 'hard', label: 'Hay sai' }, { id: 'done', label: 'Đã học' }, { id: 'todo', label: 'Chưa học' }];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const f = s.f || 'all';
+  const all = GROUPS.reduce((a, g) => a.concat(g.items), []);
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    nav: NAV, user: { initials: 'MA', name: 'Minh Anh', meta: 'Mục tiêu 750 · chuỗi 12 ngày' },
+    filters: FILTERS.map((x) => ({ label: x.label, n: x.id === 'all' ? all.length : all.filter((t) => t.state === x.id).length, on: x.id === f ? 'true' : 'false', pick: () => this.setState({ f: x.id }) })),
+    groups: GROUPS.map((g) => ({ title: g.title, items: g.items.filter((t) => f === 'all' || t.state === f).map((t) => Object.assign({}, t, {
+      hard: t.state === 'hard', done: t.state === 'done',
+      accText: t.acc ? 'Đúng ' + t.acc + '%' : 'Chưa làm',
+      w: (t.acc || 0) + '%', barCls: t.state === 'hard' ? 't-bar-weak' : (t.state === 'done' ? 't-bar-ok' : '')
+    })) })).filter((g) => g.items.length > 0),
+    weak: all.filter((t) => t.acc).sort((a, b) => a.acc - b.acc).slice(0, 5).map((t) => ({ name: t.name, acc: t.acc, cls: t.acc < 60 ? 't-bar-weak' : (t.acc >= 80 ? 't-bar-ok' : '') }))
+  };
+}
+}
+</script>
+</body>
+</html>

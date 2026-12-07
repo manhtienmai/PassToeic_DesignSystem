@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Học trên màn hình khoá · Cài đặt</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+<link rel="stylesheet" href="lock.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.ls-prev{position:relative;overflow:hidden;height:190px;color:#fff;border-radius:26px;display:flex;flex-direction:column;align-items:center;padding-top:14px;box-sizing:border-box;box-shadow:0 6px 0 var(--hero-ledge)}
+.ls-prev .lk-clock{font-size:58px;line-height:60px}
+.ls-way{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:2px solid var(--line)}
+.ls-way:first-of-type{border-top:0;padding-top:4px}
+.ls-way-h{display:flex;align-items:center;gap:12px}
+.ls-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:#1d1b26}
+.ls-pill{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;height:28px;padding:0 10px;border-radius:9999px;font-size:13px;font-weight:700}
+</style>
+</helmet>
+<div class="m-frame ob ob-violet" data-theme="{{theme}}">
+<header class="m-head">
+<a href="Vocab.dc.html" class="m-icon-btn" aria-label="Quay lại Từ vựng" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<h1 class="t-h2" style="flex-grow: 1;">Học trên màn hình khoá</h1>
+<span class="t-tag t-tag-ai">{{osLabel}}</span>
+</header>
+<main class="m-main" style="gap: 18px;">
+<div class="ls-prev {{prevCls}}" aria-label="Xem trước trên màn hình khoá">
+<span style="font-size: 13px; font-weight: 600; opacity: .9;">Thứ Hai, 7 tháng 12</span>
+<span class="lk-clock">7:42</span>
+<sc-if value="{{isIos}}" hint-placeholder-val="{{ true }}">
+<div class="lk-w lk-w-rect" style="margin-top: 6px; width: 170px;"><b lang="en">itinerary</b><span lang="en">/aɪˈtɪn.ə.rer.i/</span><span style="font-weight: 600; opacity: 1;">{{previewMeaning}}</span></div>
+</sc-if>
+<sc-if value="{{isAndroid}}" hint-placeholder-val="{{ false }}">
+<div class="an-card" style="margin: 8px 0 0; width: 300px; padding: 10px 14px; gap: 4px;"><span class="an-head"><span class="an-ic" aria-hidden="true" style="width: 18px; height: 18px;"><x-import component-from-global-scope="PassJlpt.Icon" name="target" size="{{ 11 }}"></x-import></span>Pass TOEIC · 7/20</span><b lang="en" style="font-size: 17px;">postpone · <span style="font-weight: 600;">{{previewMeaning}}</span></b></div>
+</sc-if>
+</div>
+
+<section class="ob-card" aria-labelledby="ls-ways" style="gap: 0;">
+<h2 id="ls-ways" class="t-h3" style="padding-bottom: 6px;">Cách hiện từ</h2>
+<sc-for list="{{ways}}" as="w" hint-placeholder-count="3">
+<div class="ls-way">
+<div class="ls-way-h"><span class="ls-ic" style="background: {{w.bg}};"><x-import component-from-global-scope="PassJlpt.Icon" name="{{w.icon}}" variant="duo" size="{{ 20 }}"></x-import></span><span class="t-row-main"><strong style="font-size: 16px;">{{w.title}}</strong><span class="t-sub">{{w.desc}}</span></span></div>
+<sc-if value="{{w.hasSwitch}}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="PassJlpt.Switch" label="{{w.switchLabel}}" default-checked="{{w.on}}"></x-import></sc-if>
+<sc-if value="{{w.hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{guide}}" class="ls-pill" style="background: var(--ai-soft); color: var(--ai); text-decoration: none;">{{w.linkLabel}}<x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 14 }}"></x-import></a></sc-if>
+</div>
+</sc-for>
+</section>
+
+<section class="ob-card" aria-labelledby="ls-src" style="gap: 10px;">
+<h2 id="ls-src" class="t-h3">Lấy từ ở đâu</h2>
+<div role="radiogroup" aria-labelledby="ls-src" style="display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{sources}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="ob-opt" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="padding: 12px 14px;"><span class="ob-opt-main"><strong style="font-size: 15px;">{{o.title}}</strong><span>{{o.desc}}</span></span><span class="ob-radio" aria-hidden="true"><sc-if value="{{o.sel}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="PassJlpt.Icon" name="check" weight="bold" size="{{ 14 }}"></x-import></sc-if></span></button></sc-for>
+</div>
+</section>
+
+<section class="ob-card" aria-label="Hiển thị" style="gap: 14px;">
+<div style="display: flex; flex-direction: column; gap: 8px;"><span class="t-h3" id="ls-mean">Nghĩa của từ</span><div class="t-seg" role="group" aria-labelledby="ls-mean"><sc-for list="{{meanings}}" as="m" hint-placeholder-count="2"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px;"><span class="t-h3" id="ls-freq">Đổi từ mới</span><div style="display: flex; gap: 8px;" role="group" aria-labelledby="ls-freq"><sc-for list="{{freqs}}" as="f" hint-placeholder-count="3"><button type="button" class="ob-chip" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div></div>
+<x-import component-from-global-scope="PassJlpt.Switch" label="Giờ yên lặng 22:00 – 07:00" description="Không gửi thông báo từ mới trong khoảng này." default-checked="{{ true }}"></x-import>
+</section>
+
+<p class="t-sub" style="display: flex; gap: 8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="info" size="{{ 18 }}"></x-import><span>Bấm "Nhớ rồi" hay "Đã thuộc" trên màn hình khoá được tính vào lịch ôn như khi học trong app. Từ hiện trên màn hình khoá thì ai cầm máy cũng đọc được.</span></p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"platform":{"editor":"enum","options":["ios","android"],"default":"ios"},"$preview":{"width":390,"height":844}}'>
+const WAYS = {
+  ios: [
+    { icon: 'grid', bg: 'var(--ob-sky)', title: 'Widget màn hình khoá', desc: 'Từ đang học, số từ cần ôn, chuỗi ngày. Chạm widget để đổi từ.', hasLink: true, linkLabel: 'Hướng dẫn thêm widget' },
+    { icon: 'play', bg: 'var(--ob-mint)', title: 'Ôn nhanh bằng Live Activity', desc: 'Thẻ 10 từ nằm trên màn hình khoá, bấm Lật thẻ và Nhớ rồi mà không cần mở máy.', hasSwitch: true, switchLabel: 'Tự bật lúc 7:30 mỗi sáng', on: true },
+    { icon: 'bell', bg: 'var(--ob-coral)', title: 'Thông báo từ mới', desc: 'Giữ thông báo để xem phát âm, ví dụ và đánh dấu đã nhớ.', hasSwitch: true, switchLabel: 'Gửi từ mới theo tần suất bên dưới', on: true }
+  ],
+  android: [
+    { icon: 'bell', bg: 'var(--ob-coral)', title: 'Thẻ từ trong thông báo', desc: 'Hiện nghĩa, Đã thuộc, Từ tiếp bấm ngay trên màn hình khoá.', hasSwitch: true, switchLabel: 'Bật thẻ từ trên màn hình khoá', on: true, hasLink: true, linkLabel: 'Cần bật "Hiện mọi nội dung thông báo"' },
+    { icon: 'grid', bg: 'var(--ob-sky)', title: 'Widget màn hình khoá', desc: 'Android 16 trở lên, trên máy có hỗ trợ (đã có trên Pixel). Vuốt sang trái trên màn hình khoá để xem.', hasLink: true, linkLabel: 'Hướng dẫn thêm widget' },
+    { icon: 'play', bg: 'var(--ob-mint)', title: 'Ôn nhanh 10 từ mỗi sáng', desc: 'Một thông báo có thẻ lật, tự gửi lúc 7:30.', hasSwitch: true, switchLabel: 'Tự gửi lúc 7:30 mỗi sáng', on: false }
+  ]
+};
+const SOURCES = [
+  { title: 'Từ đến hạn ôn', desc: 'Gợi ý: đúng lúc sắp quên, nhớ lâu nhất' },
+  { title: 'Sổ từ của tôi', desc: '86 từ, ưu tiên từ trong câu làm sai' },
+  { title: 'Bộ chủ đề: Đi công tác', desc: '100 từ, đã thuộc 24' }
+];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const p = this.props.platform === 'android' ? 'android' : 'ios';
+  const src = s.src != null ? s.src : 0;
+  const mean = s.mean != null ? s.mean : 0;
+  const fq = s.fq != null ? s.fq : 1;
+  return {
+    theme: dark ? 'dark' : 'light',
+    osLabel: p === 'ios' ? 'iOS' : 'Android', isIos: p === 'ios', isAndroid: p === 'android',
+    prevCls: p === 'ios' ? 'lk-ios' : 'lk-and',
+    previewMeaning: mean === 0 ? 'Chạm để xem nghĩa' : (p === 'ios' ? 'lịch trình' : 'hoãn lại'),
+    guide: p === 'ios' ? 'LockScreenGuide.dc.html' : 'LockScreenGuideAndroid.dc.html',
+    ways: WAYS[p].map((w) => Object.assign({ hasSwitch: false, hasLink: false, on: false, switchLabel: '', linkLabel: '' }, w)),
+    sources: SOURCES.map((o, i) => ({ title: o.title, desc: o.desc, sel: i === src, on: i === src ? 'true' : 'false', pick: () => this.setState({ src: i }) })),
+    meanings: ['Ẩn, chạm để hiện', 'Hiện luôn'].map((label, i) => ({ label, on: i === mean ? 'true' : 'false', pick: () => this.setState({ mean: i }) })),
+    freqs: ['30 phút', '1 giờ', '2 giờ'].map((label, i) => ({ label, on: i === fq ? 'true' : 'false', pick: () => this.setState({ fq: i }) }))
+  };
+}
+}
+</script>
+</body>
+</html>

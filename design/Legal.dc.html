@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Điều khoản và quyền riêng tư</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.lg-body{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.lg-toc{flex:1 1 240px;position:sticky;top:96px;display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge)}
+.lg-toc a{display:flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+.lg-art{flex:999 1 560px;min-width:0;max-width:760px;font-size:17px;line-height:28px}
+.lg-art h2{margin:32px 0 10px;font-size:24px;line-height:32px;font-weight:800}
+.lg-art p{margin:0 0 14px}
+.lg-ph{padding:14px 18px;border-radius:14px;border:2px dashed var(--line-strong);background:var(--surface-sunken);color:var(--ink-muted);font-size:15px;line-height:24px;margin:0 0 14px}
+</style>
+</helmet>
+<div class="w-page" data-theme="{{theme}}">
+<dc-import name="WebNav" active="none" hint-size="100%,73px"></dc-import>
+<main class="w-wrap" style="padding-top: 48px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 28px;">
+<header style="display: flex; flex-direction: column; gap: 14px;">
+<h1 class="w-h1" style="font-size: clamp(32px, 4.4vw, 48px);">{{docTitle}}</h1>
+<p class="t-sub" style="font-size: 15px;">Cập nhật lần cuối: [NGÀY CẬP NHẬT] · Áp dụng cho app iOS, Android và website Pass TOEIC</p>
+<div class="t-seg" role="tablist" aria-label="Văn bản" style="max-width: 480px;"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.on}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+</header>
+<div class="lg-body">
+<nav class="lg-toc" aria-label="Mục lục"><span class="t-over" style="padding: 0 8px 4px;">Mục lục</span><sc-for list="{{sections}}" as="s" hint-placeholder-count="6"><a href="#{{s.id}}">{{s.no}}. {{s.title}}</a></sc-for></nav>
+<article class="lg-art" role="tabpanel" aria-label="{{docTitle}}">
+<p class="lg-ph"><strong>Bản khung.</strong> Nội dung pháp lý cần được soạn hoặc rà soát bởi người có chuyên môn theo luật nơi bạn kinh doanh. Các đoạn trong ngoặc vuông là chỗ cần điền.</p>
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="6">
+<section id="{{s.id}}"><h2>{{s.no}}. {{s.title}}</h2><p>{{s.body}}</p></section>
+</sc-for>
+</article>
+</div>
+</main>
+<dc-import name="WebFooter" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"doc":{"editor":"enum","options":["terms","privacy"],"default":"terms"},"$preview":{"width":1440,"height":2800}}'>
+const DOCS = {
+  terms: { title: 'Điều khoản sử dụng', sections: [
+    ['gioi-thieu', 'Giới thiệu', 'Pass TOEIC do [TÊN CÔNG TY / CHỦ SỞ HỮU] cung cấp. Khi tạo tài khoản hoặc dùng dịch vụ, bạn đồng ý với các điều khoản này.'],
+    ['tai-khoan', 'Tài khoản', 'Bạn chịu trách nhiệm giữ an toàn mật khẩu và thông tin đăng nhập. [ĐIỀU KIỆN ĐỘ TUỔI, QUY ĐỊNH VỀ TÀI KHOẢN].'],
+    ['goi-tra-phi', 'Gói trả phí', 'Gói Plus tự gia hạn theo kỳ đã chọn cho đến khi bạn huỷ. [CHÍNH SÁCH THANH TOÁN, GIA HẠN VÀ HOÀN TIỀN].'],
+    ['noi-dung', 'Nội dung và bản quyền', 'Đề thi thử, giải thích và âm thanh trong Pass TOEIC thuộc quyền của [CHỦ SỞ HỮU]. TOEIC là nhãn hiệu đã đăng ký của ETS; Pass TOEIC không liên kết với ETS.'],
+    ['hanh-vi', 'Hành vi không được phép', '[CÁC HÀNH VI BỊ CẤM, VÍ DỤ: SAO CHÉP, PHÁT TÁN ĐỀ, CHIA SẺ TÀI KHOẢN].'],
+    ['trach-nhiem', 'Giới hạn trách nhiệm', 'Điểm trong Pass TOEIC là điểm ước tính để theo dõi tiến bộ, không thay thế điểm thi chính thức. [ĐIỀU KHOẢN GIỚI HẠN TRÁCH NHIỆM].'],
+    ['lien-he', 'Liên hệ', 'Mọi câu hỏi về điều khoản, vui lòng gửi tới [EMAIL HỖ TRỢ].']
+  ] },
+  privacy: { title: 'Chính sách quyền riêng tư', sections: [
+    ['du-lieu', 'Dữ liệu chúng mình thu thập', 'Email, tên hiển thị, kết quả bài làm, sổ từ và lịch ôn, thông tin thiết bị cơ bản. [DANH SÁCH ĐẦY ĐỦ].'],
+    ['muc-dich', 'Mục đích sử dụng', 'Đồng bộ tiến độ giữa các thiết bị, tính điểm ước tính, gợi ý Part cần luyện và gửi nhắc học nếu bạn bật.'],
+    ['luu-tru', 'Lưu trữ và bảo mật', 'Dữ liệu được lưu tại [NHÀ CUNG CẤP / KHU VỰC LƯU TRỮ]. [THỜI GIAN LƯU TRỮ VÀ BIỆN PHÁP BẢO MẬT].'],
+    ['chia-se', 'Chia sẻ với bên thứ ba', '[CÁC BÊN XỬ LÝ DỮ LIỆU: THANH TOÁN, PHÂN TÍCH, GỬI EMAIL].'],
+    ['quyen', 'Quyền của bạn', 'Bạn có thể xem, tải về hoặc xoá dữ liệu và tài khoản trong phần Cài đặt. [QUYỀN THEO LUẬT ÁP DỤNG].'],
+    ['cookie', 'Cookie', 'Website dùng cookie cần thiết để đăng nhập và cookie tuỳ chọn để phân tích. Bạn đổi lựa chọn ở nút "Cài đặt cookie" cuối trang.'],
+    ['lien-he-2', 'Liên hệ', 'Gửi yêu cầu về dữ liệu cá nhân tới [EMAIL BẢO MẬT DỮ LIỆU].']
+  ] }
+};
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.doc !== this.props.doc) this.setState({ doc: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const d = s.doc || this.props.doc || 'terms';
+  const doc = DOCS[d];
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    docTitle: doc.title,
+    tabs: [{ id: 'terms', label: 'Điều khoản sử dụng' }, { id: 'privacy', label: 'Quyền riêng tư' }].map((t) => ({ label: t.label, on: t.id === d ? 'true' : 'false', pick: () => this.setState({ doc: t.id }) })),
+    sections: doc.sections.map((x, i) => ({ id: x[0], no: i + 1, title: x[1], body: x[2] }))
+  };
+}
+}
+</script>
+</body>
+</html>

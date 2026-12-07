@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Học từ mới · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+<link rel="stylesheet" href="say.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="d-focus" data-theme="{{theme}}">
+<header class="m-head">
+<a href="VocabDesktop.dc.html" class="m-icon-btn" aria-label="Thoát bài học" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1;"><x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ học từ mới" value="{{prog}}" max="{{ 10 }}" value-text="{{progText}}"></x-import></div>
+<span class="t-num" style="font-size: 14px; font-weight: 800; color: var(--ink-muted);">{{progText}}</span>
+</header>
+
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ true }}">
+<main class="m-main">
+<div style="display: flex; gap: 8px;"><span class="t-tag t-tag-ai">Từ mới 3/10</span><span class="t-tag">Đi công tác</span></div>
+<section class="t-card" aria-label="Thẻ từ mới" style="gap: 16px; padding: 24px;">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; overflow-wrap: anywhere;"><span lang="en" style="font-size: 38px; line-height: 46px; font-weight: 800; letter-spacing: -0.02em;">reimburse</span><span style="font-size: 16px; color: var(--ink-muted);">động từ</span></div>
+<div class="say-row"><div class="say-pair" role="group" aria-label="Nghe phát âm"><button type="button" class="say {{ukCls}}" aria-label="Nghe giọng Anh (UK)" onClick="{{sayUK}}"><x-import component-from-global-scope="PassJlpt.Icon" name="volume" size="{{ 20 }}"></x-import><b>UK</b></button><button type="button" class="say {{usCls}}" aria-label="Nghe giọng Mỹ (US)" onClick="{{sayUS}}"><x-import component-from-global-scope="PassJlpt.Icon" name="volume" size="{{ 20 }}"></x-import><b>US</b></button></div><span lang="en" style="font-size: 16px; line-height: 22px; color: var(--ink-muted);">{{ipa}}</span></div>
+</div>
+<p style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 700;">hoàn trả (chi phí đã bỏ ra)</p>
+<div class="t-soft" style="padding: 14px 16px;">
+<span class="t-over">Ví dụ trong ngữ cảnh</span>
+<p lang="en" class="t-body">The company will <strong>reimburse</strong> employees for travel expenses within 30 days.</p>
+<p class="t-sub" style="font-size: 14px; line-height: 20px;">Công ty sẽ hoàn trả chi phí đi lại cho nhân viên trong vòng 30 ngày.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<span class="t-over">Họ từ</span>
+<div class="t-chips-wrap"><span class="t-tag t-tag-ai" lang="en" style="height: 30px; font-size: 13px;">reimbursement (n)</span><span class="t-tag t-tag-ai" lang="en" style="height: 30px; font-size: 13px;">reimbursable (adj)</span></div>
+</div>
+</section>
+</main>
+<footer class="m-foot">
+<x-import component-from-global-scope="PassJlpt.Button" variant="primary" size="lg" block="{{ true }}" on-click="{{toQuiz}}">Kiểm tra nhanh</x-import>
+</footer>
+</sc-if>
+
+<sc-if value="{{isQuiz}}" hint-placeholder-val="{{ false }}">
+<main class="m-main">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 class="t-h2">Chọn từ đúng để điền</h1>
+<p class="t-sub" style="font-size: 14px;">Giống dạng Part 5: chú ý vị trí trong câu.</p>
+</div>
+<section class="t-card" aria-label="Câu kiểm tra" style="gap: 16px; padding: 20px;">
+<p lang="en" style="margin: 0; font-size: 19px; line-height: 30px; font-weight: 500;">All staff will be <span class="to-blank" aria-label="chỗ trống"></span> for hotel costs once their receipts are approved.</p>
+<div role="radiogroup" aria-label="Các lựa chọn" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+<button type="button" role="radio" class="to-opt {{o.cls}}" aria-checked="{{o.checked}}" disabled="{{o.disabled}}" onClick="{{o.pick}}"><span class="to-letter" aria-hidden="true">{{o.l}}</span><span lang="en">{{o.text}}</span></button>
+</sc-for>
+</div>
+</section>
+</main>
+<x-import component-from-global-scope="PassJlpt.CheckBar" state="{{bar}}" can-check="{{canCheck}}" answer="reimbursed" answer-lang="en" explanation="Sau will be cần quá khứ phân từ để tạo câu bị động: will be reimbursed. Reimbursement là danh từ, không đứng sau will be ở nghĩa này." on-check="{{check}}" on-continue="{{toDone}}" sticky="{{ false }}"></x-import>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<main class="m-main" style="justify-content: center; align-items: center; text-align: center; gap: 16px;">
+<span aria-hidden="true" style="display: grid; place-items: center; width: 96px; height: 96px; border-radius: 9999px; background: var(--brand); color: var(--on-brand); box-shadow: 0 6px 0 var(--brand-ledge);"><x-import component-from-global-scope="PassJlpt.Icon" name="sparkle" size="{{ 44 }}"></x-import></span>
+<h1 class="t-h1">Xong 10 từ mới</h1>
+<p class="t-body" style="color: var(--ink-muted); max-width: 300px;">Đúng 8/10 câu kiểm tra. Các từ này sẽ quay lại để ôn sau 1 ngày.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-self: stretch;">
+<div class="t-soft" style="align-items: center; padding: 12px;"><strong class="t-num" style="font-size: 24px;">10</strong><span class="t-sub">Từ mới</span></div>
+<div class="t-soft" style="align-items: center; padding: 12px;"><strong class="t-num" style="font-size: 24px;">8/10</strong><span class="t-sub">Đúng</span></div>
+<div class="t-soft" style="align-items: center; padding: 12px;"><strong class="t-num" style="font-size: 24px;">7 phút</strong><span class="t-sub">Thời gian</span></div>
+</div>
+</main>
+<footer class="m-foot">
+<a href="VocabDesktop.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Xong</a>
+<a href="VocabLearnDesktop.dc.html" class="jp-btn jp-btn-ghost jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Học thêm 10 từ</a>
+</footer>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"step":{"editor":"enum","options":["card","quiz","done"],"default":"card"},"$preview":{"width":1440,"height":900}}'>
+const OPTS = ['reimbursed', 'reimbursement', 'reimbursing', 'reimburse'];
+const ANS = 0;
+const L = ['A', 'B', 'C', 'D'];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.step !== this.props.step) this.setState({ step: undefined, pick: null, bar: 'idle' }); }
+renderVals() {
+  const s = this.state || {};
+  const step = s.step || this.props.step || 'card';
+  const pick = s.pick != null ? s.pick : null;
+  const bar = s.bar || 'idle';
+  const rev = bar === 'correct' || bar === 'wrong';
+  const acc = s.acc || 'us';
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    isCard: step === 'card', isQuiz: step === 'quiz', isDone: step === 'done',
+    prog: step === 'done' ? 10 : 3, progText: step === 'done' ? '10/10' : '3/10',
+    ukCls: acc === 'uk' ? 'on' : '', usCls: acc === 'uk' ? '' : 'on', sayUK: () => this.setState({ acc: 'uk' }), sayUS: () => this.setState({ acc: 'us' }),
+    ipa: acc === 'uk' ? '/ˌriː.ɪmˈbɜːs/' : '/ˌriː.ɪmˈbɝːs/',
+    toQuiz: () => this.setState({ step: 'quiz', pick: null, bar: 'idle' }),
+    toDone: () => this.setState({ step: 'done' }),
+    opts: OPTS.map((t, i) => ({
+      l: L[i], text: t, disabled: rev, checked: i === pick ? 'true' : 'false',
+      cls: rev ? (i === ANS ? 'to-ok' : (i === pick ? 'to-bad' : 'to-mute')) : '',
+      pick: () => this.setState({ pick: i })
+    })),
+    bar, canCheck: pick != null,
+    check: () => this.setState({ bar: pick === ANS ? 'correct' : 'wrong' })
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@
 <title>Nghe chép chính tả</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
 <script src="ds/passjlpt/components/bundle.js"></script>
 </head>
@@ -42,7 +43,7 @@ a{color:var(--ai)}a:hover{color:var(--ai)}
 <button type="button" class="dc-mode" aria-pressed="false">Chép cả câu</button>
 </div>
 
-<x-import component-from-global-scope="PassJlpt.AudioPlayer" title="Part 2 · Câu 12" title-lang="vi" badge="Lần nghe 2" duration="{{ 6 }}" default-speed="{{ 0.85 }}"></x-import>
+<dc-import name="AudioBar" mode="practice" title="Part 2 · Câu 12" badge="Lần nghe 2" duration="{{ 6 }}" speed="{{ 0.75 }}" hint-size="100%,170px"></dc-import>
 
 <section aria-label="Câu cần điền" style="padding: 16px 20px; border-radius: 22px; background: var(--surface-raised); box-shadow: var(--ledge);">
 <p class="dc-line" lang="en">Where should I <label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Từ thứ nhất</span><input class="dc-in {{c1}}" value="{{w1}}" onChange="{{set1}}" autocomplete="off" spellcheck="false"></label> these <label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Từ thứ hai</span><input class="dc-in {{c2}}" value="{{w2}}" onChange="{{set2}}" autocomplete="off" spellcheck="false"></label> of printer paper?</p>

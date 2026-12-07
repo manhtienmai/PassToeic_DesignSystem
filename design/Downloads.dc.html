@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Học ngoại tuyến</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.dl-use{display:flex;height:14px;border-radius:9999px;overflow:hidden;background:var(--surface-sunken)}
+.dl-use i{display:block;height:100%}
+.dl-key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;line-height:18px;font-weight:700;color:var(--ink-muted)}
+.dl-key > span{display:inline-flex;align-items:center;gap:6px}
+.dl-key b{width:10px;height:10px;border-radius:9999px}
+.dl-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:2px solid var(--line)}
+.dl-row:first-of-type{border-top:0}
+.dl-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:#1d1b26}
+.dl-act{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:9999px;background:var(--surface-sunken);color:var(--ink);cursor:pointer}
+.dl-act.on{background:transparent;color:var(--correct)}
+.dl-prog{display:block;height:6px;margin-top:6px;border-radius:9999px;background:var(--surface-sunken);overflow:hidden}
+.dl-prog i{display:block;height:100%;border-radius:9999px;background:var(--ai)}
+</style>
+</helmet>
+<div class="m-frame ob" data-theme="{{theme}}">
+<header class="m-head">
+<a href="Account.dc.html" class="m-icon-btn" aria-label="Quay lại Tài khoản" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<h1 class="t-h2" style="flex-grow: 1;">Học ngoại tuyến</h1>
+</header>
+<main class="m-main" style="gap: 18px;">
+<section class="ob-card" aria-labelledby="dl-use" style="gap: 10px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="dl-use" class="t-h3">Đã dùng {{usedText}}</h2><span class="t-sub">Máy còn trống 18,2 GB</span></div>
+<div class="dl-use" aria-hidden="true"><i style="width: {{examW}}; background: var(--ob-sky);"></i><i style="width: {{audioW}}; background: var(--ob-violet);"></i></div>
+<div class="dl-key"><span><b style="background: var(--ob-sky);"></b>Đề thi {{examMb}} MB</span><span><b style="background: var(--ob-violet);"></b>Âm thanh từ vựng {{audioMb}} MB</span></div>
+</section>
+
+<sc-if value="{{isFree}}" hint-placeholder-val="{{ false }}">
+<a href="Paywall.dc.html" class="t-soft" style="flex-direction: row; align-items: center; gap: 12px; color: var(--ink); text-decoration: none;">
+<x-import component-from-global-scope="PassJlpt.Icon" name="crown" variant="duo" size="{{ 24 }}"></x-import>
+<span class="t-row-main"><strong style="font-size: 15px;">Gói Miễn phí tải được 1 đề</strong><span class="t-sub">Nâng Plus để tải mọi đề và âm thanh từ vựng.</span></span>
+<x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import>
+</a>
+</sc-if>
+
+<section class="ob-card" aria-label="Tuỳ chọn tải" style="gap: 14px;">
+<x-import component-from-global-scope="PassJlpt.Switch" label="Chỉ tải khi có Wi‑Fi" description="Tránh tốn dung lượng 4G." default-checked="{{ true }}"></x-import>
+<x-import component-from-global-scope="PassJlpt.Switch" label="Tự xoá đề đã làm xong sau 30 ngày" description="Kết quả và câu sai vẫn được giữ."></x-import>
+</section>
+
+<section aria-labelledby="dl-exams" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="dl-exams" class="t-over">Đề thi thử</h2>
+<div class="ob-card" style="gap: 0; padding: 4px 16px;">
+<sc-for list="{{exams}}" as="e" hint-placeholder-count="6">
+<div class="dl-row">
+<span class="dl-ic" style="background: var(--ob-sky);"><x-import component-from-global-scope="PassJlpt.Icon" name="exam" variant="duo" size="{{ 20 }}"></x-import></span>
+<span class="t-row-main"><strong style="font-size: 15px;">{{e.title}}</strong><span class="t-sub">{{e.sub}}</span><sc-if value="{{e.loading}}" hint-placeholder-val="{{ false }}"><span class="dl-prog" aria-hidden="true"><i style="width: {{e.pct}};"></i></span></sc-if></span>
+<button type="button" class="dl-act {{e.cls}}" aria-label="{{e.aria}}" onClick="{{e.act}}"><x-import component-from-global-scope="PassJlpt.Icon" name="{{e.icon}}" size="{{ 20 }}"></x-import></button>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="dl-audio" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="dl-audio" class="t-over">Âm thanh từ vựng</h2>
+<div class="ob-card" style="gap: 0; padding: 4px 16px;">
+<sc-for list="{{decks}}" as="e" hint-placeholder-count="5">
+<div class="dl-row">
+<span class="dl-ic" style="background: var(--ob-violet);"><x-import component-from-global-scope="PassJlpt.Icon" name="volume" variant="duo" size="{{ 20 }}"></x-import></span>
+<span class="t-row-main"><strong style="font-size: 15px;">{{e.title}}</strong><span class="t-sub">{{e.sub}}</span></span>
+<button type="button" class="dl-act {{e.cls}}" aria-label="{{e.aria}}" onClick="{{e.act}}"><x-import component-from-global-scope="PassJlpt.Icon" name="{{e.icon}}" size="{{ 20 }}"></x-import></button>
+</div>
+</sc-for>
+</div>
+</section>
+
+<p class="t-sub" style="display: flex; gap: 8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="wifi-off" size="{{ 18 }}"></x-import><span>Khi không có mạng, bài làm và tiến độ được lưu trên máy và tự đồng bộ khi có mạng trở lại.</span></p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"plan":{"editor":"enum","options":["plus","free"],"default":"plus"},"$preview":{"width":390,"height":844}}'>
+const EXAMS = [
+  { title: 'Đề 01', mb: 68, st: 'done' }, { title: 'Đề 02', mb: 70, st: 'done' }, { title: 'Đề 03', mb: 48, st: 'done' },
+  { title: 'Đề 04', mb: 71, st: 'loading', pct: 62 }, { title: 'Đề 05', mb: 72, st: 'none' }, { title: 'Đề 06 · mới', mb: 72, st: 'none' }
+];
+const DECKS = [
+  { title: 'Văn phòng · 120 từ', mb: 8, st: 'done' }, { title: 'Tài chính & ngân sách · 130 từ', mb: 9, st: 'done' }, { title: 'Đi công tác · 100 từ', mb: 11, st: 'done' },
+  { title: 'Nhân sự & tuyển dụng · 110 từ', mb: 9, st: 'none' }, { title: 'Marketing & bán hàng · 120 từ', mb: 9, st: 'none' }
+];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const free = this.props.plan === 'free';
+  const over = s.over || {};
+  const st = (k, d) => over[k] || d;
+  const row = (prefix) => (x, i) => {
+    const k = prefix + i;
+    let state = st(k, x.st);
+    if (free && prefix === 'e' && i > 0 && state === 'none') state = 'locked';
+    if (free && prefix === 'd' && state === 'none') state = 'locked';
+    const map = {
+      done: { icon: 'check-circle', cls: 'on', aria: 'Xoá bản tải của ' + x.title, sub: 'Đã tải · ' + x.mb + ' MB', next: 'none' },
+      loading: { icon: 'close', cls: '', aria: 'Huỷ tải ' + x.title, sub: 'Đang tải ' + (x.pct || 0) + '% · ' + Math.round(x.mb * (x.pct || 0) / 100) + '/' + x.mb + ' MB', next: 'none' },
+      none: { icon: 'download', cls: '', aria: 'Tải ' + x.title, sub: x.mb + ' MB', next: 'done' },
+      locked: { icon: 'lock', cls: '', aria: x.title + ' cần gói Plus', sub: x.mb + ' MB · cần Plus', next: 'locked' }
+    }[state];
+    return { title: x.title, sub: map.sub, icon: map.icon, cls: map.cls, aria: map.aria, loading: state === 'loading', pct: (x.pct || 0) + '%',
+      act: () => this.setState({ over: Object.assign({}, over, { [k]: map.next }) }), mb: x.mb, state };
+  };
+  const exams = EXAMS.map(row('e'));
+  const decks = DECKS.map(row('d'));
+  const examMb = exams.filter((x) => x.state === 'done').reduce((a, x) => a + x.mb, 0);
+  const audioMb = decks.filter((x) => x.state === 'done').reduce((a, x) => a + x.mb, 0);
+  const total = examMb + audioMb;
+  return {
+    theme: dark ? 'dark' : 'light', isFree: free,
+    exams, decks, examMb, audioMb, usedText: total + ' MB',
+    examW: (total ? Math.round(examMb / total * 100) : 0) + '%', audioW: (total ? 100 - Math.round(examMb / total * 100) : 0) + '%'
+  };
+}
+}
+</script>
+</body>
+</html>

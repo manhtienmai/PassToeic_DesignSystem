@@ -5,8 +5,10 @@
 <title>Ôn từ vựng TOEIC</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
 <script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="say.css">
 </head>
 <body>
 <x-dc>
@@ -16,7 +18,6 @@ body{margin:0}
 a{color:var(--ai)}a:hover{color:var(--ai)}
 .vr-card{box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:16px;padding:28px 24px;border-radius:22px;border:2px solid var(--line);background:var(--surface-raised);box-shadow:0 4px 0 var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .vr-pill{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:9999px;background:var(--surface-sunken);font-size:13px;font-weight:700;color:var(--ink-muted)}
-.vr-say{display:grid;place-items:center;width:48px;height:48px;border-radius:9999px;border:0;background:var(--ai-soft);color:var(--ai);cursor:pointer}
 .vr-dl{margin:0;display:flex;flex-direction:column;gap:12px}
 .vr-dl dt{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
 .vr-dl dd{margin:2px 0 0;font-size:15px;line-height:22px}
@@ -37,12 +38,9 @@ a{color:var(--ai)}a:hover{color:var(--ai)}
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 16px;">
-<div style="display: flex; align-items: flex-start; gap: 12px; padding: 24px 24px 0;">
-<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px;">
-<span lang="en" style="font-size: 40px; line-height: 48px; font-weight: 800; letter-spacing: -0.02em;">itinerary</span>
-<span style="font-size: 17px; line-height: 24px; color: var(--ink-muted);">/aɪˈtɪn.ə.rer.i/ · danh từ</span>
-</div>
-<button type="button" class="vr-say" aria-label="Nghe phát âm"><x-import component-from-global-scope="PassJlpt.Icon" name="volume" size="{{ 24 }}"></x-import></button>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 0;">
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; overflow-wrap: anywhere;"><span lang="en" style="font-size: 40px; line-height: 48px; font-weight: 800; letter-spacing: -0.02em;">itinerary</span><span style="font-size: 16px; color: var(--ink-muted);">danh từ</span></div>
+<div class="say-row"><div class="say-pair" role="group" aria-label="Nghe phát âm"><button type="button" class="say {{ukCls}}" aria-label="Nghe giọng Anh (UK)" onClick="{{sayUK}}"><x-import component-from-global-scope="PassJlpt.Icon" name="volume" size="{{ 20 }}"></x-import><b>UK</b></button><button type="button" class="say {{usCls}}" aria-label="Nghe giọng Mỹ (US)" onClick="{{sayUS}}"><x-import component-from-global-scope="PassJlpt.Icon" name="volume" size="{{ 20 }}"></x-import><b>US</b></button></div><span lang="en" style="font-size: 17px; line-height: 22px; color: var(--ink-muted);">{{ipa}}</span></div>
 </div>
 
 <sc-if value="{{front}}" hint-placeholder-val="{{ false }}">
@@ -83,7 +81,10 @@ componentDidUpdate(prev) { if ((prev && prev.flipped) !== this.props.flipped) th
 renderVals() {
   const s = this.state || {};
   const open = s.open !== undefined ? s.open : this.props.flipped !== false;
+  const acc = s.acc || 'us';
   return {
+    ukCls: acc === 'uk' ? 'on' : '', usCls: acc === 'uk' ? '' : 'on', sayUK: () => this.setState({ acc: 'uk' }), sayUS: () => this.setState({ acc: 'us' }),
+    ipa: acc === 'uk' ? '/aɪˈtɪn.ər.ər.i/' : '/aɪˈtɪn.ə.rer.i/',
     theme: this.props.dark ? 'dark' : 'light',
     front: !open, back: open,
     flip: () => this.setState({ open: true }),

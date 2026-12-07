@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Onboarding · Bật nhắc học</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.or-noti{display:flex;gap:10px;padding:12px;border-radius:18px;background:var(--surface-raised);color:var(--ink);box-shadow:0 6px 0 #1d1b2626}
+.or-noti-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--ob-sky);color:#1d1b26}
+.or-noti small{font-size:12px;line-height:16px;font-weight:700;color:var(--ink-muted)}
+.or-noti strong{font-size:14px;line-height:20px}
+.or-noti > div > span{font-size:14px;line-height:20px}
+.or-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.or-time{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px}
+.or-time b{font-size:22px;line-height:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.or-days{display:flex;gap:6px}
+.or-day{flex:1 1 0;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--surface-raised);color:var(--ink);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.or-day[aria-pressed="true"]{border-color:var(--hero-ledge);background:var(--hero);color:#1d1b26}
+</style>
+</helmet>
+<div class="m-frame ob ob-coral" data-theme="{{theme}}" style="--hero: var(--ob-sun);">
+<main class="m-main" style="padding: 0 0 20px; gap: 18px;">
+<section class="ob-hero" aria-label="Bật nhắc học" style="gap: 14px;">
+<div class="ob-top"><span style="flex-grow: 1;"></span><a href="Main.dc.html" class="ob-skip">Để sau</a></div>
+<div class="ob-head">
+<div class="ob-head-txt"><span class="ob-step">Gần xong rồi</span><h1 class="ob-title">Kumo nhắc bạn học lúc mấy giờ?</h1></div>
+<x-import component-from-global-scope="PassJlpt.Mascot" pose="point" mood="wink" size="{{ 112 }}" decorative="{{ true }}" shadow="{{ false }}"></x-import>
+</div>
+<div class="or-noti" aria-label="Xem trước thông báo">
+<span class="or-noti-ic" aria-hidden="true"><x-import component-from-global-scope="PassJlpt.Icon" name="target" weight="bold" size="{{ 20 }}"></x-import></span>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px;"><small>Pass TOEIC · {{time}}</small><strong>{{previewTitle}}</strong><span>Hôm nay: 10 câu Part 5 và 20 từ Văn phòng.</span></div>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 0 16px;">
+<section aria-labelledby="or-t" style="display: flex; flex-direction: column; gap: 10px;">
+<h2 id="or-t" class="t-h3">Chọn giờ</h2>
+<div class="or-times" role="radiogroup" aria-labelledby="or-t"><sc-for list="{{times}}" as="t" hint-placeholder-count="4"><button type="button" role="radio" class="ob-opt or-time" aria-checked="{{t.on}}" onClick="{{t.pick}}"><b>{{t.time}}</b><span class="t-sub">{{t.label}}</span></button></sc-for></div>
+</section>
+<section aria-labelledby="or-d" style="display: flex; flex-direction: column; gap: 10px;">
+<h2 id="or-d" class="t-h3">Những ngày</h2>
+<div class="or-days" role="group" aria-labelledby="or-d"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button type="button" class="or-day" aria-pressed="{{d.on}}" aria-label="{{d.full}}" onClick="{{d.pick}}">{{d.label}}</button></sc-for></div>
+</section>
+<section class="ob-card" style="padding: 14px 16px;">
+<x-import component-from-global-scope="PassJlpt.Switch" label="Nhắc giữ chuỗi lúc 21:30" description="Chỉ khi hôm đó bạn chưa học." default-checked="{{ true }}"></x-import>
+</section>
+</div>
+</main>
+<footer class="m-foot">
+<a href="Main.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Bật nhắc học</a>
+<p class="t-sub" style="text-align: center;">Điện thoại sẽ hỏi quyền gửi thông báo. Đổi giờ bất cứ lúc nào trong Cài đặt.</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const TIMES = [
+  { time: '06:30', label: 'Trên đường đi làm' }, { time: '12:15', label: 'Nghỉ trưa' },
+  { time: '20:00', label: 'Buổi tối' }, { time: '22:00', label: 'Trước khi ngủ' }
+];
+const DAYS = [['T2', 'Thứ hai'], ['T3', 'Thứ ba'], ['T4', 'Thứ tư'], ['T5', 'Thứ năm'], ['T6', 'Thứ sáu'], ['T7', 'Thứ bảy'], ['CN', 'Chủ nhật']];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const t = s.t != null ? s.t : 2;
+  const off = s.off || {};
+  return {
+    theme: dark ? 'dark' : 'light',
+    time: TIMES[t].time,
+    previewTitle: 'Kumo: 20 phút cho mục tiêu 750 nào!',
+    times: TIMES.map((x, i) => ({ time: x.time, label: x.label, on: i === t ? 'true' : 'false', pick: () => this.setState({ t: i }) })),
+    days: DAYS.map(([label, full], i) => ({ label, full, on: off[i] ? 'false' : 'true', pick: () => this.setState({ off: Object.assign({}, off, { [i]: !off[i] }) }) }))
+  };
+}
+}
+</script>
+</body>
+</html>

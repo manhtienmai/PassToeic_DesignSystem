@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tìm từ vựng · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.vs-hit{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:2px solid var(--line);color:var(--ink);text-decoration:none}
+.vs-hit:first-child{border-top:0}
+.vs-hit mark{background:var(--ai-soft);color:var(--ai);border-radius:4px;padding:0 1px}
+.vs-box{display:flex;flex-direction:column;padding:4px 16px;border-radius:22px;background:var(--surface-raised);box-shadow:var(--ledge)}
+.vs-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--surface-raised)}
+</style>
+</helmet>
+<div class="d-focus" data-theme="{{theme}}">
+<header class="m-head" style="padding-top: 14px;">
+<a href="VocabDesktop.dc.html" class="m-icon-btn" aria-label="Quay lại Từ vựng" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1;"><x-import component-from-global-scope="PassJlpt.TextField" label="Tra từ điển" hide-label="{{ true }}" leading-icon="search" placeholder="Tra từ điển Anh – Việt" value="{{q}}" on-change="{{onQ}}" auto-complete="off"></x-import></div>
+<sc-if value="{{hasQ}}" hint-placeholder-val="{{ true }}"><button type="button" class="t-link" onClick="{{clear}}">Xoá</button></sc-if>
+</header>
+
+<main class="m-main" style="gap: 18px;">
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="vs-recent" style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="vs-recent" class="t-h3">Tìm gần đây</h2><button type="button" class="t-link" style="min-height: 32px; font-size: 13px;">Xoá lịch sử</button></div>
+<div class="t-chips-wrap"><sc-for list="{{recent}}" as="r" hint-placeholder-count="4"><button type="button" class="t-chip" lang="en" onClick="{{r.go}}"><x-import component-from-global-scope="PassJlpt.Icon" name="clock" size="{{ 16 }}"></x-import>{{r.w}}</button></sc-for></div>
+</section>
+<section aria-labelledby="vs-hot" style="display: flex; flex-direction: column; gap: 10px;">
+<h2 id="vs-hot" class="t-h3">Hay gặp trong đề tuần này</h2>
+<div class="vs-box">
+<sc-for list="{{hot}}" as="h" hint-placeholder-count="4"><a class="vs-hit" href="DictionaryDesktop.dc.html"><span class="vs-ic" aria-hidden="true" style="background: {{h.bg}};"><x-import component-from-global-scope="PassJlpt.Icon" name="{{h.icon}}" variant="duo" weight="bold" size="{{ 20 }}"></x-import></span><span class="t-row-main"><strong lang="en">{{h.w}}</strong><span class="t-sub">{{h.vi}}</span></span><span class="t-sub">{{h.part}}</span></a></sc-for>
+</div>
+</section>
+<section class="t-soft" aria-label="Mẹo tìm" style="flex-direction: row; align-items: center; gap: 12px;"><x-import component-from-global-scope="PassJlpt.Sticker" name="lightbulb" size="{{ 48 }}"></x-import><p class="t-body" style="font-size: 14px; line-height: 20px;">Gõ cả tiếng Việt cũng được, ví dụ “hoá đơn” sẽ ra <span lang="en">invoice</span>, <span lang="en">receipt</span>, <span lang="en">bill</span>.</p></section>
+</sc-if>
+
+<sc-if value="{{hasResults}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="vs-dict" style="display: flex; flex-direction: column; gap: 8px;">
+<h2 id="vs-dict" class="t-over">Từ điển · {{dictCount}} kết quả</h2>
+<div class="vs-box">
+<sc-for list="{{dict}}" as="d" hint-placeholder-count="6"><a class="vs-hit" href="DictionaryDesktop.dc.html"><span class="t-row-main"><span style="display: flex; align-items: baseline; gap: 8px;"><strong lang="en"><mark>{{d.pre}}</mark>{{d.rest}}</strong><span class="t-sub">{{d.pos}}</span></span><span class="t-sub" style="font-size: 14px;">{{d.vi}}</span></span><sc-if value="{{d.hasTag}}" hint-placeholder-val="{{ false }}"><span class="t-tag {{d.tagCls}}">{{d.tag}}</span></sc-if><x-import component-from-global-scope="PassJlpt.Icon" name="forward" size="{{ 18 }}"></x-import></a></sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 32px 8px; text-align: center;">
+<x-import component-from-global-scope="PassJlpt.Sticker" name="chat" size="{{ 72 }}"></x-import>
+<h2 class="t-h2">Không tìm thấy “{{q}}”</h2>
+<p class="t-body" style="color: var(--ink-muted);">Có phải bạn muốn tìm:</p>
+<a href="DictionaryDesktop.dc.html" class="t-chip" lang="en" style="font-size: 16px;">accommodation</a>
+</section>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"state":{"editor":"enum","options":["empty","results","noResults"],"default":"results"},"$preview":{"width":1440,"height":900}}'>
+const DICT = [
+  { w: 'account', pos: 'n, v', vi: 'tài khoản; khách hàng; account for: chiếm, giải thích' },
+  { w: 'accountant', pos: 'n', vi: 'kế toán viên' },
+  { w: 'accounting', pos: 'n', vi: 'công việc kế toán' },
+  { w: 'accommodate', pos: 'v', vi: 'có đủ chỗ cho; đáp ứng' },
+  { w: 'accommodation', pos: 'n', vi: 'chỗ ở' },
+  { w: 'accompany', pos: 'v', vi: 'đi cùng; kèm theo' },
+  { w: 'accomplish', pos: 'v', vi: 'hoàn thành' },
+  { w: 'accordingly', pos: 'adv', vi: 'theo đó; vì vậy' },
+  { w: 'accurate', pos: 'adj', vi: 'chính xác' },
+  { w: 'access', pos: 'n, v', vi: 'quyền truy cập; truy cập' },
+  { w: 'invoice', pos: 'n', vi: 'hoá đơn' },
+  { w: 'receipt', pos: 'n', vi: 'biên lai, hoá đơn' },
+  { w: 'reimburse', pos: 'v', vi: 'hoàn trả (chi phí)' }
+];
+const MINE = {
+  accommodation: ['Đã thuộc', 't-tag-ok'],
+  accountant: ['Đang học', 't-tag-ai'],
+  invoice: ['Đã lưu', ''],
+  reimburse: ['Đã lưu', '']
+};
+const HOT = [
+  { w: 'invoice', vi: 'hoá đơn', part: 'Part 7', icon: 'receipt', bg: 'var(--chart-3)' },
+  { w: 'postpone', vi: 'hoãn lại', part: 'Part 3', icon: 'calendar', bg: 'var(--chart-4)' },
+  { w: 'reimburse', vi: 'hoàn trả', part: 'Part 5', icon: 'card', bg: 'var(--chart-1)' },
+  { w: 'itinerary', vi: 'lịch trình', part: 'Part 4', icon: 'globe', bg: 'var(--chart-5)' }
+];
+const norm = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+const hit = (it, q) => { const n = norm(q); return norm(it.w).indexOf(n) === 0 || norm(it.vi).indexOf(n) >= 0; };
+const split = (w, q) => norm(w).indexOf(norm(q)) === 0 ? { pre: w.slice(0, q.length), rest: w.slice(q.length) } : { pre: '', rest: w };
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && prev.state !== this.props.state) this.setState({ q: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const st = this.props.state || 'results';
+  const q = s.q !== undefined ? s.q : (st === 'results' ? 'acc' : st === 'noResults' ? 'acomodation' : '');
+  const has = q.trim().length > 0;
+  const dict = has ? DICT.filter((d) => hit(d, q.trim())) : [];
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    q, hasQ: has,
+    onQ: (v) => this.setState({ q: typeof v === 'string' ? v : (v && v.target ? v.target.value : '') }),
+    clear: () => this.setState({ q: '' }),
+    isEmpty: !has, hasResults: has && dict.length > 0, noResults: has && dict.length === 0,
+    recent: ['itinerary', 'comply', 'tentative', 'invoice'].map((w) => ({ w, go: () => this.setState({ q: w }) })),
+    hot: HOT,
+    dictCount: dict.length,
+    dict: dict.map((d) => { const t = MINE[d.w]; return Object.assign({}, d, split(d.w, q.trim()), { hasTag: !!t, tag: t ? t[0] : '', tagCls: t ? t[1] : '' }); })
+  };
+}
+}
+</script>
+</body>
+</html>

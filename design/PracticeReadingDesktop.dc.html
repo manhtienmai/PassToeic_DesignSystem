@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Luyện đọc Part 6–7 · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.pr-cols{display:flex;flex-direction:column;gap:16px}
+.pr-wide .pr-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.pr-wide .pr-cols > section:first-child{position:sticky;top:16px}
+.d-focus.pr-wide main{max-width:1180px}
+.d-focus.pr-wide header.m-head,.d-focus.pr-wide footer.m-foot{padding-left:max(24px,calc(50% - 566px)) !important;padding-right:max(24px,calc(50% - 566px)) !important}
+.pr-timer{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9999px;background:var(--surface-raised);box-shadow:var(--ledge);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.pr-timer.over{color:var(--wrong)}
+.pr-doc{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:var(--surface-raised);box-shadow:var(--ledge);font-size:16px;line-height:26px}
+.pr-meta{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:2px solid var(--line);font-size:13px;line-height:18px;color:var(--ink-muted)}
+.pr-doc p{margin:0}
+.pr-ev{border-radius:6px;padding:1px 2px;background:var(--ai-soft);box-shadow:0 0 0 2px var(--ai-soft);border-bottom:2px solid var(--ai)}
+.pr-blank{display:inline-flex;align-items:center;min-width:64px;height:28px;padding:0 8px;border-radius:8px;border:2px dashed var(--line-strong);font-size:14px;font-weight:800;color:var(--ink-muted);vertical-align:baseline}
+.pr-blank.fill{border-style:solid;border-color:var(--ai);color:var(--ai)}
+.pr-blank.ok{border-style:solid;border-color:var(--correct);background:var(--correct-soft);color:var(--correct)}
+.pr-blank.bad{border-style:solid;border-color:var(--wrong);background:var(--wrong-soft);color:var(--wrong)}
+.pr-tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:22px}
+.pr-tbl td{padding:6px 0;border-top:2px solid var(--line)}
+.pr-tbl tr:first-child td{border-top:0}
+.pr-tbl td:first-child{width:64px;font-weight:800;font-variant-numeric:tabular-nums}
+.pr-q{display:flex;flex-direction:column;gap:10px}
+.pr-q h3{margin:0;font-size:16px;line-height:23px;font-weight:700}
+.pr-why{display:flex;gap:8px;padding:10px 12px;border-radius:14px;background:var(--surface-sunken);font-size:14px;line-height:20px}
+</style>
+</helmet>
+<div class="d-focus ob {{wideCls}}" data-theme="{{theme}}">
+<header class="m-head">
+<a href="PracticeHubDesktop.dc.html" class="m-icon-btn" aria-label="Thoát luyện tập" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1;"><x-import component-from-global-scope="PassJlpt.ProgressBar" label="Tiến độ" value="{{ 2 }}" max="{{ 6 }}" value-text="2/6 đoạn"></x-import></div>
+<a href="PartTipsDesktop.dc.html" class="m-icon-btn" aria-label="Mẹo Part {{part}}"><x-import component-from-global-scope="PassJlpt.Icon" name="lightbulb" size="{{ 22 }}"></x-import></a>
+</header>
+<main class="m-main" style="gap: 16px;">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><span class="t-tag t-tag-ai">Part {{part}} · {{partName}}</span><span class="t-sub" style="flex-grow: 1;">{{qLabel}}</span><span class="pr-timer {{timerCls}}" role="timer" aria-label="Thời gian {{timer}}, mục tiêu {{target}}"><x-import component-from-global-scope="PassJlpt.Icon" name="clock" size="{{ 16 }}"></x-import>{{timer}} / {{target}}</span></div>
+
+<div class="pr-cols">
+<section aria-label="Bài đọc" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-if value="{{hasTabs}}" hint-placeholder-val="{{ true }}"><div class="t-seg" role="group" aria-label="Chọn văn bản"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></sc-if>
+<article class="pr-doc" lang="en">
+<div class="pr-meta"><sc-for list="{{doc.meta}}" as="m" hint-placeholder-count="3"><span>{{m}}</span></sc-for></div>
+<sc-for list="{{doc.paras}}" as="p" hint-placeholder-count="3">
+<p><sc-for list="{{p}}" as="g" hint-placeholder-count="3"><sc-if value="{{g.isText}}" hint-placeholder-val="{{ true }}"><span class="{{g.cls}}">{{g.t}}</span></sc-if><sc-if value="{{g.isBlank}}" hint-placeholder-val="{{ false }}"> <span class="pr-blank {{g.cls}}" aria-label="Chỗ trống {{g.no}}">{{g.label}}</span> </sc-if></sc-for></p>
+</sc-for>
+<sc-if value="{{doc.hasTable}}" hint-placeholder-val="{{ false }}"><table class="pr-tbl"><tbody><sc-for list="{{doc.rows}}" as="r" hint-placeholder-count="5"><tr><td class="{{r.cls}}">{{r.time}}</td><td class="{{r.cls}}">{{r.what}}</td></tr></sc-for></tbody></table></sc-if>
+</article>
+</section>
+
+<section aria-label="Câu hỏi" style="display: flex; flex-direction: column; gap: 18px;">
+<sc-for list="{{questions}}" as="q" hint-placeholder-count="3">
+<div class="pr-q">
+<h3><span class="t-num">{{q.no}}.</span> <span lang="en">{{q.text}}</span></h3>
+<div role="radiogroup" aria-label="Câu {{q.no}}" style="display: flex; flex-direction: column; gap: 8px;"><sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4"><button type="button" role="radio" class="to-opt {{o.cls}}" aria-checked="{{o.checked}}" disabled="{{o.disabled}}" onClick="{{o.pick}}"><span class="to-letter" aria-hidden="true">{{o.l}}</span><span lang="en">{{o.t}}</span></button></sc-for></div>
+<sc-if value="{{q.showWhy}}" hint-placeholder-val="{{ false }}"><div class="pr-why"><x-import component-from-global-scope="PassJlpt.Icon" name="{{q.icon}}" size="{{ 18 }}"></x-import><span>{{q.why}}</span></div></sc-if>
+</div>
+</sc-for>
+</section>
+</div>
+</main>
+<footer class="m-foot">
+<sc-if value="{{answering}}" hint-placeholder-val="{{ false }}"><button type="button" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" disabled="{{cannotCheck}}" onClick="{{check}}">Kiểm tra</button></sc-if>
+<sc-if value="{{checked}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 10px;"><strong style="flex-grow: 1; font-size: 16px;">Đúng {{score}} · {{timer}}</strong><a href="AskQuestion.dc.html" class="t-link" style="font-size: 15px;">Hỏi thêm về câu này</a></div>
+<a href="LessonCompleteDesktop.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Đoạn tiếp</a>
+</sc-if>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"part":{"editor":"enum","options":["6","7"],"default":"7"},"state":{"editor":"enum","options":["answer","checked"],"default":"checked"},"wide":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":900}}'>
+/* đoạn văn: mảng câu; mỗi câu [text, các câu hỏi lấy làm bằng chứng] hoặc {blank: chỉ số câu hỏi} */
+const P7 = {
+  name: 'Đọc hiểu · hai văn bản', q: 'Câu 176–178', target: '03:00', timer: '02:40',
+  docs: [
+    { label: 'Email', meta: ['From: Rachel Kim, Northfield Conference Center', 'To: Daniel Ortiz', 'Subject: Your booking on May 14'], paras: [
+      [['Dear Mr. Ortiz, ', []], ["Thank you for reserving the Maple Room for your team's workshop on May 14. ", [0]], ['As requested, we will provide a projector and lunch for 25 people.', []]],
+      [['Please note that the Maple Room will be unavailable until 10 a.m. because of a scheduled cleaning. ', [1]], ['If you need to start earlier, the Cedar Room is free all morning at the same rate.', []]],
+      [['Kindly confirm your final headcount by May 7. ', [2]], ['Best regards, Rachel Kim', []]]
+    ] },
+    { label: 'Lịch trình', meta: ['Northfield Conference Center', 'Team workshop · May 14', 'Organizer: Daniel Ortiz'], rows: [['9:30', 'Registration', [1]], ['10:00', 'Opening talk · Daniel Ortiz', []], ['11:00', 'Team exercise', []], ['12:30', 'Lunch', []], ['14:00', 'Wrap-up', []]] }
+  ],
+  qs: [
+    { no: 176, text: 'Why did Ms. Kim write the email?', opts: ['To confirm a reservation', 'To request a payment', 'To advertise a new room', 'To cancel an event'], ans: 0, pick: 0, why: 'Câu đầu "Thank you for reserving..." cho biết mục đích: xác nhận đặt phòng.' },
+    { no: 177, text: 'What is suggested about the workshop?', opts: ['It will end before lunch.', 'Its registration begins before the Maple Room is available.', 'Lunch will be served to 30 people.', 'Mr. Ortiz will not give a talk.'], ans: 1, pick: 2, why: 'Câu cần ghép hai văn bản: email nói phòng Maple chỉ dùng được từ 10 giờ, lịch trình ghi đăng ký lúc 9:30. Bữa trưa cho 25 người, không phải 30.' },
+    { no: 178, text: 'By when should Mr. Ortiz confirm the number of attendees?', opts: ['May 7', 'May 10', 'May 14', 'May 25'], ans: 0, pick: 0, why: '"final headcount" được nói lại thành "the number of attendees". May 14 là ngày hội thảo, 25 là số suất ăn.' }
+  ]
+};
+const P6 = {
+  name: 'Điền đoạn văn', q: 'Câu 131–134', target: '02:00', timer: '02:25',
+  docs: [{ label: 'Thông báo', meta: ['To: All staff', 'From: Facilities team', 'Subject: Parking lot repairs'], paras: [
+    [['Starting next Monday, the employee parking lot will be ', []], { b: 0 }, [' for repaving. ', []], { b: 1 }, [', staff are asked to use the public garage on Elm Street.', []]],
+    [['Parking fees there will be ', []], { b: 2 }, [' by the company. ', []], { b: 3 }, [' Thank you for your patience.', []]]
+  ] }],
+  qs: [
+    { no: 131, text: 'Chỗ trống 131', opts: ['close', 'closing', 'closed', 'closes'], ans: 2, pick: 2, why: '"will be + V3" là bị động: bãi xe "được đóng", nên chọn closed.' },
+    { no: 132, text: 'Chỗ trống 132', opts: ['However', 'In the meantime', 'Otherwise', 'For example'], ans: 1, pick: 0, why: 'Câu sau nói việc làm trong lúc chờ sửa, nên cần "In the meantime". "However" chỉ đúng khi hai ý đối lập.' },
+    { no: 133, text: 'Chỗ trống 133', opts: ['reimbursed', 'reimbursing', 'reimburse', 'reimbursement'], ans: 0, pick: 0, why: 'Lại là "will be + V3": phí gửi xe "được công ty hoàn trả".' },
+    { no: 134, text: 'Chọn câu điền vào chỗ trống 134', opts: ['The garage offers monthly passes.', 'Please keep your receipts and submit them to Human Resources.', 'The new lot will have electric charging stations.', 'Elm Street is closed to traffic on weekends.'], ans: 1, pick: 1, why: 'Câu trước nói công ty hoàn trả phí, nên câu tiếp hợp lý là hướng dẫn giữ hoá đơn để được hoàn tiền.' }
+  ]
+};
+const LET = ['A', 'B', 'C', 'D'];
+class Component extends DCLogic {
+componentDidUpdate(prev) { if (prev && (prev.part !== this.props.part || prev.state !== this.props.state)) this.setState({ picks: undefined, checked: undefined, doc: undefined }); }
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const wide = this.props.wide === true || this.props.wide === 'true';
+  const part = String(this.props.part || '7');
+  const D = part === '6' ? P6 : P7;
+  const propChecked = (this.props.state || 'checked') === 'checked';
+  const checked = s.checked !== undefined ? s.checked : propChecked;
+  const picks = s.picks || (propChecked ? D.qs.map((q) => q.pick) : D.qs.map(() => null));
+  const di = Math.min(s.doc || 0, D.docs.length - 1);
+  const doc = D.docs[di];
+  const evCls = (ev) => (checked && ev && ev.length ? 'pr-ev' : '');
+  const paras = (doc.paras || []).map((p) => p.map((g) => {
+    if (g.b !== undefined) {
+      const q = D.qs[g.b]; const pk = picks[g.b];
+      const label = checked ? q.opts[q.ans] : (pk != null ? q.opts[pk] : '[' + q.no + ']');
+      const cls = checked ? (pk === q.ans ? 'ok' : 'bad') : (pk != null ? 'fill' : '');
+      return { isText: false, isBlank: true, no: q.no, label: q.ans >= 0 && q.opts[q.ans].length > 24 && checked ? '[' + q.no + ']' : label, cls, t: '' };
+    }
+    return { isText: true, isBlank: false, t: g[0], cls: evCls(g[1]) };
+  }));
+  const right = D.qs.filter((q, i) => picks[i] === q.ans).length;
+  return {
+    theme: dark ? 'dark' : 'light', wideCls: wide ? 'pr-wide' : '',
+    part, partName: D.name, qLabel: D.q, target: D.target, timer: D.timer, timerCls: D.timer > D.target ? 'over' : '',
+    hasTabs: D.docs.length > 1,
+    tabs: D.docs.map((d, i) => ({ label: d.label, on: i === di ? 'true' : 'false', pick: () => this.setState({ doc: i }) })),
+    doc: { meta: doc.meta, paras, hasTable: !!doc.rows, rows: (doc.rows || []).map(([time, what, ev]) => ({ time, what, cls: evCls(ev) })) },
+    questions: D.qs.map((q, qi) => ({
+      no: q.no, text: q.text, showWhy: checked, why: q.why, icon: picks[qi] === q.ans ? 'check-circle' : 'lightbulb',
+      opts: q.opts.map((t, oi) => ({ l: LET[oi], t, checked: picks[qi] === oi ? 'true' : 'false', disabled: checked,
+        cls: checked ? (oi === q.ans ? 'to-ok' : (picks[qi] === oi ? 'to-bad' : 'to-mute')) : '',
+        pick: () => { const np = picks.slice(); np[qi] = oi; this.setState({ picks: np }); } }))
+    })),
+    answering: !checked, checked, cannotCheck: picks.some((p) => p == null),
+    check: () => this.setState({ checked: true, picks }),
+    score: right + '/' + D.qs.length
+  };
+}
+}
+</script>
+</body>
+</html>

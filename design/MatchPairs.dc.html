@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ghép cặp nhanh</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="m-frame" data-theme="{{theme}}">
+<header class="m-head">
+<a href="Vocab.dc.html" class="m-icon-btn" aria-label="Thoát trò chơi" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="close" size="{{ 22 }}"></x-import></a>
+<div style="flex-grow: 1; display: flex; flex-direction: column;">
+<span style="font-size: 15px; line-height: 20px; font-weight: 700;">Ghép cặp nhanh</span>
+<span class="t-sub">Vòng {{round}}/3 · Đi công tác &amp; tài chính</span>
+</div>
+<span role="timer" class="t-tag t-tag-ai t-num" style="height: 36px; padding: 0 12px; font-size: 15px; border-radius: 9999px;"><x-import component-from-global-scope="PassJlpt.Icon" name="timer" size="{{ 16 }}"></x-import>0:{{secs}}</span>
+</header>
+
+<main class="m-main" style="gap: 16px;">
+<div style="display: flex; align-items: center; justify-content: space-between;">
+<p class="t-body" style="color: var(--ink-muted);">Chạm một từ rồi chạm nghĩa của nó.</p>
+<span class="t-tag t-tag-ai t-num"><x-import component-from-global-scope="PassJlpt.Icon" name="bolt" size="{{ 14 }}"></x-import>{{score}} điểm</span>
+</div>
+<sc-if value="{{playing}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="PassJlpt.MatchTiles" left="{{left}}" right="{{right}}" pairs="{{pairs}}" left-label="Từ tiếng Anh" right-label="Nghĩa" default-matched="{{matched}}" on-match="{{onMatch}}" on-complete="{{onDone}}"></x-import>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<section class="t-card" style="align-items: center; text-align: center; padding: 28px 20px;">
+<span aria-hidden="true" style="display: grid; place-items: center; width: 80px; height: 80px; border-radius: 9999px; background: var(--yuzu); color: var(--on-yuzu); box-shadow: 0 5px 0 var(--yuzu-ledge);"><x-import component-from-global-scope="PassJlpt.Icon" name="trophy" size="{{ 38 }}"></x-import></span>
+<h1 class="t-h2">Ghép xong 6/6 cặp</h1>
+<p class="t-body" style="color: var(--ink-muted);">Sai 1 lần ở <span lang="en">tentative</span>. Từ này được thêm vào lượt ôn ngày mai.</p>
+</section>
+</sc-if>
+</main>
+
+<footer class="m-foot" style="flex-direction: row;">
+<a href="Vocab.dc.html" class="jp-btn jp-btn-secondary jp-btn-block" style="flex: 1 1 0; text-decoration: none; box-sizing: border-box;">Kết thúc</a>
+<x-import component-from-global-scope="PassJlpt.Button" variant="primary" block="{{ true }}" style="flex: 1 1 0;" on-click="{{again}}">Vòng tiếp</x-import>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const LEFT = [
+  { id: 'a', text: 'postpone' }, { id: 'b', text: 'invoice' }, { id: 'c', text: 'itinerary' },
+  { id: 'd', text: 'reimburse' }, { id: 'e', text: 'tentative' }, { id: 'f', text: 'comply' }
+];
+const RIGHT = [
+  { id: 'r5', text: 'tạm thời', lang: 'vi' }, { id: 'r3', text: 'lịch trình', lang: 'vi' }, { id: 'r6', text: 'tuân thủ', lang: 'vi' },
+  { id: 'r1', text: 'hoãn lại', lang: 'vi' }, { id: 'r4', text: 'hoàn trả', lang: 'vi' }, { id: 'r2', text: 'hoá đơn', lang: 'vi' }
+];
+const PAIRS = { a: 'r1', b: 'r2', c: 'r3', d: 'r4', e: 'r5', f: 'r6' };
+class Component extends DCLogic {
+componentDidMount() { this.iv = setInterval(() => { const s = this.state || {}; const t = s.t != null ? s.t : 42; if (!s.done && t > 0) this.setState({ t: t - 1 }); }, 1000); }
+componentWillUnmount() { clearInterval(this.iv); }
+renderVals() {
+  const s = this.state || {};
+  const t = s.t != null ? s.t : 42;
+  const score = s.score != null ? s.score : 20;
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    round: s.round || 2,
+    secs: String(t).padStart(2, '0'),
+    score,
+    left: LEFT, right: RIGHT, pairs: PAIRS,
+    matched: ['a', 'b'],
+    playing: !s.done, done: !!s.done,
+    onMatch: (ok) => this.setState({ score: Math.max(0, score + (ok ? 10 : -5)) }),
+    onDone: () => this.setState({ done: true }),
+    again: () => this.setState({ done: false, t: 60, round: Math.min(3, (s.round || 2) + 1), key: (s.key || 0) + 1 })
+  };
+}
+}
+</script>
+</body>
+</html>

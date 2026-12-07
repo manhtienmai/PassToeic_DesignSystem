@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sổ từ của tôi</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.nb-dots{display:inline-flex;gap:3px}
+.nb-dots i{width:8px;height:8px;border-radius:9999px;background:var(--line)}
+.nb-dots i.on{background:var(--ai)}
+.nb-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.nb-list > li + li{border-top:1px solid color-mix(in srgb, var(--line-strong) 35%, transparent)}
+.nb-list .t-row{border-top:0;padding:14px 0}
+</style>
+</helmet>
+<div class="m-frame" data-theme="{{theme}}">
+<header class="m-head">
+<a href="Vocab.dc.html" class="m-icon-btn" aria-label="Quay lại Từ vựng" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<h1 class="t-h2" style="flex-grow: 1;">Sổ từ của tôi</h1>
+<button type="button" class="m-icon-btn" aria-label="Sắp xếp"><x-import component-from-global-scope="PassJlpt.Icon" name="sort" size="{{ 22 }}"></x-import></button>
+</header>
+
+<main class="m-main" style="gap: 14px;">
+<x-import component-from-global-scope="PassJlpt.TextField" label="Tìm trong sổ từ" hide-label="{{ true }}" leading-icon="search" placeholder="Tìm từ hoặc nghĩa" value="{{q}}" on-change="{{onQ}}"></x-import>
+<div class="t-chips" role="group" aria-label="Lọc từ">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" class="t-chip" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}} <span class="t-num" style="opacity: .75;">{{f.n}}</span></button>
+</sc-for>
+</div>
+
+<ul class="nb-list" aria-label="Danh sách từ">
+<sc-for list="{{words}}" as="w" hint-placeholder-count="7">
+<li><a class="t-row" href="WordDetail.dc.html">
+<span class="t-row-main">
+<span style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;"><strong lang="en">{{w.en}}</strong><span class="t-sub">{{w.pos}}</span></span>
+<span style="font-size: 14px; line-height: 20px;">{{w.vi}}</span>
+<span class="t-sub" style="display: inline-flex; align-items: center; gap: 6px;"><x-import component-from-global-scope="PassJlpt.Icon" name="{{w.srcIcon}}" size="{{ 14 }}"></x-import>{{w.src}}</span>
+</span>
+<span class="nb-dots" role="img" aria-label="{{w.level}}"><i class="{{w.d1}}"></i><i class="{{w.d2}}"></i><i class="{{w.d3}}"></i></span>
+</a></li>
+</sc-for>
+</ul>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p class="t-sub" style="text-align: center; padding: 24px 0;">Không có từ nào khớp. Thử từ khoá khác.</p></sc-if>
+</main>
+
+<footer class="m-foot">
+<a href="VocabReview.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">Ôn 24 từ chưa thuộc</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const WORDS = [
+  { en: 'comply with', pos: 'v', vi: 'tuân thủ', from: 'wrong', src: 'Câu sai · Đề 05 câu 118', lv: 1 },
+  { en: 'reimburse', pos: 'v', vi: 'hoàn trả (chi phí)', from: 'wrong', src: 'Câu sai · Đề 04 câu 152', lv: 1 },
+  { en: 'tentative', pos: 'adj', vi: 'tạm thời, chưa chốt', from: 'saved', src: 'Tự lưu · Part 3', lv: 2 },
+  { en: 'itinerary', pos: 'n', vi: 'lịch trình', from: 'saved', src: 'Tự lưu · Đi công tác', lv: 3 },
+  { en: 'in advance', pos: 'adv', vi: 'trước, sớm hơn', from: 'wrong', src: 'Câu sai · Đề 05 câu 64', lv: 2 },
+  { en: 'invoice', pos: 'n', vi: 'hoá đơn', from: 'saved', src: 'Tự lưu · Tài chính', lv: 3 },
+  { en: 'postpone', pos: 'v', vi: 'hoãn lại', from: 'wrong', src: 'Câu sai · Đề 03 câu 33', lv: 1 },
+  { en: 'launch', pos: 'n, v', vi: 'ra mắt (sản phẩm)', from: 'wrong', src: 'Câu sai · Đề 05 câu 62', lv: 2 }
+];
+const LV = ['', 'Mới học', 'Đang nhớ', 'Đã thuộc'];
+const norm = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const f = s.f || 'all';
+  const q = s.q || '';
+  const FILTERS = [
+    { id: 'all', label: 'Tất cả', n: 86 }, { id: 'wrong', label: 'Từ câu sai', n: 31 },
+    { id: 'saved', label: 'Tự lưu', n: 55 }, { id: 'new', label: 'Chưa thuộc', n: 24 }
+  ];
+  const list = WORDS.filter((w) => (f === 'all' || (f === 'new' ? w.lv < 3 : w.from === f)) && (!q || norm(w.en + ' ' + w.vi).indexOf(norm(q)) >= 0));
+  return {
+    theme: this.props.dark ? 'dark' : 'light',
+    q, onQ: (v) => this.setState({ q: typeof v === 'string' ? v : (v && v.target ? v.target.value : '') }),
+    filters: FILTERS.map((x) => ({ label: x.label, n: x.n, on: x.id === f ? 'true' : 'false', pick: () => this.setState({ f: x.id }) })),
+    words: list.map((w) => ({
+      en: w.en, pos: w.pos, vi: w.vi, src: w.src,
+      srcIcon: w.from === 'wrong' ? 'x-circle' : 'bookmark',
+      level: 'Mức nhớ: ' + LV[w.lv],
+      d1: w.lv >= 1 ? 'on' : '', d2: w.lv >= 2 ? 'on' : '', d3: w.lv >= 3 ? 'on' : ''
+    })),
+    empty: list.length === 0
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thi theo phần · Desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/passjlpt/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="ds/passjlpt/components/bundle.css">
+<script src="ds/passjlpt/components/bundle.js"></script>
+<link rel="stylesheet" href="toeic.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.st-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;color:#1d1b26;box-shadow:inset 0 -3px 0 #00000024}
+.st-facts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.st-facts span{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:9999px;background:var(--surface-sunken);font-size:12px;font-weight:800;color:var(--ink)}
+.st-plan{display:flex;height:36px;border-radius:12px;overflow:hidden;font-size:12px;font-weight:800;color:#1d1b26}
+.st-plan span{display:grid;place-items:center;min-width:0;white-space:nowrap}
+</style>
+</helmet>
+<div class="d-focus ob ob-sky" data-theme="{{theme}}">
+<header class="m-head">
+<a href="ExamListDesktop.dc.html" class="m-icon-btn" aria-label="Quay lại Đề thi" style="margin-left: -8px;"><x-import component-from-global-scope="PassJlpt.Icon" name="back" size="{{ 22 }}"></x-import></a>
+<h1 class="t-h2" style="flex-grow: 1;">Thi theo phần</h1>
+</header>
+<main class="m-main" style="gap: 16px;">
+<div style="display: flex; gap: 8px;" role="group" aria-label="Chọn đề"><sc-for list="{{sets}}" as="d" hint-placeholder-count="3"><button type="button" class="ob-chip" aria-pressed="{{d.on}}" onClick="{{d.pick}}">{{d.label}}</button></sc-for></div>
+
+<div role="radiogroup" aria-label="Chọn phần thi" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="5">
+<button type="button" role="radio" class="ob-opt" aria-checked="{{m.on}}" onClick="{{m.pick}}" style="align-items: flex-start;">
+<span class="st-ic" style="background: {{m.bg}};"><x-import component-from-global-scope="PassJlpt.Icon" name="{{m.icon}}" variant="duo" weight="bold" size="{{ 22 }}"></x-import></span>
+<span class="ob-opt-main"><strong>{{m.title}}</strong><span>{{m.desc}}</span><span class="st-facts"><sc-for list="{{m.facts}}" as="f" hint-placeholder-count="2"><span>{{f}}</span></sc-for></span></span>
+<span class="ob-radio" aria-hidden="true"><sc-if value="{{m.sel}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="PassJlpt.Icon" name="check" weight="bold" size="{{ 14 }}"></x-import></sc-if></span>
+</button>
+</sc-for>
+</div>
+
+<sc-if value="{{hasPlan}}" hint-placeholder-val="{{ true }}">
+<section class="ob-card" aria-labelledby="st-plan" style="gap: 10px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between;"><h2 id="st-plan" class="t-h3">Gợi ý chia thời gian phần Đọc</h2><span class="t-sub">75 phút</span></div>
+<div class="st-plan" aria-hidden="true"><span style="flex: 10 1 0; background: var(--ob-violet);">P5 · 10'</span><span style="flex: 8 1 0; background: var(--ob-coral);">P6 · 8'</span><span style="flex: 57 1 0; background: var(--ob-mint);">Part 7 · 57'</span></div>
+<p class="t-sub">Đồng hồ sẽ nhắc khi bạn ở Part 5–6 quá lâu. Đây là gợi ý, đề thật chỉ tính chung 75 phút.</p>
+</section>
+</sc-if>
+
+<section class="ob-card" aria-label="Luật làm bài" style="gap: 14px;">
+<x-import component-from-global-scope="PassJlpt.Switch" label="Tự nộp khi hết giờ" description="Giống phòng thi, câu chưa làm tính sai." default-checked="{{ true }}"></x-import>
+<x-import component-from-global-scope="PassJlpt.Switch" label="Âm thanh chạy liền, không tua" description="Chỉ áp dụng phần Nghe." default-checked="{{ true }}"></x-import>
+</section>
+<p class="t-sub">{{scoreNote}}</p>
+</main>
+<footer class="m-foot">
+<a href="ExamIntroDesktop.dc.html" class="jp-btn jp-btn-primary jp-btn-lg jp-btn-block" style="text-decoration: none; box-sizing: border-box;">{{cta}}</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+const MODES = [
+  { id: 'full', icon: 'exam', bg: 'var(--ob-sky)', title: 'Đủ đề như thi thật', desc: 'Nghe rồi Đọc liền một mạch, có điểm quy đổi 10–990.', facts: ['200 câu', '2 giờ'], cta: 'Bắt đầu đủ đề · 2 giờ' },
+  { id: 'listen', icon: 'headphones', bg: 'var(--ob-coral)', title: 'Chỉ phần Nghe', desc: 'Part 1–4, âm thanh chạy liền như phòng thi.', facts: ['100 câu', 'khoảng 45 phút'], cta: 'Bắt đầu phần Nghe' },
+  { id: 'read', icon: 'book', bg: 'var(--ob-violet)', title: 'Chỉ phần Đọc', desc: 'Part 5–7 với đồng hồ 75 phút.', facts: ['100 câu', '75 phút'], cta: 'Bắt đầu phần Đọc · 75 phút' },
+  { id: 'p7', icon: 'clock', bg: 'var(--ob-mint)', title: 'Part 7 tính giờ', desc: 'Luyện tốc độ: mục tiêu khoảng 1 phút mỗi câu.', facts: ['54 câu', '57 phút'], cta: 'Bắt đầu Part 7 · 57 phút' },
+  { id: 'mini', icon: 'sparkle', bg: 'var(--ob-sun)', title: 'Mini test nửa đề', desc: 'Đủ 7 Part nhưng một nửa số câu, khi ít thời gian.', facts: ['100 câu', '60 phút'], cta: 'Bắt đầu mini test · 60 phút' }
+];
+const SETS = ['Đề 04', 'Đề 05 · mới', 'Đề 06'];
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const dark = this.props.dark === true || this.props.dark === 'true';
+  const m = s.m != null ? s.m : 2;
+  const d = s.d != null ? s.d : 1;
+  const M = MODES[m];
+  return {
+    theme: dark ? 'dark' : 'light',
+    sets: SETS.map((label, i) => ({ label, on: i === d ? 'true' : 'false', pick: () => this.setState({ d: i }) })),
+    modes: MODES.map((x, i) => ({ title: x.title, desc: x.desc, icon: x.icon, bg: x.bg, facts: x.facts, sel: i === m, on: i === m ? 'true' : 'false', pick: () => this.setState({ m: i }) })),
+    hasPlan: M.id === 'read' || M.id === 'full',
+    scoreNote: M.id === 'full' ? 'Điểm quy đổi cả bài 10–990.' : (M.id === 'listen' || M.id === 'read' ? 'Làm riêng một phần thì có điểm quy đổi của phần đó, thang 5–495.' : 'Bài luyện tốc độ: xem số câu đúng và thời gian từng câu, không quy đổi điểm.'),
+    cta: M.cta
+  };
+}
+}
+</script>
+</body>
+</html>
